@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn about Charging Streak services and book charging installation or maintenance support."
+    />
+    <title>LuminanceTech | Charging Streak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-inner">
+        <a href="index.html" class="brand">Luminance<span>Tech</span></a>
+        
+        <nav>
+          <ul class="site-nav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Installations</a></li>
+            <li><a href="preorder.html">Gadgets</a></li>
+            <li><a href="charging-streak.html" class="active">Charging Streak</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <a href="preorder.html" class="nav-cta hide-mobile">Preorder Now →</a>
+        <button class="menu-toggle" aria-label="Toggle navigation">Menu</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="charging">
+        <div class="section-header">
+          <div class="section-tag">Energy Infrastructure</div>
+          <h1 class="section-title">Charging Streak Services</h1>
+          <p class="section-desc">
+            Charging Streak supports EV and smart charging solutions for homes and businesses with
+            setup, diagnostics, and maintenance.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="product-icon-wrap">⚡</div>
+            <h2>Home Charger Setup</h2>
+            <p>Install and configure personal charging points with safety-certified wiring.</p>
+          </article>
+          <article class="card">
+            <div class="product-icon-wrap">🏢</div>
+            <h2>Business Charging Stations</h2>
+            <p>Deploy scalable charging units for offices, malls, and fleet operations.</p>
+          </article>
+          <article class="card">
+            <div class="product-icon-wrap">🔋</div>
+            <h2>Maintenance and Monitoring</h2>
+            <p>Routine checks, fault diagnosis, and performance optimization support.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="form-inner centered">
+          <div class="preorder-tag">⭐ Appointment</div>
+          <h2>Book Charging Streak Service</h2>
+          <p class="preorder-desc" style="margin-bottom: 24px;">Secure your booking slot for installation or maintenance.</p>
+          
+          <form class="main-form mailto-form" data-subject="Charging Streak Booking">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="csName">Full Name</label>
+                <input id="csName" name="Full Name" type="text" required placeholder="Jane Doe" />
+              </div>
+              <div class="form-group">
+                <label for="csEmail">Email Address</label>
+                <input id="csEmail" name="Email" type="email" required placeholder="jane@example.com" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="csPhone">Phone Number</label>
+                <input id="csPhone" name="Phone" type="tel" required placeholder="+234 800 000 0000" />
+              </div>
+              <div class="form-group">
+                <label for="csType">Service Type</label>
+                <select id="csType" name="Service Type" required>
+                  <option value="">Select service type</option>
+                  <option value="Home Charger Setup">Home Charger Setup</option>
+                  <option value="Business Charging Station">Business Charging Station</option>
+                  <option value="Maintenance Visit">Maintenance Visit</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="csDate">Preferred Date</label>
+              <input id="csDate" name="Preferred Date" type="date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="csAddress">Service Address</label>
+              <textarea id="csAddress" name="Service Address" rows="3" required placeholder="Enter location"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="csNotes">Additional Notes</label>
+              <textarea id="csNotes" name="Additional Notes" rows="3" placeholder="Any specific requirements..."></textarea>
+            </div>
+
+            <button class="form-submit" type="submit">Send Booking Request</button>
+            <p class="form-note" style="margin-top: 10px;">This opens your email app to submit your booking request.</p>
+            <p class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Electrical and Gadgets Solutions Website. All rights reserved.</span>
+        <span style="color:var(--accent-cyan);font-weight:600;">⚡ LuminanceTech</span>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

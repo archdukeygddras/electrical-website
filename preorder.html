@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuminanceTech | Preorder</title>
+  <meta name="description" content="Precision-engineered hardware designed for the modern energy ecosystem. Preorder the 2025 Platinum Series from Luminance Tech." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Luminance<span>Tech</span></a>
+      <nav>
+        <ul class="site-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Installations</a></li>
+          <li><a href="preorder.html" class="active">Gadgets</a></li>
+          <li><a href="charging-streak.html">Charging Streak</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="preorder.html" class="nav-cta hide-mobile">Preorder Now →</a>
+      <button class="menu-toggle" aria-label="Toggle navigation">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- STATS BAR -->
+    <div class="stats-bar" style="margin-top: 40px;">
+      <div class="stats-inner">
+        <div class="stat-item">
+          <span class="stat-value">12K+</span>
+          <span class="stat-label">Priority Registrations</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">80A</span>
+          <span class="stat-label">Peak Charge Output</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">99.9%</span>
+          <span class="stat-label">Uptime SLA</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">5yr</span>
+          <span class="stat-label">Warranty Coverage</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section class="section" id="products" style="padding-top: 0;">
+      <div class="section-header">
+        <div class="section-tag">Product Lineup</div>
+        <h2 class="section-title">2025 Platinum Series</h2>
+        <p class="section-desc">Five flagship instruments. Engineered for the professionals shaping tomorrow's energy grid.</p>
+      </div>
+      <div class="products-grid">
+
+        <article class="product-card" id="voltmaster-pro-9">
+          <span class="product-price">From $2,499</span>
+          <div class="product-icon-wrap">🔩</div>
+          <h3 class="product-name">VoltMaster Pro 9</h3>
+          <p class="product-desc">The ultimate high-torque drilling system with AI stabilization. Engineered for precision in high-voltage environments.</p>
+          <div class="product-status status-preorder">Preorder Open</div>
+        </article>
+
+        <article class="product-card" id="lumina-hub-x">
+          <span class="product-price">From $1,899</span>
+          <div class="product-icon-wrap">🌐</div>
+          <h3 class="product-name">Lumina Hub X</h3>
+          <p class="product-desc">Centralized neural control for your entire lighting and power network. Integrates with all major smart-grid platforms.</p>
+          <div class="product-status status-preorder">Preorder Open</div>
+        </article>
+
+        <article class="product-card" id="pulse-pack-200">
+          <span class="product-price">From $899</span>
+          <div class="product-icon-wrap">🔋</div>
+          <h3 class="product-name">Pulse Pack 200</h3>
+          <p class="product-desc">High-density lithium-ion mobile energy reservoir for remote work. 200Wh capacity with dual fast-charge output.</p>
+          <div class="product-status status-preorder">Preorder Open</div>
+        </article>
+
+        <article class="product-card" id="nova-ev-station">
+          <span class="product-price">From $3,299</span>
+          <div class="product-icon-wrap">🚗</div>
+          <h3 class="product-name">Nova EV Station</h3>
+          <p class="product-desc">80A rapid charging station with precision thermal monitoring. Supports all major EV standards. Fleet-ready.</p>
+          <div class="product-status status-preorder">Preorder Open</div>
+        </article>
+
+        <article class="product-card" id="omniwatch-field">
+          <span class="product-price">From $649</span>
+          <div class="product-icon-wrap">⌚</div>
+          <h3 class="product-name">OmniWatch Field</h3>
+          <p class="product-desc">Wearable multimeter and power grid visualizer for field ops. Real-time arc-fault detection and voltage telemetry.</p>
+          <div class="product-status status-preorder">Preorder Open</div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PREORDER SECTION -->
+    <section class="preorder" id="preorder">
+      <div class="preorder-inner">
+        <!-- Left: info -->
+        <div>
+          <div class="preorder-tag">⭐ Priority Access</div>
+          <h2>Join Our 2025 Platinum Series Priority List</h2>
+          <p class="preorder-desc">
+            Register now to secure early access, exclusive technical manuals,
+            and locked-in launch pricing before the general release date.
+          </p>
+          <ul class="preorder-perks">
+            <li><span class="perk-check">✓</span> Exclusive technical documentation & specs</li>
+            <li><span class="perk-check">✓</span> Priority shipping — first allocation batch</li>
+            <li><span class="perk-check">✓</span> Locked launch price — no price increases</li>
+            <li><span class="perk-check">✓</span> Early access to the Hyperion Core beta program</li>
+          </ul>
+        </div>
+        <!-- Right: form -->
+        <form class="preorder-form" id="preorderForm" onsubmit="handlePreorder(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" placeholder="Jordan" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" placeholder="Clarke" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" placeholder="you@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="product">Product of Interest</label>
+            <select id="product">
+              <option value="">— Select a product —</option>
+              <option value="voltmaster">VoltMaster Pro 9</option>
+              <option value="luminahub">Lumina Hub X</option>
+              <option value="pulsepack">Pulse Pack 200</option>
+              <option value="novaev">Nova EV Station</option>
+              <option value="omniwatch">OmniWatch Field</option>
+              <option value="all">Full Platinum Bundle</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="company">Company / Organization</label>
+            <input type="text" id="company" placeholder="Optional" />
+          </div>
+          <button type="submit" class="form-submit">⚡ Reserve My Slot</button>
+          <p class="form-note">No payment required now. You'll be contacted with next steps.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-bottom">
+      <span>© 2026 Electrical and Gadgets Solutions Website. All rights reserved.</span>
+      <span style="color:var(--accent-cyan);font-weight:600;">⚡ LuminanceTech</span>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">⚡</span>
+    <span id="toast-msg">You're on the priority list!</span>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
