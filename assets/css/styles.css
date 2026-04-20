@@ -367,6 +367,97 @@ body::before {
   gap: 24px;
 }
 
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.equipment-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.equipment-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glow);
+}
+
+.equipment-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  margin: 12px 0 10px;
+}
+
+.equipment-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.equipment-price {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-volt);
+}
+
+.equipment-link {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.equipment-link:hover {
+  text-decoration: underline;
+}
+
+.equipment-detail {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+.equipment-back {
+  display: inline-block;
+  text-decoration: none;
+  margin-bottom: 20px;
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.equipment-description {
+  color: var(--text-muted);
+  margin: 8px 0 24px;
+}
+
+.equipment-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.equipment-meta > div {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(59, 110, 245, 0.08);
+}
+
+.meta-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
 .card, .product-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -853,4 +944,5 @@ footer {
   }
   .stats-inner { padding: 32px 24px; }
   .footer-main { grid-template-columns: 1fr; }
+  .equipment-meta { grid-template-columns: 1fr; }
 }
