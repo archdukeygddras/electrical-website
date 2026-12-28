@@ -1,182 +1,1626 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Micheals Webstore | Preorder</title>
-  <meta name="description" content="Precision-engineered hardware designed for the modern energy ecosystem. Preorder the 2025 Platinum Series from Micheals Webstore." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
-</head>
-<body>
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = savedTheme ? savedTheme === "dark" : (prefersDark || document.documentElement.classList.contains("dark"));
+          document.documentElement.classList.toggle("dark", isDark);
+          if (document.body) {
+            document.body.classList.toggle("dark-mode", isDark);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ILERIOLUWA ELECTRICALS | Preorder Shop</title>
+    <meta
+      name="description"
+      content="Precision-engineered hardware designed for the modern energy ecosystem. Preorder the 2025 Platinum Series from Ilerioluwa Electricals."
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link href="assets/css/ilerioluwa-menu.css" rel="stylesheet" />
+        <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#525f71",
+              "on-surface": "var(--on-surface)",
+              "on-error-container": "#ffdad6",
+              "secondary": "var(--secondary)",
+              "surface-variant": "var(--surface-variant)",
+              "on-primary": "var(--on-primary)",
+              "on-secondary-container": "var(--on-surface)",
+              "surface-tint": "#bac8dc",
+              "surface-container-low": "var(--surface-container-low)",
+              "surface-container-lowest": "var(--surface-container-lowest)",
+              "error-container": "#93000a",
+              "surface-dim": "var(--surface-dim)",
+              "secondary-fixed-dim": "#eac24e",
+              "on-surface-variant": "var(--on-surface-variant)",
+              "primary-fixed-dim": "#bac8dc",
+              "inverse-surface": "#e2e3df",
+              "surface-bright": "var(--surface-bright)",
+              "on-secondary": "#3d2f00",
+              "secondary-container": "#b08c19",
+              "inverse-on-surface": "#2f312e",
+              "primary-fixed": "#d6e4f9",
+              "on-primary-fixed": "#0f1c2c",
+              "surface-container-high": "var(--surface-container-high)",
+              "outline-variant": "var(--outline-variant)",
+              "surface": "var(--surface)",
+              "tertiary-fixed": "#ffdea1",
+              "on-primary-container": "#768497",
+              "tertiary": "#e9c170",
+              "on-tertiary-container": "#a07e34",
+              "secondary-fixed": "#ffe08e",
+              "background": "var(--background)",
+              "on-background": "var(--on-background)",
+              "tertiary-container": "#241800",
+              "on-primary-fixed-variant": "#3a4859",
+              "on-tertiary-fixed-variant": "#5c4200",
+              "primary": "var(--primary)",
+              "outline": "var(--outline)",
+              "surface-container-highest": "var(--surface-container-highest)",
+              "error": "#ffb4ab",
+              "on-tertiary-fixed": "#261900",
+              "on-tertiary": "#402d00",
+              "on-secondary-fixed-variant": "#584400",
+              "tertiary-fixed-dim": "#e9c170",
+              "primary-container": "#0d1b2a",
+              "on-secondary-fixed": "#241a00",
+              "on-error": "#690005",
+              "surface-container": "var(--surface-container)"
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      .premium-glow {
+        background: radial-gradient(
+          circle at center,
+          rgba(234, 194, 78, 0.15) 0%,
+          transparent 70%
+        );
+      }
+      .gold-gradient {
+        background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
+      }
+      .card-border-gold {
+        border: 1px solid rgba(234, 194, 78, 0.2);
+      }
+      .hover-lift {
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .hover-lift:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+      body {
+        min-height: max(884px, 100dvh);
+      }
 
-  <!-- NAVBAR -->
-  <header class="site-header">
-    <div class="nav-inner">
-      <a href="index.html" class="brand">Micheals<span>Webstore</span></a>
-      <nav>
-        <ul class="site-nav">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="services.html">Installations</a></li>
-          <li><a href="preorder.html" class="active">Gadgets</a></li>
-          <li><a href="equipment-order.html">Equipment Order</a></li>
-          <li><a href="charging-streak.html">Charging Streak</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+      /* Side Drawer Styles */
+      .drawer-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(12, 15, 13, 0.8);
+        backdrop-filter: blur(4px);
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+      .drawer-overlay.open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .side-drawer {
+        position: fixed;
+        top: 0;
+        right: -400px;
+        width: 100%;
+        max-width: 400px;
+        height: 100vh;
+        background: var(--surface-container, #1e201e);
+        border-left: 1px solid rgba(234, 194, 78, 0.2);
+        z-index: 1001;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
+        transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        display: flex;
+        flex-direction: column;
+        color: var(--on-surface, #e2e3df);
+      }
+      .side-drawer.open {
+        right: 0;
+      }
+      .drawer-header {
+        padding: 20px;
+        border-bottom: 1px solid rgba(234, 194, 78, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .drawer-header h2 {
+        margin: 0;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--on-surface, #e2e3df);
+      }
+      .close-drawer {
+        background: transparent;
+        border: none;
+        font-size: 24px;
+        color: #eac24e;
+        cursor: pointer;
+        transition:
+          color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .close-drawer:hover {
+        color: #fff;
+        transform: scale(1.1);
+      }
+      .drawer-content {
+        padding: 20px;
+        flex: 1;
+        overflow-y: auto;
+      }
+      .empty-state {
+        text-align: center;
+        color: var(--on-surface-variant, #c4c6cc);
+        opacity: 0.6;
+        padding: 40px 0;
+        font-style: italic;
+      }
+      .drawer-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        background: var(--surface-container-low, #111412);
+        border-radius: 8px;
+        margin-bottom: 12px;
+        border: 1px solid rgba(234, 194, 78, 0.15);
+      }
+      .item-details h4 {
+        margin: 0 0 4px 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--on-surface, #e2e3df);
+      }
+      .item-price {
+        font-weight: 700;
+        color: #eac24e;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .item-qty {
+        font-size: 13px;
+        color: var(--on-surface-variant, #c4c6cc);
+      }
+      .item-stock {
+        text-align: right;
+      }
+      .units-left {
+        font-size: 11px;
+        background: rgba(234, 194, 78, 0.1);
+        color: #eac24e;
+        padding: 4px 8px;
+        border-radius: 9999px;
+        font-weight: 600;
+      }
+      .drawer-remove {
+        background: transparent;
+        border: none;
+        color: #ffb4ab;
+        font-size: 12px;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .drawer-remove:hover {
+        background: rgba(255, 180, 171, 0.1);
+      }
+      .drawer-actions {
+        padding: 20px;
+        border-top: 1px solid rgba(234, 194, 78, 0.2);
+        background: var(--surface-container-low, #1a1c1a);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .drawer-actions .btn-action {
+        background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
+        color: #3d2f00;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 700;
+        text-align: center;
+        width: 100%;
+        transition: opacity 0.2s;
+      }
+      .drawer-actions .btn-action:hover {
+        opacity: 0.9;
+      }
+      .drawer-actions .btn-action-secondary {
+        background: transparent;
+        border: 1px solid rgba(234, 194, 78, 0.3);
+        color: #eac24e;
+        padding: 10px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-align: center;
+        width: 100%;
+        transition: all 0.2s;
+      }
+      .drawer-actions .btn-action-secondary:hover {
+        background: rgba(234, 194, 78, 0.1);
+      }
+
+      /* Toast Notifications */
+      .toast {
+        position: fixed;
+        bottom: 100px;
+        right: 20px;
+        background: var(--surface-container, #1e201e);
+        border: 1px solid var(--secondary, #eac24e);
+        color: var(--on-surface, #e2e3df);
+        padding: 16px 24px;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transform: translateY(150%);
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+      }
+      .toast.show {
+        transform: translateY(0);
+      }
+      .toast-icon {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: #eac24e;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background text-on-background font-body-md selection:bg-secondary selection:text-on-secondary"
+  >
+    <!-- Navigation Drawer Overlay -->
+    <div
+      class="fixed inset-0 bg-black/60 z-[60]"
+      id="nav-overlay-mobile"
+      onclick="toggleMobileMenu(false)"
+      style="display: none"
+    ></div>
+    <!-- Navigation Drawer -->
+    <aside
+      class="fixed top-0 left-0 h-full w-72 bg-surface-container-low z-[70] flex flex-col shadow-2xl border-r border-outline-variant/30"
+      id="nav-drawer-mobile"
+      style="
+        display: none;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      "
+    >
+      <div
+        class="p-6 border-b border-outline-variant/30 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-2xl">bolt</span>
+          <h1 class="text-title-md font-title-md font-bold tracking-tight text-secondary">ILERIOLUWA</h1>
+        </div>
+        <button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" onclick="toggleMobileMenu(false)">close</button>
+      </div>
+      <nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="index.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">home</span>
+          <span>Home</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="menu.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">inventory_2</span>
+          <span>Materials</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="equipment-order.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">construction</span>
+          <span>Equipment</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="solar-cctv.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">solar_power</span>
+          <span>Solar &amp; CCTV</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="services.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">lightbulb</span>
+          <span>Event Rentals</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-secondary bg-surface-variant font-bold transition-colors" href="preorder.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">devices</span>
+          <span>Electronics</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="charging-station.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">battery_charging_full</span>
+          <span>Charging Station</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="contact.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">location_on</span>
+          <span>Contact Us</span>
+        </a>
       </nav>
-      <a href="preorder.html" class="nav-cta hide-mobile">Preorder Now →</a>
-      <button class="menu-toggle" aria-label="Toggle navigation">Menu</button>
-    </div>
-  </header>
-
-  <main>
-    <!-- STATS BAR -->
-    <div class="stats-bar" style="margin-top: 40px;">
-      <div class="stats-inner">
-        <div class="stat-item">
-          <span class="stat-value">12K+</span>
-          <span class="stat-label">Priority Registrations</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">80A</span>
-          <span class="stat-label">Peak Charge Output</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">99.9%</span>
-          <span class="stat-label">Uptime SLA</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">5yr</span>
-          <span class="stat-label">Warranty Coverage</span>
-        </div>
+      <div class="p-6 border-t border-outline-variant/30 space-y-3" id="drawer-auth-actions">
+        <a href="login.html" class="w-full gold-gradient text-on-secondary py-3 rounded-lg font-bold shadow-lg hover:opacity-90 transition-opacity block text-center">Login</a>
+        <a href="register.html" class="w-full border border-secondary text-secondary py-3 rounded-lg font-bold hover:bg-secondary/10 transition-all block text-center">Sign Up</a>
       </div>
-    </div>
+    </aside>
 
-    <!-- PRODUCTS -->
-    <section class="section" id="products" style="padding-top: 0;">
-      <div class="section-header">
-        <div class="section-tag">Product Lineup</div>
-        <h2 class="section-title">2025 Platinum Series</h2>
-        <p class="section-desc">Five flagship instruments. Engineered for the professionals shaping tomorrow's energy grid.</p>
+    <!-- TopAppBar -->
+    <header
+      class="bg-surface-container-lowest/95 backdrop-blur-sm border-b border-outline-variant/20 shadow-lg sticky top-0 z-50 flex justify-between items-center w-full px-6 md:px-margin-desktop h-20 md:h-16"
+    >
+      <a class="flex items-center gap-3" href="index.html">
+        <h1
+          class="text-2xl md:text-xl font-bold tracking-tight text-on-surface"
+        >
+          ILERIOLUWA<span class="text-secondary">Electricals</span>
+        </h1>
+      </a>
+      <nav class="hidden lg:flex gap-8">
+        <a
+          class="text-sm font-semibold text-on-surface-variant hover:text-secondary transition-colors"
+          href="index.html"
+          >Home</a
+        >
+        <a
+          class="text-sm font-semibold text-secondary transition-colors"
+          href="preorder.html"
+          >Electronics</a
+        >
+      </nav>
+      <div class="header-actions flex items-center gap-3">
+        <button
+          id="cart-toggle"
+          class="relative icon-btn material-symbols-outlined text-on-surface-variant hover:text-secondary text-2xl p-2 rounded-full hover:bg-surface-container transition-all"
+          aria-label="View Cart"
+        >
+          shopping_cart
+          <span
+            class="badge absolute top-0 right-0 bg-secondary text-on-secondary text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center"
+            id="cart-count"
+            >0</span
+          >
+        </button>
+        <button
+          id="wishlist-toggle"
+          class="relative icon-btn material-symbols-outlined text-on-surface-variant hover:text-secondary text-2xl p-2 rounded-full hover:bg-surface-container transition-all"
+          aria-label="View Wishlist"
+        >
+          favorite
+          <span
+            class="badge absolute top-0 right-0 bg-secondary text-on-secondary text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center"
+            id="wishlist-count"
+            >0</span
+          >
+        </button>
+        <button id="theme-toggle" class="theme-toggle p-2 rounded-lg text-secondary hover:bg-secondary/10 transition-colors" type="button" aria-label="Toggle theme" onclick="toggleTheme()">
+          <span class="material-symbols-outlined sun">light_mode</span>
+          <span class="material-symbols-outlined moon">dark_mode</span>
+        </button>
+        <button class="menu-toggle cursor-pointer" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" type="button"><span class="material-symbols-outlined">menu</span></button>
       </div>
-      <div class="products-grid">
+    </header>
 
-        <article class="product-card" id="voltmaster-pro-9">
-          <span class="product-price">From $2,499</span>
-          <div class="product-icon-wrap">🔩</div>
-          <h3 class="product-name">VoltMaster Pro 9</h3>
-          <p class="product-desc">The ultimate high-torque drilling system with AI stabilization. Engineered for precision in high-voltage environments.</p>
-          <div class="product-status status-preorder">Preorder Open</div>
-        </article>
+    <main
+      class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-8 space-y-16"
+    >
+      <!-- Stats Bar -->
+      <section class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="bg-surface-container rounded-2xl p-6 card-border-gold">
+          <div class="text-secondary font-bold text-3xl mb-1">12K+</div>
+          <p class="text-on-surface-variant text-sm">Priority Registrations</p>
+        </div>
+        <div class="bg-surface-container rounded-2xl p-6 card-border-gold">
+          <div class="text-secondary font-bold text-3xl mb-1">80A</div>
+          <p class="text-on-surface-variant text-sm">Peak Charge Output</p>
+        </div>
+        <div class="bg-surface-container rounded-2xl p-6 card-border-gold">
+          <div class="text-secondary font-bold text-3xl mb-1">99.9%</div>
+          <p class="text-on-surface-variant text-sm">Uptime SLA</p>
+        </div>
+        <div class="bg-surface-container rounded-2xl p-6 card-border-gold">
+          <div class="text-secondary font-bold text-3xl mb-1">5yr</div>
+          <p class="text-on-surface-variant text-sm">Warranty Coverage</p>
+        </div>
+      </section>
 
-        <article class="product-card" id="lumina-hub-x">
-          <span class="product-price">From $1,899</span>
-          <div class="product-icon-wrap">🌐</div>
-          <h3 class="product-name">Lumina Hub X</h3>
-          <p class="product-desc">Centralized neural control for your entire lighting and power network. Integrates with all major smart-grid platforms.</p>
-          <div class="product-status status-preorder">Preorder Open</div>
-        </article>
-
-        <article class="product-card" id="pulse-pack-200">
-          <span class="product-price">From $899</span>
-          <div class="product-icon-wrap">🔋</div>
-          <h3 class="product-name">Pulse Pack 200</h3>
-          <p class="product-desc">High-density lithium-ion mobile energy reservoir for remote work. 200Wh capacity with dual fast-charge output.</p>
-          <div class="product-status status-preorder">Preorder Open</div>
-        </article>
-
-        <article class="product-card" id="nova-ev-station">
-          <span class="product-price">From $3,299</span>
-          <div class="product-icon-wrap">🚗</div>
-          <h3 class="product-name">Nova EV Station</h3>
-          <p class="product-desc">80A rapid charging station with precision thermal monitoring. Supports all major EV standards. Fleet-ready.</p>
-          <div class="product-status status-preorder">Preorder Open</div>
-        </article>
-
-        <article class="product-card" id="omniwatch-field">
-          <span class="product-price">From $649</span>
-          <div class="product-icon-wrap">⌚</div>
-          <h3 class="product-name">OmniWatch Field</h3>
-          <p class="product-desc">Wearable multimeter and power grid visualizer for field ops. Real-time arc-fault detection and voltage telemetry.</p>
-          <div class="product-status status-preorder">Preorder Open</div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- PREORDER SECTION -->
-    <section class="preorder" id="preorder">
-      <div class="preorder-inner">
-        <!-- Left: info -->
-        <div>
-          <div class="preorder-tag">⭐ Priority Access</div>
-          <h2>Join Our 2025 Platinum Series Priority List</h2>
-          <p class="preorder-desc">
-            Register now to secure early access, exclusive technical manuals,
-            and locked-in launch pricing before the general release date.
+      <!-- Shop Title & Intro -->
+      <section class="space-y-12 py-8">
+        <div class="text-center space-y-4">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-label-sm font-label-sm uppercase tracking-wider mx-auto"
+          >
+            2026 COLLECTION
+          </div>
+          <h1 class="text-4xl md:text-5xl font-bold text-on-surface">
+            Electronics & Preorder Shop
+          </h1>
+          <p class="text-lg text-on-surface-variant max-w-2xl mx-auto">
+            Discover cutting-edge electrical hardware and smart electronics.
+            Preorder upcoming arrivals or shop our current stock.
           </p>
-          <ul class="preorder-perks">
-            <li><span class="perk-check">✓</span> Exclusive technical documentation & specs</li>
-            <li><span class="perk-check">✓</span> Priority shipping — first allocation batch</li>
-            <li><span class="perk-check">✓</span> Locked launch price — no price increases</li>
-            <li><span class="perk-check">✓</span> Early access to the Hyperion Core beta program</li>
-          </ul>
         </div>
-        <!-- Right: form -->
-        <form class="preorder-form" id="preorderForm" onsubmit="handlePreorder(event)">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="firstName">First Name</label>
-              <input type="text" id="firstName" placeholder="Jordan" required />
+
+        <!-- Featured Electronics Gallery -->
+        <div class="space-y-6">
+          <div
+            class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+          >
+            <div>
+              <h2 class="text-2xl font-bold text-on-surface">
+                Featured Electronics &amp; Appliances
+              </h2>
+              <p class="text-sm text-on-surface-variant mt-1">
+                A curated view of rechargeable cooling fans, ambient lighting, and smart electronics now
+                available under our electronics collection.
+              </p>
             </div>
-            <div class="form-group">
-              <label for="lastName">Last Name</label>
-              <input type="text" id="lastName" placeholder="Clarke" required />
-            </div>
+            <a href="#preorder" class="text-sm font-semibold text-secondary"
+              >Reserve your pick →</a
+            >
           </div>
-          <div class="form-group">
-            <label for="email">Work Email</label>
-            <input type="email" id="email" placeholder="you@company.com" required />
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <article
+              class="overflow-hidden rounded-2xl border border-outline-variant/30 bg-surface-container shadow-sm hover-lift"
+            >
+              <div class="h-60 bg-black/10 flex items-center justify-center overflow-hidden">
+                <img
+                  class="h-full w-full object-cover"
+                  src="assets/images/led-wall-washer-bar.jpg"
+                  alt="24-LED RGBW DMX Wall Washer Light Bar"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded">DMX RGBW WASH</span>
+                <h3 class="text-lg font-semibold text-on-surface">
+                  24-LED RGBW DMX Wall Washer Light Bar
+                </h3>
+                <p class="text-sm leading-relaxed text-on-surface-variant">
+                  Multi-color architectural and stage wash bar with powerful beam throw, vibrant color mixing, and DMX console support.
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="overflow-hidden rounded-2xl border border-outline-variant/30 bg-surface-container shadow-sm hover-lift"
+            >
+              <div class="h-60 bg-black/10 flex items-center justify-center overflow-hidden">
+                <img
+                  class="h-full w-full object-cover"
+                  src="assets/images/warm-cob-stage-spotlight.jpg"
+                  alt="Warm White COB Stage Spotlight"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded">WARM AMBER BEAM</span>
+                <h3 class="text-lg font-semibold text-on-surface">
+                  Warm White COB Stage Spotlight
+                </h3>
+                <p class="text-sm leading-relaxed text-on-surface-variant">
+                  High-intensity warm amber/white COB spotlight with adjustable barn doors and smooth dimming for stage, video, and events.
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="overflow-hidden rounded-2xl border border-outline-variant/30 bg-surface-container shadow-sm hover-lift"
+            >
+              <div class="h-60 bg-black/10 flex items-center justify-center overflow-hidden">
+                <img
+                  class="h-full w-full object-contain p-2"
+                  src="assets/images/ava-18-standing-fan.jpg"
+                  alt="AVA 18-inch Premium Standing Fan"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded">WOOD PATTERN SERIES</span>
+                <h3 class="text-lg font-semibold text-on-surface">
+                  AVA 18" Premium Standing Fan
+                </h3>
+                <p class="text-sm leading-relaxed text-on-surface-variant">
+                  5-blade silent airflow system with 3-speed variable control, tall pipe, rust-free grill, and modern wood accent finish.
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="overflow-hidden rounded-2xl border border-outline-variant/30 bg-surface-container shadow-sm hover-lift"
+            >
+              <div class="h-60 bg-black/10 flex items-center justify-center overflow-hidden">
+                <img
+                  class="h-full w-full object-cover"
+                  src="assets/images/festoon-string-lights.jpg"
+                  alt="Outdoor Edison Festoon String Lights"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded">WARM AMBIENCE</span>
+                <h3 class="text-lg font-semibold text-on-surface">
+                  Outdoor Edison Festoon String Lights
+                </h3>
+                <p class="text-sm leading-relaxed text-on-surface-variant">
+                  Commercial-grade weatherproof ambient hanging bulbs creating a warm vintage atmosphere for patios, gardens, and outdoor spaces.
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="overflow-hidden rounded-2xl border border-outline-variant/30 bg-surface-container shadow-sm hover-lift"
+            >
+              <div class="h-60 bg-black/10 flex items-center justify-center overflow-hidden">
+                <img
+                  class="h-full w-full object-contain p-2"
+                  src="assets/images/iwin-eco-desktop-fan.jpg"
+                  alt="IWIN ECO Bpower Rechargeable Desktop Fan"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded">RECHARGEABLE 3000mAh</span>
+                <h3 class="text-lg font-semibold text-on-surface">
+                  IWIN ECO Bpower 8" Desktop Fan
+                </h3>
+                <p class="text-sm leading-relaxed text-on-surface-variant">
+                  Brushless motor 8" desk fan featuring 3-speed transmission, ultra-bright LED night light, and 5V/2A USB output.
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="overflow-hidden rounded-2xl border border-outline-variant/30 bg-surface-container shadow-sm hover-lift"
+            >
+              <div class="h-60 bg-black/10 flex items-center justify-center overflow-hidden">
+                <img
+                  class="h-full w-full object-contain p-2"
+                  src="assets/images/iwin-foldable-fan.jpg"
+                  alt="IWIN 8-inch Foldable Charging Fan"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded">TABLE &amp; WALL MOUNT</span>
+                <h3 class="text-lg font-semibold text-on-surface">
+                  IWIN 8" Foldable Charging Fan (IW8038-B)
+                </h3>
+                <p class="text-sm leading-relaxed text-on-surface-variant">
+                  120° foldable space-saving design with 4 wind speeds, 3000mAh lithium battery, wall-mount support, and fast charging.
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="overflow-hidden rounded-2xl border border-outline-variant/30 bg-surface-container shadow-sm hover-lift"
+            >
+              <div class="h-60 bg-black/10 flex items-center justify-center overflow-hidden">
+                <img
+                  class="h-full w-full object-contain p-2"
+                  src="assets/images/lithium-electric-fan.jpg"
+                  alt="Lithium Electric Portable Fan"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded">HIGH VELOCITY</span>
+                <h3 class="text-lg font-semibold text-on-surface">
+                  Lithium Electric Portable Fan
+                </h3>
+                <p class="text-sm leading-relaxed text-on-surface-variant">
+                  Heavy-duty compact lithium-ion powered fan with strong wind delivery and heavy-duty portable battery base.
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="overflow-hidden rounded-2xl border border-outline-variant/30 bg-surface-container shadow-sm hover-lift"
+            >
+              <div class="h-60 bg-black/10 flex items-center justify-center overflow-hidden">
+                <img
+                  class="h-full w-full object-cover"
+                  src="assets/images/track-light.png"
+                  alt="Track lighting fixture"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="inline-block text-xs font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded">PRO LIGHTING</span>
+                <h3 class="text-lg font-semibold text-on-surface">
+                  Professional Track Lighting
+                </h3>
+                <p class="text-sm leading-relaxed text-on-surface-variant">
+                  Flexible precision lighting options for retail, gallery, and contemporary interior installations.
+                </p>
+              </div>
+            </article>
           </div>
-          <div class="form-group">
-            <label for="product">Product of Interest</label>
-            <select id="product">
-              <option value="">— Select a product —</option>
-              <option value="voltmaster">VoltMaster Pro 9</option>
-              <option value="luminahub">Lumina Hub X</option>
-              <option value="pulsepack">Pulse Pack 200</option>
-              <option value="novaev">Nova EV Station</option>
-              <option value="omniwatch">OmniWatch Field</option>
-              <option value="all">Full Platinum Bundle</option>
-            </select>
+        </div>
+
+        <!-- Preorder Arrivals & Electronics Catalog -->
+        <div class="space-y-8">
+          <h2
+            class="text-2xl font-bold text-on-surface border-b border-outline-variant/30 pb-4"
+          >
+            Electronics Catalog &amp; Arrivals
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 24-LED RGBW DMX Wall Washer Light Bar -->
+            <article
+              class="bg-surface-container rounded-2xl overflow-hidden card-border-gold hover-lift flex flex-col justify-between"
+              id="wall-washer-bar"
+            >
+              <div>
+                <div
+                  class="h-64 overflow-hidden relative bg-black/20 flex items-center justify-center p-4"
+                >
+                  <img
+                    class="max-h-full w-full object-cover rounded-lg"
+                    src="assets/images/led-wall-washer-bar.jpg"
+                    alt="24-LED RGBW DMX Wall Washer Light Bar"
+                  />
+                  <span
+                    class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold"
+                    >From NGN 115,000</span
+                  >
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-xl font-bold text-on-surface">
+                    24-LED RGBW DMX Wall Washer Light Bar
+                  </h3>
+                  <p class="text-on-surface-variant text-sm leading-relaxed">
+                    High-output 24-LED RGBW multi-color wash light bar. Features dynamic color mixing, strobe effects, sound activation, and full DMX-512 console control.
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-3">
+                <a
+                  href="#preorder"
+                  class="block w-full gold-gradient text-on-secondary text-center py-3 rounded-lg font-bold hover:opacity-90 transition-all"
+                  >Preorder / Order Now</a
+                >
+                <div class="flex gap-2 text-xs">
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToCart('24-LED RGBW DMX Wall Washer Light Bar')"
+                  >
+                    + Add to Cart
+                  </button>
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToWishlist('24-LED RGBW DMX Wall Washer Light Bar')"
+                  >
+                    Wishlist
+                  </button>
+                </div>
+                <div class="text-center text-xs text-secondary font-semibold">
+                  In Stock / DMX Pro
+                </div>
+              </div>
+            </article>
+
+            <!-- Warm White COB Stage Spotlight -->
+            <article
+              class="bg-surface-container rounded-2xl overflow-hidden card-border-gold hover-lift flex flex-col justify-between"
+              id="warm-cob-spotlight"
+            >
+              <div>
+                <div
+                  class="h-64 overflow-hidden relative bg-black/20 flex items-center justify-center p-4"
+                >
+                  <img
+                    class="max-h-full w-full object-cover rounded-lg"
+                    src="assets/images/warm-cob-stage-spotlight.jpg"
+                    alt="Warm White COB Stage Spotlight"
+                  />
+                  <span
+                    class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold"
+                    >From NGN 85,000</span
+                  >
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-xl font-bold text-on-surface">
+                    Warm White COB Stage Spotlight
+                  </h3>
+                  <p class="text-on-surface-variant text-sm leading-relaxed">
+                    Ultra-bright warm amber / warm white Chip-on-Board LED spotlight with heavy-duty parcan housing, intense focus beam, and studio-grade silent cooling.
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-3">
+                <a
+                  href="#preorder"
+                  class="block w-full gold-gradient text-on-secondary text-center py-3 rounded-lg font-bold hover:opacity-90 transition-all"
+                  >Preorder / Order Now</a
+                >
+                <div class="flex gap-2 text-xs">
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToCart('Warm White COB Stage Spotlight')"
+                  >
+                    + Add to Cart
+                  </button>
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToWishlist('Warm White COB Stage Spotlight')"
+                  >
+                    Wishlist
+                  </button>
+                </div>
+                <div class="text-center text-xs text-secondary font-semibold">
+                  In Stock / High Output
+                </div>
+              </div>
+            </article>
+            <!-- AVA 18" Premium Standing Fan -->
+            <article
+              class="bg-surface-container rounded-2xl overflow-hidden card-border-gold hover-lift flex flex-col justify-between"
+              id="ava-standing-fan"
+            >
+              <div>
+                <div
+                  class="h-64 overflow-hidden relative bg-black/20 flex items-center justify-center p-6"
+                >
+                  <img
+                    class="max-h-full object-contain"
+                    src="assets/images/ava-18-standing-fan.jpg"
+                    alt="AVA 18-inch Standing Fan"
+                  />
+                  <span
+                    class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold"
+                    >From NGN 38,000</span
+                  >
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-xl font-bold text-on-surface">
+                    AVA 18" Premium Standing Fan
+                  </h3>
+                  <p class="text-on-surface-variant text-sm leading-relaxed">
+                    Advanced Ventilation Appliances 18" pedestal fan with 5 blades, reduced blade noise, 3-speed variable control, tall pipe, and stylish wood pattern.
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-3">
+                <a
+                  href="#preorder"
+                  class="block w-full gold-gradient text-on-secondary text-center py-3 rounded-lg font-bold hover:opacity-90 transition-all"
+                  >Preorder / Order Now</a
+                >
+                <div class="flex gap-2 text-xs">
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToCart('AVA 18&quot; Premium Standing Fan')"
+                  >
+                    + Add to Cart
+                  </button>
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToWishlist('AVA 18&quot; Premium Standing Fan')"
+                  >
+                    Wishlist
+                  </button>
+                </div>
+                <div class="text-center text-xs text-secondary font-semibold">
+                  In Stock / Reservations Open
+                </div>
+              </div>
+            </article>
+
+            <!-- Outdoor Edison Festoon String Lights -->
+            <article
+              class="bg-surface-container rounded-2xl overflow-hidden card-border-gold hover-lift flex flex-col justify-between"
+              id="festoon-string-lights"
+            >
+              <div>
+                <div
+                  class="h-64 overflow-hidden relative bg-black/20 flex items-center justify-center p-4"
+                >
+                  <img
+                    class="max-h-full w-full object-cover rounded-lg"
+                    src="assets/images/festoon-string-lights.jpg"
+                    alt="Outdoor Edison Festoon String Lights"
+                  />
+                  <span
+                    class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold"
+                    >From NGN 24,000</span
+                  >
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-xl font-bold text-on-surface">
+                    Outdoor Edison Festoon String Lights
+                  </h3>
+                  <p class="text-on-surface-variant text-sm leading-relaxed">
+                    Heavy-duty weatherproof outdoor hanging garland with warm amber Edison filament bulbs. Perfect for gardens, patios, events, and cafe terraces.
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-3">
+                <a
+                  href="#preorder"
+                  class="block w-full gold-gradient text-on-secondary text-center py-3 rounded-lg font-bold hover:opacity-90 transition-all"
+                  >Preorder / Order Now</a
+                >
+                <div class="flex gap-2 text-xs">
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToCart('Outdoor Edison Festoon String Lights')"
+                  >
+                    + Add to Cart
+                  </button>
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToWishlist('Outdoor Edison Festoon String Lights')"
+                  >
+                    Wishlist
+                  </button>
+                </div>
+                <div class="text-center text-xs text-secondary font-semibold">
+                  In Stock / Reservations Open
+                </div>
+              </div>
+            </article>
+
+            <!-- IWIN ECO Bpower 8" Desktop Fan -->
+            <article
+              class="bg-surface-container rounded-2xl overflow-hidden card-border-gold hover-lift flex flex-col justify-between"
+              id="iwin-eco-desktop-fan"
+            >
+              <div>
+                <div
+                  class="h-64 overflow-hidden relative bg-black/20 flex items-center justify-center p-6"
+                >
+                  <img
+                    class="max-h-full object-contain"
+                    src="assets/images/iwin-eco-desktop-fan.jpg"
+                    alt="IWIN ECO Bpower Rechargeable Desktop Fan"
+                  />
+                  <span
+                    class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold"
+                    >From NGN 18,000</span
+                  >
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-xl font-bold text-on-surface">
+                    IWIN ECO Bpower 8" Rechargeable Desktop Fan
+                  </h3>
+                  <p class="text-on-surface-variant text-sm leading-relaxed">
+                    Brushless motor IW8008 8-inch desk fan with 3000mAh lithium battery, super bright LED night light, 3 speeds, 180° tilt, and 5V/2A USB output.
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-3">
+                <a
+                  href="#preorder"
+                  class="block w-full gold-gradient text-on-secondary text-center py-3 rounded-lg font-bold hover:opacity-90 transition-all"
+                  >Preorder / Order Now</a
+                >
+                <div class="flex gap-2 text-xs">
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToCart('IWIN ECO Bpower 8&quot; Rechargeable Desktop Fan')"
+                  >
+                    + Add to Cart
+                  </button>
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToWishlist('IWIN ECO Bpower 8&quot; Rechargeable Desktop Fan')"
+                  >
+                    Wishlist
+                  </button>
+                </div>
+                <div class="text-center text-xs text-secondary font-semibold">
+                  In Stock / 1-Year Warranty
+                </div>
+              </div>
+            </article>
+
+            <!-- IWIN 8" Foldable Rechargeable Fan -->
+            <article
+              class="bg-surface-container rounded-2xl overflow-hidden card-border-gold hover-lift flex flex-col justify-between"
+              id="iwin-foldable-fan"
+            >
+              <div>
+                <div
+                  class="h-64 overflow-hidden relative bg-black/20 flex items-center justify-center p-6"
+                >
+                  <img
+                    class="max-h-full object-contain"
+                    src="assets/images/iwin-foldable-fan.jpg"
+                    alt="IWIN 8-inch Foldable Charging Fan"
+                  />
+                  <span
+                    class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold"
+                    >From NGN 38,000</span
+                  >
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-xl font-bold text-on-surface">
+                    IWIN 8" Foldable Rechargeable Fan
+                  </h3>
+                  <p class="text-on-surface-variant text-sm leading-relaxed">
+                    Model IW8038-B table &amp; wall-mounted foldable charging fan with 4 wind speeds, 3000mAh battery, 120° fold mechanism, and fast charging.
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-3">
+                <a
+                  href="#preorder"
+                  class="block w-full gold-gradient text-on-secondary text-center py-3 rounded-lg font-bold hover:opacity-90 transition-all"
+                  >Preorder / Order Now</a
+                >
+                <div class="flex gap-2 text-xs">
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToCart('IWIN 8&quot; Foldable Rechargeable Fan')"
+                  >
+                    + Add to Cart
+                  </button>
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToWishlist('IWIN 8&quot; Foldable Rechargeable Fan')"
+                  >
+                    Wishlist
+                  </button>
+                </div>
+                <div class="text-center text-xs text-secondary font-semibold">
+                  In Stock / 1-Year Warranty
+                </div>
+              </div>
+            </article>
+
+            <!-- Lithium Electric Portable Fan -->
+            <article
+              class="bg-surface-container rounded-2xl overflow-hidden card-border-gold hover-lift flex flex-col justify-between"
+              id="lithium-electric-fan"
+            >
+              <div>
+                <div
+                  class="h-64 overflow-hidden relative bg-black/20 flex items-center justify-center p-6"
+                >
+                  <img
+                    class="max-h-full object-contain"
+                    src="assets/images/lithium-electric-fan.jpg"
+                    alt="Lithium Electric Portable Fan"
+                  />
+                  <span
+                    class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold"
+                    >From NGN 38,000</span
+                  >
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-xl font-bold text-on-surface">
+                    Lithium Electric Portable Fan
+                  </h3>
+                  <p class="text-on-surface-variant text-sm leading-relaxed">
+                    High-velocity cordless lithium-ion powered fan with strong wind airflow output, sturdy battery base, and versatile portable use.
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-3">
+                <a
+                  href="#preorder"
+                  class="block w-full gold-gradient text-on-secondary text-center py-3 rounded-lg font-bold hover:opacity-90 transition-all"
+                  >Preorder / Order Now</a
+                >
+                <div class="flex gap-2 text-xs">
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToCart('Lithium Electric Portable Fan')"
+                  >
+                    + Add to Cart
+                  </button>
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToWishlist('Lithium Electric Portable Fan')"
+                  >
+                    Wishlist
+                  </button>
+                </div>
+                <div class="text-center text-xs text-secondary font-semibold">
+                  In Stock / High Velocity
+                </div>
+              </div>
+            </article>
+
+            <!-- Pro Track Lighting -->
+            <article
+              class="bg-surface-container rounded-2xl overflow-hidden card-border-gold hover-lift flex flex-col justify-between"
+              id="track-light"
+            >
+              <div>
+                <div
+                  class="h-64 overflow-hidden relative bg-black/20 flex items-center justify-center p-6"
+                >
+                  <img
+                    class="max-h-full object-contain"
+                    src="assets/images/track-light.png"
+                    alt="Track Light Fixture"
+                  />
+                  <span
+                    class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold"
+                    >From NGN 180,000</span
+                  >
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-xl font-bold text-on-surface">
+                    Pro Track Lighting
+                  </h3>
+                  <p class="text-on-surface-variant text-sm leading-relaxed">
+                    Adjustable professional track lighting for retail,
+                    galleries, or modern interiors. Available in black and white
+                    finishes.
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-3">
+                <a
+                  href="#preorder"
+                  class="block w-full gold-gradient text-on-secondary text-center py-3 rounded-lg font-bold hover:opacity-90 transition-all"
+                  >Preorder Now</a
+                >
+                <div class="flex gap-2 text-xs">
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToCart('Pro Track Lighting')"
+                  >
+                    + Add to Cart
+                  </button>
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToWishlist('Pro Track Lighting')"
+                  >
+                    Wishlist
+                  </button>
+                </div>
+                <div class="text-center text-xs text-secondary font-semibold">
+                  Reservations Open
+                </div>
+              </div>
+            </article>
+
+            <!-- 100W Industrial Floodlight -->
+            <article
+              class="bg-surface-container rounded-2xl overflow-hidden card-border-gold hover-lift flex flex-col justify-between"
+              id="floodlight-100w"
+            >
+              <div>
+                <div
+                  class="h-64 overflow-hidden relative bg-black/20 flex items-center justify-center p-6"
+                >
+                  <img
+                    class="max-h-full object-contain"
+                    src="assets/images/floodlight.png"
+                    alt="100W IP66 Floodlight"
+                  />
+                  <span
+                    class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold"
+                    >From NGN 127,500</span
+                  >
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-xl font-bold text-on-surface">
+                    100W Industrial Floodlight
+                  </h3>
+                  <p class="text-on-surface-variant text-sm leading-relaxed">
+                    IP66 waterproof rated heavy-duty floodlight. Perfect for
+                    security, outdoor events, and warehouse illumination.
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-3">
+                <a
+                  href="#preorder"
+                  class="block w-full gold-gradient text-on-secondary text-center py-3 rounded-lg font-bold hover:opacity-90 transition-all"
+                  >Preorder Now</a
+                >
+                <div class="flex gap-2 text-xs">
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToCart('100W Industrial Floodlight')"
+                  >
+                    + Add to Cart
+                  </button>
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToWishlist('100W Industrial Floodlight')"
+                  >
+                    Wishlist
+                  </button>
+                </div>
+                <div class="text-center text-xs text-secondary font-semibold">
+                  Reservations Open
+                </div>
+              </div>
+            </article>
+
+            <!-- COB LED Stage Wash -->
+            <article
+              class="bg-surface-container rounded-2xl overflow-hidden card-border-gold hover-lift flex flex-col justify-between"
+              id="cob-studio-light"
+            >
+              <div>
+                <div
+                  class="h-64 overflow-hidden relative bg-black/20 flex items-center justify-center p-6"
+                >
+                  <img
+                    class="max-h-full object-contain"
+                    src="assets/images/cob-stage-wash.jpg"
+                    alt="COB LED Stage Wash"
+                  />
+                  <span
+                    class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold"
+                    >From NGN 360,000</span
+                  >
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-xl font-bold text-on-surface">
+                    COB LED Stage Wash
+                  </h3>
+                  <p class="text-on-surface-variant text-sm leading-relaxed">
+                    High-power Chip-on-Board LED for powerful, uniform light
+                    coverage. Ideal for stage washes and studio backgrounds.
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-3">
+                <a
+                  href="#preorder"
+                  class="block w-full gold-gradient text-on-secondary text-center py-3 rounded-lg font-bold hover:opacity-90 transition-all"
+                  >Preorder Now</a
+                >
+                <div class="flex gap-2 text-xs">
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToCart('COB LED Stage Wash')"
+                  >
+                    + Add to Cart
+                  </button>
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToWishlist('COB LED Stage Wash')"
+                  >
+                    Wishlist
+                  </button>
+                </div>
+                <div class="text-center text-xs text-secondary font-semibold">
+                  Reservations Open
+                </div>
+              </div>
+            </article>
+
+            <!-- RGB Multi-Lens Par -->
+            <article
+              class="bg-surface-container rounded-2xl overflow-hidden card-border-gold hover-lift flex flex-col justify-between"
+              id="rgb-stage-light"
+            >
+              <div>
+                <div
+                  class="h-64 overflow-hidden relative bg-black/20 flex items-center justify-center p-6"
+                >
+                  <img
+                    class="max-h-full object-contain"
+                    src="assets/images/rgb-par-light.jpg"
+                    alt="RGB Multi-Lens Par"
+                  />
+                  <span
+                    class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold"
+                    >From NGN 270,000</span
+                  >
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-xl font-bold text-on-surface">
+                    RGB Multi-Lens Par
+                  </h3>
+                  <p class="text-on-surface-variant text-sm leading-relaxed">
+                    Versatile RGB color mixing stage light with 36+ lens array
+                    for dynamic lighting effects and atmospheric control.
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-3">
+                <a
+                  href="#preorder"
+                  class="block w-full gold-gradient text-on-secondary text-center py-3 rounded-lg font-bold hover:opacity-90 transition-all"
+                  >Preorder Now</a
+                >
+                <div class="flex gap-2 text-xs">
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToCart('RGB Multi-Lens Par')"
+                  >
+                    + Add to Cart
+                  </button>
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToWishlist('RGB Multi-Lens Par')"
+                  >
+                    Wishlist
+                  </button>
+                </div>
+                <div class="text-center text-xs text-secondary font-semibold">
+                  Reservations Open
+                </div>
+              </div>
+            </article>
+
+            <!-- Pro Moving Head Beam -->
+            <article
+              class="bg-surface-container rounded-2xl overflow-hidden card-border-gold hover-lift flex flex-col justify-between"
+              id="moving-head"
+            >
+              <div>
+                <div
+                  class="h-64 overflow-hidden relative bg-black/20 flex items-center justify-center p-6"
+                >
+                  <img
+                    class="max-h-full object-contain"
+                    src="assets/images/moving-head-beam.jpg"
+                    alt="Pro Moving Head Beam"
+                  />
+                  <span
+                    class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold"
+                    >From NGN 675,000</span
+                  >
+                </div>
+                <div class="p-6 space-y-3">
+                  <h3 class="text-xl font-bold text-on-surface">
+                    Pro Moving Head Beam
+                  </h3>
+                  <p class="text-on-surface-variant text-sm leading-relaxed">
+                    Advanced motorized beam light with pan, tilt, and strobe
+                    functions. Professional grade for concerts and nightclubs.
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 space-y-3">
+                <a
+                  href="#preorder"
+                  class="block w-full gold-gradient text-on-secondary text-center py-3 rounded-lg font-bold hover:opacity-90 transition-all"
+                  >Preorder Now</a
+                >
+                <div class="flex gap-2 text-xs">
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToCart('Pro Moving Head Beam')"
+                  >
+                    + Add to Cart
+                  </button>
+                  <button
+                    class="flex-grow bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/50 text-on-surface py-2 rounded-lg font-semibold transition-all"
+                    onclick="addToWishlist('Pro Moving Head Beam')"
+                  >
+                    Wishlist
+                  </button>
+                </div>
+                <div class="text-center text-xs text-secondary font-semibold">
+                  Reservations Open
+                </div>
+              </div>
+            </article>
           </div>
-          <div class="form-group">
-            <label for="company">Company / Organization</label>
-            <input type="text" id="company" placeholder="Optional" />
+        </div>
+      </section>
+
+      <!-- Preorder Form Section -->
+      <section
+        class="bg-surface-container/30 border border-outline-variant/20 rounded-2xl p-8 md:p-12 relative overflow-hidden"
+        id="preorder"
+      >
+        <div
+          class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-full pointer-events-none"
+        ></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Perk Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <span
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-secondary/40 bg-secondary/10 text-secondary text-label-sm font-label-sm uppercase tracking-wider"
+              >PRIORITY ACCESS</span
+            >
+            <h2 class="text-3xl md:text-4xl font-bold text-on-surface">
+              Join Our Priority Reservation List
+            </h2>
+            <p class="text-on-surface-variant leading-relaxed">
+              Register now to secure early access, fast delivery, and locked-in discount pricing for premium electronics and cooling solutions.
+            </p>
+            <ul class="space-y-4">
+              <li class="flex items-center gap-3 text-on-surface-variant">
+                <span class="material-symbols-outlined text-secondary"
+                  >check_circle</span
+                >
+                Exclusive technical documentation &amp; specs
+              </li>
+              <li class="flex items-center gap-3 text-on-surface-variant">
+                <span class="material-symbols-outlined text-secondary"
+                  >check_circle</span
+                >
+                Priority shipping &amp; doorstep delivery
+              </li>
+              <li class="flex items-center gap-3 text-on-surface-variant">
+                <span class="material-symbols-outlined text-secondary"
+                  >check_circle</span
+                >
+                Locked launch pricing &amp; 1-year product warranty
+              </li>
+              <li class="flex items-center gap-3 text-on-surface-variant">
+                <span class="material-symbols-outlined text-secondary"
+                  >check_circle</span
+                >
+                Fast direct WhatsApp / phone confirmation
+              </li>
+            </ul>
           </div>
-          <button type="submit" class="form-submit">⚡ Reserve My Slot</button>
-          <p class="form-note">No payment required now. You'll be contacted with next steps.</p>
-        </form>
+
+          <!-- Preorder Form -->
+          <div
+            class="lg:col-span-6 bg-surface-container p-8 rounded-2xl border border-outline-variant/30 shadow-xl"
+          >
+            <form
+              class="space-y-6"
+              id="preorderForm"
+              onsubmit="handlePreorder(event)"
+            >
+              <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                  <label
+                    class="text-xs uppercase font-bold text-secondary tracking-wider"
+                    for="firstName"
+                    >First Name</label
+                  >
+                  <input
+                    class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none"
+                    type="text"
+                    id="firstName"
+                    placeholder="Jordan"
+                    required
+                  />
+                </div>
+                <div class="space-y-2">
+                  <label
+                    class="text-xs uppercase font-bold text-secondary tracking-wider"
+                    for="lastName"
+                    >Last Name</label
+                  >
+                  <input
+                    class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none"
+                    type="text"
+                    id="lastName"
+                    placeholder="Clarke"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="space-y-2">
+                <label
+                  class="text-xs uppercase font-bold text-secondary tracking-wider"
+                  for="email"
+                  >Work Email</label
+                >
+                <input
+                  class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none"
+                  type="email"
+                  id="email"
+                  placeholder="you@company.com"
+                  required
+                />
+              </div>
+              <div class="space-y-2">
+                <label
+                  class="text-xs uppercase font-bold text-secondary tracking-wider"
+                  for="product"
+                  >Product of Interest</label
+                >
+                <select
+                  class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none appearance-none"
+                  id="product"
+                >
+                  <option value="">— Select a product —</option>
+                  <option value="wall_washer_bar">24-LED RGBW DMX Wall Washer Light Bar (NGN 115,000)</option>
+                  <option value="warm_cob_spotlight">Warm White COB Stage Spotlight (NGN 85,000)</option>
+                  <option value="ava_standing_fan">AVA 18" Premium Standing Fan (NGN 38,000)</option>
+                  <option value="festoon_lights">Outdoor Edison Festoon String Lights (NGN 24,000)</option>
+                  <option value="iwin_eco_fan">IWIN ECO Bpower 8" Rechargeable Desktop Fan (NGN 18,000)</option>
+                  <option value="iwin_foldable_fan">IWIN 8" Foldable Rechargeable Table &amp; Wall Fan (NGN 38,000)</option>
+                  <option value="lithium_fan">Lithium Electric Portable Fan (NGN 38,000)</option>
+                  <option value="tracklight">Pro Track Lighting</option>
+                  <option value="floodlight">100W Industrial Floodlight</option>
+                  <option value="cobstage">COB LED Stage Wash</option>
+                  <option value="rgbpar">RGB Multi-Lens Par</option>
+                  <option value="movinghead">Pro Moving Head Beam</option>
+                  <option value="cctv_system">Professional CCTV Security System Pack</option>
+                  <option value="cctv_camera">4G Solar Dual-Lens PTZ CCTV Camera (NGN 60,000)</option>
+                  <option value="all">Full Lighting &amp; Appliances Bundle</option>
+                </select>
+              </div>
+              <div class="space-y-2">
+                <label
+                  class="text-xs uppercase font-bold text-secondary tracking-wider"
+                  for="company"
+                  >Company / Organization</label
+                >
+                <input
+                  class="w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none"
+                  type="text"
+                  id="company"
+                  placeholder="Optional"
+                />
+              </div>
+              <button
+                class="w-full gold-gradient text-on-secondary py-4 rounded-xl font-bold text-lg hover:opacity-90 transition-all shadow-lg hover:shadow-xl"
+                type="submit"
+              >
+                Reserve My Slot
+              </button>
+              <p class="text-center text-xs text-on-surface-variant">
+                No payment required now. You'll be contacted with next steps.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="bg-surface-container-lowest w-full py-12 mt-20 border-t border-outline-variant/30 flex flex-col items-center text-center px-6 md:px-margin-desktop space-y-6 pb-24"
+    >
+      <div class="space-y-2">
+        <h2 class="text-2xl font-bold text-on-surface">
+          ILERI<span class="text-secondary">OLUWA</span>
+        </h2>
+        <p class="text-on-surface-variant text-body-md max-w-md">
+          Your trusted partner for electrical materials, charging solutions, and
+          professional event lighting rentals.
+        </p>
       </div>
-    </section>
-  </main>
+      <div class="flex gap-8 flex-wrap justify-center">
+        <a
+          class="text-on-surface-variant hover:text-secondary transition-colors text-sm font-semibold"
+          href="index.html"
+          >Home</a
+        >
+        <a
+          class="text-on-surface-variant hover:text-secondary transition-colors text-sm font-semibold"
+          href="services.html"
+          >Rentals</a
+        >
+        <a
+          class="text-on-surface-variant hover:text-secondary transition-colors text-sm font-semibold"
+          href="contact.html"
+          >Contact</a
+        >
+        <a
+          class="text-on-surface-variant hover:text-secondary transition-colors text-sm font-semibold"
+          href="preorder.html"
+          >Electronics</a
+        >
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-on-surface-variant">
+        <span class="inline-flex items-center gap-1 text-secondary font-semibold uppercase tracking-wider text-xs">
+          <span class="material-symbols-outlined text-base">phone</span>
+          Business Lines:
+        </span>
+        <a class="text-on-surface-variant hover:text-secondary transition-colors underline" href="tel:07042124628">0704 212 4628</a>
+        <a class="text-on-surface-variant hover:text-secondary transition-colors underline" href="tel:08078571657">0807 857 1657</a>
+      </div>
+      <p
+        class="text-on-surface-variant text-xs border-t border-outline-variant/30 pt-6 w-full"
+      >
+        © 2026 Ilerioluwa Electricals. All rights reserved.
+      </p>
+    </footer>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-bottom">
-      <span>© 2026 Micheals Webstore. All rights reserved.</span>
-      <span style="color:var(--accent-cyan);font-weight:600;">⚡ Micheals Webstore</span>
+    <!-- BottomNavBar (Mobile only) -->
+    <nav
+      class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 bg-surface-container border-t border-outline-variant shadow-lg lg:hidden rounded-t-2xl"
+    >
+      <a
+        class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all gap-1"
+        href="index.html"
+      >
+        <span class="material-symbols-outlined text-xl" data-icon="home"
+          >home</span
+        >
+        <span class="text-xs font-semibold">Home</span>
+      </a>
+      <a
+        class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all gap-1"
+        href="services.html"
+      >
+        <span class="material-symbols-outlined text-xl" data-icon="lightbulb"
+          >lightbulb</span
+        >
+        <span class="text-xs font-semibold">Rentals</span>
+      </a>
+      <a
+        class="flex flex-col items-center justify-center text-secondary font-bold gap-1"
+        href="preorder.html"
+      >
+        <span
+          class="material-symbols-outlined text-xl"
+          data-icon="shopping_bag"
+          style="font-variation-settings: &quot;FILL&quot; 1"
+          >shopping_bag</span
+        >
+        <span class="text-xs font-semibold">Shop</span>
+      </a>
+      <a
+        class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all gap-1"
+        href="contact.html"
+      >
+        <span class="material-symbols-outlined text-xl" data-icon="phone"
+          >phone</span
+        >
+        <span class="text-xs font-semibold">Contact</span>
+      </a>
+    </nav>
+
+    <!-- Cart Overlay & Side Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="side-drawer" id="side-drawer">
+      <div class="drawer-header">
+        <h2 id="drawer-title">Your Cart</h2>
+        <button class="close-drawer" id="close-drawer" aria-label="Close">
+          &times;
+        </button>
+      </div>
+      <div class="drawer-content" id="drawer-content">
+        <!-- items are dynamically loaded by assets/js/main.js -->
+        <div class="empty-state">Nothing here yet.</div>
+      </div>
     </div>
-  </footer>
 
-  <!-- TOAST -->
-  <div class="toast" id="toast">
-    <span class="toast-icon">⚡</span>
-    <span id="toast-msg">You're on the priority list!</span>
-  </div>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <span class="toast-icon"></span>
+      <span id="toast-msg">You're on the priority list!</span>
+    </div>
 
-  <script src="assets/js/main.js"></script>
-</body>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/ilerioluwa-menu.js"></script>
+  </body>
 </html>

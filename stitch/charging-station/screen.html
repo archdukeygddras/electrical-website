@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Charging Station - Ilerioluwa Electricals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-gold {
+            box-shadow: 0 0 20px rgba(234, 194, 78, 0.2);
+        }
+        .industrial-gradient {
+            background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
+        }
+        .glass-card {
+            background: rgba(27, 38, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .step-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, #eac24e, #eac24e 4px, transparent 4px, transparent 8px);
+            z-index: 0;
+        }
+        @media (max-width: 768px) {
+            .step-line::after { display: none; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#44474c",
+                      "background": "#111412",
+                      "secondary-fixed-dim": "#eac24e",
+                      "inverse-surface": "#e2e3df",
+                      "surface": "#111412",
+                      "on-surface": "#e2e3df",
+                      "on-secondary-container": "#352800",
+                      "on-primary-fixed": "#0f1c2c",
+                      "secondary": "#eac24e",
+                      "on-secondary-fixed-variant": "#584400",
+                      "error-container": "#93000a",
+                      "tertiary": "#e9c170",
+                      "tertiary-container": "#241800",
+                      "on-tertiary-fixed": "#261900",
+                      "tertiary-fixed-dim": "#e9c170",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-lowest": "#0c0f0d",
+                      "on-surface-variant": "#c4c6cc",
+                      "on-tertiary-container": "#a07e34",
+                      "on-tertiary": "#402d00",
+                      "on-secondary": "#3d2f00",
+                      "on-background": "#e2e3df",
+                      "secondary-container": "#b08c19",
+                      "surface-bright": "#373a37",
+                      "primary-fixed": "#d6e4f9",
+                      "secondary-fixed": "#ffe08e",
+                      "on-tertiary-fixed-variant": "#5c4200",
+                      "on-primary-fixed-variant": "#3a4859",
+                      "surface-container-low": "#1a1c1a",
+                      "surface-container": "#1e201e",
+                      "on-primary-container": "#768497",
+                      "tertiary-fixed": "#ffdea1",
+                      "primary-fixed-dim": "#bac8dc",
+                      "error": "#ffb4ab",
+                      "surface-container-high": "#282b28",
+                      "on-secondary-fixed": "#241a00",
+                      "surface-tint": "#bac8dc",
+                      "surface-dim": "#111412",
+                      "primary-container": "#0d1b2a",
+                      "primary": "#bac8dc",
+                      "surface-variant": "#333533",
+                      "inverse-primary": "#525f71",
+                      "outline": "#8e9196",
+                      "on-error": "#690005",
+                      "inverse-on-surface": "#2f312e",
+                      "on-primary": "#243141",
+                      "surface-container-highest": "#333533"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-desktop": "40px",
+                      "unit": "8px",
+                      "margin-mobile": "16px",
+                      "container-max-width": "1280px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Hanken Grotesk"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "title-md": ["Hanken Grotesk"],
+                      "label-sm": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary selection:text-on-secondary-fixed">
+<!-- Top App Bar -->
+<header class="bg-background dark:bg-background text-secondary dark:text-secondary border-b border-outline-variant dark:border-outline-variant shadow-sm flex justify-between items-center w-full px-margin-mobile h-16 sticky top-0 z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-title-md font-title-md font-bold tracking-tight text-secondary dark:text-secondary-fixed-dim">ILERIOLUWA</span>
+</div>
+<button class="p-2 hover:bg-surface-variant rounded-full transition-all" onclick="toggleDrawer()">
+<img alt="Menu" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0sxGoe_J3HkQfKt5X9_9G_D7DpayvXHItXfDLknjSNqVn3oT9iFG82dEV-ZK9ssQqO65ZSr9uNXaBt9kv-zAwdwgk84RZmQNiJEVvMbEJI1FvuT-Qqpa8oaoIR3s-3Tjgx26HRVttcS9xzUg4cEpX3vxnu8eWDpJZ_RFMhwgoLM_Bbsip-mUIrBuyykb2vgggzE2lZGaQuDfUylzfcSdZvnqtOOR9IQcBYlxt2dM4i2n_ZtOL5rCXkXgKit8rIEEoeICtT3UtFw"/>
+</button>
+</header>
+<!-- Navigation Drawer Overlay -->
+<div class="fixed inset-0 bg-black/60 z-[60] opacity-0 pointer-events-none transition-opacity duration-300" id="drawer-overlay" onclick="toggleDrawer()"></div>
+<!-- Navigation Drawer -->
+<aside class="fixed top-0 left-0 h-full w-80 bg-surface-dim dark:bg-surface-dim z-[70] -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col p-4 space-y-2" id="nav-drawer">
+<div class="flex items-center justify-between p-4 border-b border-outline-variant/30 mb-4">
+<span class="text-secondary font-bold text-title-md font-title-md">Ilerioluwa Electricals</span>
+<button class="material-symbols-outlined text-on-surface-variant" onclick="toggleDrawer()">close</button>
+</div>
+<nav class="flex flex-col space-y-1">
+<a class="text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-variant rounded-full mx-2 transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined">home</span> Home
+            </a>
+<a class="text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-variant rounded-full mx-2 transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined">shopping_cart</span> All Materials
+            </a>
+<a class="text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-variant rounded-full mx-2 transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined">festival</span> Light Rental
+            </a>
+<a class="bg-secondary-container text-on-secondary-container rounded-full mx-2 px-4 py-3 flex items-center gap-4" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">battery_charging_full</span> Charging Station
+            </a>
+<a class="text-on-surface-variant hover:text-on-surface px-4 py-3 hover:bg-surface-variant rounded-full mx-2 transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined">phone</span> Contact Us
+            </a>
+</nav>
+</aside>
+<main class="relative">
+<!-- Hero Section -->
+<section class="relative h-[70vh] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="A professional high-tech charging station hub with multiple glowing acrylic locker compartments in a dark, sleek industrial setting. The scene is illuminated by warm gold accent lights and cool blue LED indicators on the lockers. The environment is ultra-modern and premium, featuring brushed metallic surfaces and organized high-speed charging cables hanging neatly. The atmosphere projects reliability and technical expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuRH1snFXrqEoqZ50jUBMHsIDnJWUbhrZdIqpoVuwub5F0CgBx1-FoQzpkXov9qs7lxPEYoC1BjZGoSPQRwQEvBg0z9Yyzd99BUnZ6wMkyP2F7PRFvk9AcFOOtuHOtXS3-r3u5xSW1aImBxa4DUN60iuwSY6UYbuedaxms05raROQ9eT7XYXdTLMv9k8rq694vtxEjkYFOFPN4OqYl9swWeVtLCUTBoKA8A_2USZhy0cLdNvqBxyfTN8_1YKsRUwnvMPdQ4nixzg"/>
+</div>
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop relative z-20">
+<div class="max-w-2xl">
+<span class="bg-secondary/20 text-secondary border border-secondary/30 px-4 py-1 rounded-full text-label-sm font-label-sm mb-6 inline-block tracking-widest uppercase">Premium Power Hub</span>
+<h1 class="text-display-lg font-display-lg text-white mb-6 leading-tight">Elite High-Speed <span class="text-secondary">Charging Solution.</span></h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-8 max-w-lg">Experience the next generation of device security and rapid energy recovery. Simple, secure, and blazing fast.</p>
+<div class="flex flex-wrap gap-4">
+<button class="industrial-gradient text-on-secondary-fixed px-8 py-4 rounded-xl font-bold uppercase tracking-wider glow-gold hover:scale-105 transition-transform flex items-center gap-2">
+                            Locate Station <span class="material-symbols-outlined">near_me</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 3-Step Guide -->
+<section class="py-24 bg-surface">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="text-headline-lg font-headline-lg text-white mb-4">Simple 3-Step Guide</h2>
+<p class="text-on-surface-variant">Power up your devices in three effortless steps.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+<!-- Step 1 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full border-2 border-secondary flex items-center justify-center mb-6 bg-surface-container relative z-10 group-hover:bg-secondary group-hover:text-background transition-colors step-line">
+<span class="material-symbols-outlined text-4xl">lock_person</span>
+</div>
+<h3 class="text-title-md font-title-md text-white mb-3">1. Secure Locker</h3>
+<p class="text-on-surface-variant px-4">Place your smartphone or laptop in our military-grade secure biometric locker.</p>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full border-2 border-secondary flex items-center justify-center mb-6 bg-surface-container relative z-10 group-hover:bg-secondary group-hover:text-background transition-colors step-line">
+<span class="material-symbols-outlined text-4xl">power</span>
+</div>
+<h3 class="text-title-md font-title-md text-white mb-3">2. Connect High-Speed</h3>
+<p class="text-on-surface-variant px-4">Plug into our universal 65W PD cables, supporting all modern charging standards.</p>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full border-2 border-secondary flex items-center justify-center mb-6 bg-surface-container relative z-10 group-hover:bg-secondary group-hover:text-background transition-colors">
+<span class="material-symbols-outlined text-4xl">done_all</span>
+</div>
+<h3 class="text-title-md font-title-md text-white mb-3">3. Monitor &amp; Collect</h3>
+<p class="text-on-surface-variant px-4">Track your progress via the external display and collect your fully charged device.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Charging Sets -->
+<section class="py-24 bg-surface-container-low">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="text-headline-lg font-headline-lg text-white mb-12 border-l-4 border-secondary pl-6">Charging Sets</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Quick Boost -->
+<div class="glass-card p-8 rounded-2xl border border-outline-variant hover:border-secondary transition-all group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-secondary/10 rounded-xl">
+<span class="material-symbols-outlined text-secondary text-3xl">bolt</span>
+</div>
+<span class="text-secondary font-bold text-xl">₦1,500</span>
+</div>
+<h4 class="text-title-md font-title-md text-white mb-2">Quick Boost</h4>
+<p class="text-on-surface-variant mb-6 text-sm">Perfect for a rapid energy injection before your next meeting.</p>
+<div class="flex items-center gap-2 text-secondary text-sm mb-6">
+<span class="material-symbols-outlined text-sm">schedule</span> 30 Minutes
+                        </div>
+<button class="w-full py-3 rounded-lg border border-secondary text-secondary hover:bg-secondary hover:text-background transition-colors font-bold">Select Plan</button>
+</div>
+<!-- Full Charge -->
+<div class="bg-primary-container p-8 rounded-2xl border-2 border-secondary shadow-2xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 bg-secondary text-background px-4 py-1 text-label-sm font-bold uppercase rounded-bl-xl">Popular</div>
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-secondary/20 rounded-xl">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">battery_full</span>
+</div>
+<span class="text-secondary font-bold text-xl">₦3,500</span>
+</div>
+<h4 class="text-title-md font-title-md text-white mb-2">Full Charge</h4>
+<p class="text-on-surface-variant mb-6 text-sm">Comprehensive charging cycle for smartphones and tablets.</p>
+<div class="flex items-center gap-2 text-secondary text-sm mb-6">
+<span class="material-symbols-outlined text-sm">schedule</span> 90 Minutes
+                        </div>
+<button class="w-full py-3 rounded-lg industrial-gradient text-background font-bold hover:opacity-90 transition-all">Select Plan</button>
+</div>
+<!-- Overnight Secure -->
+<div class="glass-card p-8 rounded-2xl border border-outline-variant hover:border-secondary transition-all group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-secondary/10 rounded-xl">
+<span class="material-symbols-outlined text-secondary text-3xl">bedtime</span>
+</div>
+<span class="text-secondary font-bold text-xl">₦8,000</span>
+</div>
+<h4 class="text-title-md font-title-md text-white mb-2">Overnight Secure</h4>
+<p class="text-on-surface-variant mb-6 text-sm">Deep charge with maximum security for laptops and high-end gear.</p>
+<div class="flex items-center gap-2 text-secondary text-sm mb-6">
+<span class="material-symbols-outlined text-sm">schedule</span> 12 Hours
+                        </div>
+<button class="w-full py-3 rounded-lg border border-secondary text-secondary hover:bg-secondary hover:text-background transition-colors font-bold">Select Plan</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Bento -->
+<section class="py-24 bg-surface">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="md:col-span-2 bg-surface-container-high p-8 rounded-3xl border border-outline-variant flex flex-col justify-end min-h-[300px] relative overflow-hidden group">
+<img class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:scale-110 transition-transform duration-700" data-alt="Close-up artistic shot of various modern device connectors including USB-C, Lightning, and Micro-USB, neatly arranged on a dark metallic industrial surface. The scene features a high-end bokeh effect with golden light reflections on the copper pins of the connectors. The style is technical, crisp, and reinforces the theme of universal electrical compatibility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU8hBz6kFEJlLUizHqiUjKrv_j0U0yZY_OdjCAqjGUkhfzLARKpSA61mypfmCrs9KoHAiUtFmAD1pNsUooZezoaj4GghfArKZYiEp2OsZzi3ZoIxdpabMB80BPSjWoWa2LOjepqWjDMyGaX6JbJJplesKWwmpeCtljueaObUr5gNIdWhs37kbj3_Z5_oRHz5mkJ4xjUu2mxQG_I3wTdhuTo6nsVEVap32P8S82tosvCsdeTuIK-Vwe7v8RuAnvKL0cw-vOyvNXOA"/>
+<div class="relative z-10">
+<h3 class="text-headline-lg font-headline-lg text-white mb-2">Universal Compatibility</h3>
+<p class="text-on-surface-variant">Supporting iPhone, Android, and 65W Laptop charging standards.</p>
+</div>
+</div>
+<div class="bg-secondary p-8 rounded-3xl flex flex-col justify-between group">
+<span class="material-symbols-outlined text-background text-5xl group-hover:rotate-12 transition-transform">speed</span>
+<div>
+<h3 class="text-title-md font-title-md text-background font-bold mb-1">High-Speed 65W</h3>
+<p class="text-background/80 text-sm">Rapid PD charging for all compatible devices.</p>
+</div>
+</div>
+<div class="bg-surface-container-highest p-8 rounded-3xl border border-outline-variant flex flex-col justify-between group">
+<span class="material-symbols-outlined text-secondary text-5xl group-hover:scale-110 transition-transform">security</span>
+<div>
+<h3 class="text-title-md font-title-md text-white mb-1">Secure Lockers</h3>
+<p class="text-on-surface-variant text-sm">Fingerprint and PIN code protection.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest text-secondary dark:text-secondary w-full py-8 mt-16 border-t border-outline-variant/30 flex flex-col items-center text-center px-margin-mobile space-y-4 pb-24">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-secondary font-title-md font-bold">Ilerioluwa Electricals</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-md">© 2024 Ilerioluwa Electricals. Your Trusted Plug for Industrial and Residential Power Solutions.</p>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm" href="#">Facebook</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm" href="#">Instagram</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm" href="#">WhatsApp</a>
+</div>
+</footer>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-surface-container border-t border-outline-variant dark:border-outline-variant shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-2" href="#">
+<span class="material-symbols-outlined">electrical_services</span>
+<span class="text-label-sm font-label-sm">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary font-bold hover:bg-surface-container-high transition-all px-4 py-2 scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">battery_charging_full</span>
+<span class="text-label-sm font-label-sm">Charge</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-2" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span class="text-label-sm font-label-sm">Contact</span>
+</a>
+</nav>
+<script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('nav-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            const isOpen = drawer.style.transform === 'translateX(0%)';
+            
+            if (isOpen) {
+                drawer.style.transform = 'translateX(-100%)';
+                overlay.style.opacity = '0';
+                overlay.style.pointerEvents = 'none';
+            } else {
+                drawer.style.transform = 'translateX(0%)';
+                overlay.style.opacity = '1';
+                overlay.style.pointerEvents = 'auto';
+            }
+        }
+    </script>
+</body></html>

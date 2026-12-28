@@ -1,37 +1,193 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = savedTheme ? savedTheme === "dark" : (prefersDark || document.documentElement.classList.contains("dark"));
+          document.documentElement.classList.toggle("dark", isDark);
+          if (document.body) {
+            document.body.classList.toggle("dark-mode", isDark);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Browse and order electrical equipment from our grid catalog. Open each item to view price and remaining units."
-    />
-    <title>Micheals Webstore | Equipment Order</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <title>Ilerioluwa Electricals | Equipment</title>
     <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
-  <body>
+  <body class="equipment-page">
+    <!-- Navigation Drawer Overlay -->
+    <div
+      class="fixed inset-0 bg-black/60 z-[60]"
+      id="nav-overlay-mobile"
+      onclick="toggleMobileMenu(false)"
+      style="display: none"
+    ></div>
+    <!-- Navigation Drawer -->
+    <aside
+      class="fixed top-0 left-0 h-full w-72 bg-surface-container-low z-[70] flex flex-col shadow-2xl border-r border-outline-variant/30"
+      id="nav-drawer-mobile"
+      style="
+        display: none;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      "
+    >
+      <div
+        class="p-6 border-b border-outline-variant/30 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2">
+          <span
+            class="material-symbols-outlined text-secondary text-2xl"
+            >bolt</span
+          >
+          <h1
+            class="text-title-md font-title-md font-bold tracking-tight text-secondary"
+          >
+            ILERIOLUWA
+          </h1>
+        </div>
+        <button
+          class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors cursor-pointer"
+          onclick="toggleMobileMenu(false)"
+        >
+          close
+        </button>
+      </div>
+      <nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
+        <a
+          class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+          href="index.html"
+          onclick="toggleMobileMenu(false)"
+        >
+          <span class="material-symbols-outlined">home</span>
+          <span>Home</span>
+        </a>
+        <a
+          class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+          href="menu.html"
+          onclick="toggleMobileMenu(false)"
+        >
+          <span class="material-symbols-outlined">inventory_2</span>
+          <span>Materials</span>
+        </a>
+        <a
+          class="flex items-center gap-4 px-4 py-3 rounded-lg text-secondary bg-surface-variant font-bold transition-colors"
+          href="equipment-order.html"
+          onclick="toggleMobileMenu(false)"
+        >
+          <span class="material-symbols-outlined">construction</span>
+          <span>Equipment</span>
+        </a>
+        <a
+          class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+          href="solar-cctv.html"
+          onclick="toggleMobileMenu(false)"
+        >
+          <span class="material-symbols-outlined">solar_power</span>
+          <span>Solar &amp; CCTV</span>
+        </a>
+        <a
+          class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+          href="services.html"
+          onclick="toggleMobileMenu(false)"
+        >
+          <span class="material-symbols-outlined">lightbulb</span>
+          <span>Event Rentals</span>
+        </a>
+        <a
+          class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+          href="preorder.html"
+          onclick="toggleMobileMenu(false)"
+        >
+          <span class="material-symbols-outlined">devices</span>
+          <span>Electronics</span>
+        </a>
+        <a
+          class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+          href="charging-station.html"
+          onclick="toggleMobileMenu(false)"
+        >
+          <span class="material-symbols-outlined">battery_charging_full</span>
+          <span>Charging Station</span>
+        </a>
+        <a
+          class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+          href="contact.html"
+          onclick="toggleMobileMenu(false)"
+        >
+          <span class="material-symbols-outlined">location_on</span>
+          <span>Contact Us</span>
+        </a>
+      </nav>
+      <div class="p-6 border-t border-outline-variant/30 space-y-3" id="drawer-auth-actions">
+        <a
+          href="login.html"
+          class="w-full gold-gradient text-on-secondary py-3 rounded-lg font-bold shadow-lg hover:opacity-90 transition-opacity block text-center"
+          >Login</a
+        >
+        <a
+          href="register.html"
+          class="w-full border border-secondary text-secondary py-3 rounded-lg font-bold hover:bg-secondary/10 transition-all block text-center"
+          >Sign Up</a
+        >
+      </div>
+    </aside>
+
     <header class="site-header">
       <div class="nav-inner">
-        <a href="index.html" class="brand">Micheals<span>Webstore</span></a>
+        <a href="index.html" class="brand"
+          >Ilerioluwa<span>Electricals</span></a
+        >
         <nav>
-          <ul class="site-nav">
+          <ul class="site-nav hidden md:flex items-center gap-4">
             <li><a href="index.html">Home</a></li>
-            <li><a href="services.html">Installations</a></li>
-            <li><a href="preorder.html">Gadgets</a></li>
-            <li><a href="equipment-order.html" class="active">Equipment Order</a></li>
-            <li><a href="charging-streak.html">Charging Streak</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="equipment-order.html" class="active">Equipment</a></li>
           </ul>
         </nav>
-        <a href="equipment-order.html" class="nav-cta hide-mobile">Order Equipment →</a>
-        <button class="menu-toggle" aria-label="Toggle navigation">Menu</button>
+        <div class="header-actions">
+          <button id="cart-toggle" class="icon-btn" aria-label="View Cart">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path
+                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+              ></path>
+            </svg>
+            <span class="badge" id="cart-count">0</span>
+          </button>
+          <button
+            id="wishlist-toggle"
+            class="icon-btn"
+            aria-label="View Wishlist"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+              ></path>
+            </svg>
+            <span class="badge" id="wishlist-count">0</span>
+          </button>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme" onclick="toggleTheme()">
+            <span class="material-symbols-outlined sun">light_mode</span>
+            <span class="material-symbols-outlined moon">dark_mode</span>
+          </button>
+          <button class="menu-toggle cursor-pointer" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" type="button"><span class="material-symbols-outlined">menu</span></button>
+        </div>
       </div>
     </header>
 
@@ -41,59 +197,164 @@
           <div class="section-tag">Equipment Catalog</div>
           <h1 class="section-title">Order Electrical Equipment</h1>
           <p class="section-desc">
-            Click any item in the grid to open its own page with detailed pricing and units
-            remaining. Placeholder values can be replaced with your final inventory list.
+            Browse available equipment, open each item for details, or add it to
+            your cart.
           </p>
         </div>
 
         <div class="equipment-grid">
           <article class="equipment-card">
-            <span class="equipment-price">NGN 48,000</span>
-            <h3>Smart Energy Meter</h3>
-            <p>Digital power monitor with remote usage tracking.</p>
-            <a class="equipment-link" href="equipment/smart-energy-meter.html">View Details</a>
-          </article>
-          <article class="equipment-card">
-            <span class="equipment-price">NGN 95,000</span>
+            <div class="equipment-thumb">
+              <img
+                loading="lazy"
+                src="assets/images/stitch-home-services-grid/image-01.jpg"
+                alt="Automatic Changeover Switch"
+              />
+            </div>
             <h3>Automatic Changeover Switch</h3>
-            <p>Safe transition between generator and utility supply.</p>
-            <a class="equipment-link" href="equipment/automatic-changeover-switch.html">View Details</a>
+            <p>Automatic power transfer for homes and businesses.</p>
+            <div class="hero-actions">
+              <a
+                class="btn-secondary"
+                href="equipment/automatic-changeover-switch.html"
+                >View Details</a
+              >
+              <button
+                class="btn"
+                onclick="addToCart('Automatic Changeover Switch')"
+              >
+                Add to Cart
+              </button>
+            </div>
           </article>
           <article class="equipment-card">
-            <span class="equipment-price">NGN 22,500</span>
-            <h3>Surge Protection Kit</h3>
-            <p>Multi-point surge shield for sensitive electronics.</p>
-            <a class="equipment-link" href="equipment/surge-protection-kit.html">View Details</a>
+            <div class="equipment-thumb">
+              <img
+                loading="lazy"
+                src="assets/images/stitch-home-services-grid/image-02.jpg"
+                alt="Copper Wiring Bundle"
+              />
+            </div>
+            <h3>Copper Wiring Bundle</h3>
+            <p>
+              Durable copper cable bundle for safe electrical installations.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn-secondary"
+                href="equipment/copper-wiring-bundle.html"
+                >View Details</a
+              >
+              <button class="btn" onclick="addToCart('Copper Wiring Bundle')">
+                Add to Cart
+              </button>
+            </div>
           </article>
           <article class="equipment-card">
-            <span class="equipment-price">NGN 63,000</span>
+            <div class="equipment-thumb">
+              <img
+                loading="lazy"
+                src="assets/images/stitch-charging-station/image-02.jpg"
+                alt="EV Wall Charger Basic"
+              />
+            </div>
+            <h3>EV Wall Charger Basic</h3>
+            <p>Wall-mounted EV charging unit for reliable charging access.</p>
+            <div class="hero-actions">
+              <a
+                class="btn-secondary"
+                href="equipment/ev-wall-charger-basic.html"
+                >View Details</a
+              >
+              <button class="btn" onclick="addToCart('EV Wall Charger Basic')">
+                Add to Cart
+              </button>
+            </div>
+          </article>
+          <article class="equipment-card">
+            <div class="equipment-thumb">
+              <img
+                loading="lazy"
+                src="assets/images/stitch-home-services-grid/image-03.jpg"
+                alt="Industrial Circuit Breaker Set"
+              />
+            </div>
             <h3>Industrial Circuit Breaker Set</h3>
             <p>Heavy-duty breaker set for commercial electrical lines.</p>
-            <a class="equipment-link" href="equipment/industrial-circuit-breaker-set.html">View Details</a>
+            <div class="hero-actions">
+              <a
+                class="btn-secondary"
+                href="equipment/industrial-circuit-breaker-set.html"
+                >View Details</a
+              >
+              <button
+                class="btn"
+                onclick="addToCart('Industrial Circuit Breaker Set')"
+              >
+                Add to Cart
+              </button>
+            </div>
           </article>
           <article class="equipment-card">
-            <span class="equipment-price">NGN 12,800</span>
+            <div class="equipment-thumb">
+              <img
+                loading="lazy"
+                src="assets/images/track-light.png"
+                alt="LED Panel Light Pack"
+              />
+            </div>
             <h3>LED Panel Light Pack</h3>
-            <p>Energy-saving ceiling panel lights for office spaces.</p>
-            <a class="equipment-link" href="equipment/led-panel-light-pack.html">View Details</a>
+            <p>Energy-efficient panel lights for homes, offices, and shops.</p>
+            <div class="hero-actions">
+              <a
+                class="btn-secondary"
+                href="equipment/led-panel-light-pack.html"
+                >View Details</a
+              >
+              <button class="btn" onclick="addToCart('LED Panel Light Pack')">
+                Add to Cart
+              </button>
+            </div>
           </article>
           <article class="equipment-card">
-            <span class="equipment-price">NGN 38,400</span>
-            <h3>Solar Charge Controller</h3>
-            <p>Charge balancing unit for solar battery systems.</p>
-            <a class="equipment-link" href="equipment/solar-charge-controller.html">View Details</a>
+            <div class="equipment-thumb">
+              <img
+                loading="lazy"
+                src="assets/images/stitch-materials-services/image-04.jpg"
+                alt="Smart Energy Meter"
+              />
+            </div>
+            <h3>Smart Energy Meter</h3>
+            <p>Track power usage with a modern smart metering device.</p>
+            <div class="hero-actions">
+              <a class="btn-secondary" href="equipment/smart-energy-meter.html"
+                >View Details</a
+              >
+              <button class="btn" onclick="addToCart('Smart Energy Meter')">
+                Add to Cart
+              </button>
+            </div>
           </article>
           <article class="equipment-card">
-            <span class="equipment-price">NGN 18,600</span>
-            <h3>Copper Wiring Bundle</h3>
-            <p>Insulated copper cable kit for residential wiring jobs.</p>
-            <a class="equipment-link" href="equipment/copper-wiring-bundle.html">View Details</a>
-          </article>
-          <article class="equipment-card">
-            <span class="equipment-price">NGN 41,300</span>
-            <h3>EV Wall Charger Basic</h3>
-            <p>Compact home EV charging station with safety cutoff.</p>
-            <a class="equipment-link" href="equipment/ev-wall-charger-basic.html">View Details</a>
+            <div class="equipment-thumb">
+              <img
+                loading="lazy"
+                src="assets/images/stitch-materials-services/image-05.jpg"
+                alt="Surge Protection Kit"
+              />
+            </div>
+            <h3>Surge Protection Kit</h3>
+            <p>Protect appliances and wiring from voltage spikes.</p>
+            <div class="hero-actions">
+              <a
+                class="btn-secondary"
+                href="equipment/surge-protection-kit.html"
+                >View Details</a
+              >
+              <button class="btn" onclick="addToCart('Surge Protection Kit')">
+                Add to Cart
+              </button>
+            </div>
           </article>
         </div>
       </section>
@@ -101,11 +362,34 @@
 
     <footer>
       <div class="footer-bottom">
-        <span>&copy; 2026 Micheals Webstore. All rights reserved.</span>
-        <span style="color: var(--accent-cyan); font-weight: 600;">⚡ Micheals Webstore</span>
+        <span>&copy; 2026 Ilerioluwa Electricals. All rights reserved.</span>
+        <div class="footer-contact-lines">
+          <span>Business Lines:</span>
+          <a href="tel:07042124628">0704 212 4628</a>
+          <a href="tel:08078571657">0807 857 1657</a>
+        </div>
+        <span style="color: var(--accent-cyan); font-weight: 600"
+          >Equipment</span
+        >
       </div>
     </footer>
 
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="side-drawer" id="side-drawer">
+      <div class="drawer-header">
+        <h2 id="drawer-title">Your Cart</h2>
+        <button class="close-drawer" id="close-drawer" aria-label="Close">
+          x
+        </button>
+      </div>
+      <div class="drawer-content" id="drawer-content">
+        <div class="empty-state">Nothing here yet.</div>
+      </div>
+    </div>
+    <div class="toast" id="toast">
+      <span class="toast-icon">!</span>
+      <span id="toast-msg">Updated</span>
+    </div>
     <script src="assets/js/main.js"></script>
   </body>
 </html>

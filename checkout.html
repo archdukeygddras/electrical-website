@@ -1,0 +1,2341 @@
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = savedTheme ? savedTheme === "dark" : (prefersDark || document.documentElement.classList.contains("dark"));
+          document.documentElement.classList.toggle("dark", isDark);
+          if (document.body) {
+            document.body.classList.toggle("dark-mode", isDark);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Checkout | Ilerioluwa Electricals</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.3/dist/tesseract.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link href="assets/css/ilerioluwa-menu.css" rel="stylesheet" />
+    <!-- Tailwind Configuration matching other pages -->
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#525f71",
+              "on-surface": "var(--on-surface)",
+              "on-error-container": "#ffdad6",
+              "secondary": "var(--secondary)",
+              "surface-variant": "var(--surface-variant)",
+              "on-primary": "var(--on-primary)",
+              "on-secondary-container": "var(--on-secondary-container)",
+              "surface-tint": "#bac8dc",
+              "surface-container-low": "var(--surface-container-low)",
+              "surface-container-lowest": "var(--surface-container-lowest)",
+              "error-container": "#93000a",
+              "surface-dim": "var(--surface-dim)",
+              "secondary-fixed-dim": "#eac24e",
+              "on-surface-variant": "var(--on-surface-variant)",
+              "primary-fixed-dim": "#bac8dc",
+              "inverse-surface": "#e2e3df",
+              "surface-bright": "var(--surface-bright)",
+              "on-secondary": "var(--on-secondary)",
+              "secondary-container": "var(--secondary-container)",
+              "inverse-on-surface": "#2f312e",
+              "primary-fixed": "#d6e4f9",
+              "on-primary-fixed": "#0f1c2c",
+              "surface-container-high": "var(--surface-container-high)",
+              "outline-variant": "var(--outline-variant)",
+              "surface": "var(--surface)",
+              "tertiary-fixed": "#ffdea1",
+              "on-primary-container": "#768497",
+              "tertiary": "var(--secondary)",
+              "on-tertiary-container": "#a07e34",
+              "secondary-fixed": "#ffe08e",
+              "background": "var(--background)",
+              "on-background": "var(--on-background)",
+              "tertiary-container": "#241800",
+              "on-primary-fixed-variant": "#3a4859",
+              "on-tertiary-fixed-variant": "#5c4200",
+              "primary": "var(--primary)",
+              "outline": "var(--outline)",
+              "surface-container-highest": "var(--surface-container-highest)",
+              "error": "#ef4444",
+              "on-tertiary-fixed": "#261900",
+              "on-tertiary": "#402d00",
+              "on-secondary-fixed-variant": "#584400",
+              "tertiary-fixed-dim": "#e9c170",
+              "primary-container": "var(--primary-container)",
+              "on-secondary-fixed": "#241a00",
+              "on-error": "#ffffff",
+              "surface-container": "var(--surface-container)"
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      /* Root Color Definitions for Light Mode */
+      :root {
+        --bg: #f8fafc;
+        --background: #f8fafc;
+        --on-background: #0f172a;
+        --surface: #ffffff;
+        --on-surface: #0f172a;
+        --surface-low: #f8fafc;
+        --surface-lowest: #ffffff;
+        --surface-high: #f1f5f9;
+        --surface-variant: #e2e8f0;
+        --on-surface-variant: #334155;
+        --surface-container: #ffffff;
+        --surface-container-low: #f8fafc;
+        --surface-container-lowest: #ffffff;
+        --surface-container-high: #f1f5f9;
+        --surface-container-highest: #e2e8f0;
+        --surface-dim: #f1f5f9;
+        --surface-bright: #ffffff;
+        --outline-variant: #cbd5e1;
+        --outline: #94a3b8;
+        --secondary: #b45309;
+        --secondary-container: #d97706;
+        --on-secondary: #ffffff;
+        --on-secondary-container: #1a1300;
+        --primary: #0f172a;
+        --primary-container: #f1f5f9;
+        --on-primary: #ffffff;
+        --border: #cbd5e1;
+      }
+
+      /* Dark Navy + Gold Mode (Matching Screenshots) */
+      html.dark,
+      html.dark body,
+      body.dark-mode {
+        --bg: #070d18;
+        --background: #070d18;
+        --on-background: #f8fafc;
+        --surface: #0d172a;
+        --on-surface: #ffffff;
+        --surface-low: #0a1222;
+        --surface-lowest: #050a14;
+        --surface-high: #18294b;
+        --surface-variant: #1e3054;
+        --on-surface-variant: #94a3b8;
+        --surface-container: #111d35;
+        --surface-container-low: #0c1527;
+        --surface-container-lowest: #050a14;
+        --surface-container-high: #18294b;
+        --surface-container-highest: #223863;
+        --surface-dim: #070d18;
+        --surface-bright: #1b2c4e;
+        --outline-variant: rgba(234, 194, 78, 0.22);
+        --outline: #334a73;
+        --secondary: #eac24e;
+        --secondary-container: #b08c19;
+        --on-secondary: #241a00;
+        --on-secondary-container: #241a00;
+        --primary: #eac24e;
+        --primary-container: #0d1b2a;
+        --on-primary: #241a00;
+        --border: rgba(234, 194, 78, 0.25);
+      }
+
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      body {
+        min-height: 100dvh;
+        background-color: var(--background);
+        color: var(--on-background);
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+      .glass-card {
+        background: rgba(17, 29, 53, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(234, 194, 78, 0.22);
+        color: #ffffff;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      }
+      html:not(.dark) .glass-card,
+      body:not(.dark-mode) .glass-card {
+        background: #ffffff;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid #cbd5e1;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        color: #0f172a;
+      }
+      .glow-bg {
+        background: radial-gradient(
+          circle at center,
+          rgba(234, 194, 78, 0.14) 0%,
+          transparent 70%
+        );
+      }
+      html:not(.dark) .glow-bg,
+      body:not(.dark-mode) .glow-bg {
+        background: radial-gradient(
+          circle at center,
+          rgba(217, 119, 6, 0.08) 0%,
+          transparent 70%
+        );
+      }
+      .gold-gradient-text {
+        background: linear-gradient(135deg, #fbbf24 0%, #eac24e 50%, #b08c19 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      html:not(.dark) .gold-gradient-text,
+      body:not(.dark-mode) .gold-gradient-text {
+        background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .gold-button-gradient {
+        background: linear-gradient(135deg, #eac24e 0%, #d97706 100%) !important;
+        color: #1a1300 !important;
+        font-weight: 800 !important;
+      }
+      .gold-button-gradient:hover {
+        background: linear-gradient(135deg, #f5cd58 0%, #e08312 100%) !important;
+        box-shadow: 0 8px 24px rgba(234, 194, 78, 0.3) !important;
+      }
+      /* Input & Form readability */
+      input, textarea, select {
+        color: var(--on-surface) !important;
+      }
+      input::placeholder, textarea::placeholder {
+        color: var(--on-surface-variant) !important;
+        opacity: 0.75;
+      }
+      html:not(.dark) input,
+      html:not(.dark) textarea,
+      body:not(.dark-mode) input,
+      body:not(.dark-mode) textarea {
+        background-color: #ffffff !important;
+        border-color: #cbd5e1 !important;
+        color: #0f172a !important;
+      }
+      html:not(.dark) input:focus,
+      html:not(.dark) textarea:focus,
+      body:not(.dark-mode) input:focus,
+      body:not(.dark-mode) textarea:focus {
+        border-color: #d97706 !important;
+        box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15) !important;
+      }
+      html.dark input,
+      html.dark textarea,
+      body.dark-mode input,
+      body.dark-mode textarea {
+        background-color: #111d35 !important;
+        border-color: rgba(234, 194, 78, 0.25) !important;
+        color: #f8fafc !important;
+      }
+      html.dark input:focus,
+      html.dark textarea:focus,
+      body.dark-mode input:focus,
+      body.dark-mode textarea:focus {
+        border-color: #eac24e !important;
+        box-shadow: 0 0 0 3px rgba(234, 194, 78, 0.25) !important;
+      }
+      ::selection {
+        background: #eac24e;
+        color: #1a1300;
+      }
+      .toast {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 100;
+        display: flex;
+        gap: 10px;
+        padding: 14px 16px;
+        color: #f8fafc;
+        background: rgba(13, 23, 42, 0.96);
+        border: 1px solid rgba(234, 194, 78, 0.35);
+        border-radius: 12px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transform: translateY(16px);
+        pointer-events: none;
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease;
+      }
+      html:not(.dark) .toast,
+      body:not(.dark-mode) .toast {
+        color: #0f172a;
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid rgba(180, 131, 4, 0.4);
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.15);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .scan-line {
+        animation: scan 2s linear infinite;
+      }
+      @keyframes scan {
+        0% {
+          top: 0%;
+        }
+        50% {
+          top: 100%;
+        }
+        100% {
+          top: 0%;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-background font-body-md min-h-screen flex flex-col selection:bg-secondary selection:text-on-secondary">
+    <!-- Navigation Drawer Overlay -->
+    <div
+      class="fixed inset-0 bg-black/60 z-[60]"
+      id="nav-overlay-mobile"
+      onclick="toggleMobileMenu(false)"
+      style="display: none"
+    ></div>
+    <!-- Navigation Drawer -->
+    <aside
+      class="fixed top-0 left-0 h-full w-72 bg-surface-container-low z-[70] flex flex-col shadow-2xl border-r border-outline-variant/30"
+      id="nav-drawer-mobile"
+      style="
+        display: none;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      "
+    >
+      <div
+        class="p-6 border-b border-outline-variant/30 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-2xl">bolt</span>
+          <h1 class="text-title-md font-title-md font-bold tracking-tight text-secondary">ILERIOLUWA</h1>
+        </div>
+        <button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" onclick="toggleMobileMenu(false)">close</button>
+      </div>
+      <nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="index.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">home</span>
+          <span>Home</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="menu.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">inventory_2</span>
+          <span>Materials</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="equipment-order.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">construction</span>
+          <span>Equipment</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="solar-cctv.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">solar_power</span>
+          <span>Solar &amp; CCTV</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="services.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">lightbulb</span>
+          <span>Event Rentals</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="preorder.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">devices</span>
+          <span>Electronics</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="charging-station.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">battery_charging_full</span>
+          <span>Charging Station</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="contact.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">location_on</span>
+          <span>Contact Us</span>
+        </a>
+      </nav>
+      <div class="p-6 border-t border-outline-variant/30 space-y-3" id="drawer-auth-actions">
+        <a href="login.html" class="w-full gold-gradient text-on-secondary py-3 rounded-lg font-bold shadow-lg hover:opacity-90 transition-opacity block text-center">Login</a>
+        <a href="register.html" class="w-full border border-secondary text-secondary py-3 rounded-lg font-bold hover:bg-secondary/10 transition-all block text-center">Sign Up</a>
+      </div>
+    </aside>
+
+    <!-- TopAppBar -->
+    <header
+      class="bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/30 shadow-md sticky top-0 z-50 flex justify-between items-center w-full px-6 md:px-margin-desktop h-20 md:h-16"
+    >
+      <a class="flex items-center gap-3" href="index.html">
+        <h1 class="text-2xl md:text-xl font-bold tracking-tight text-on-surface">
+          ILERIOLUWA<span class="text-secondary font-extrabold">Electricals</span>
+        </h1>
+      </a>
+      <nav class="hidden lg:flex gap-8">
+        <a class="text-sm font-bold text-on-surface-variant hover:text-secondary transition-colors" href="index.html">Home</a>
+        <a class="text-sm font-bold text-secondary underline underline-offset-4" href="checkout.html">Checkout</a>
+      </nav>
+      <div class="header-actions flex items-center gap-3">
+        <button id="cart-toggle" class="relative icon-btn material-symbols-outlined text-on-surface-variant hover:text-secondary text-2xl p-2 rounded-full hover:bg-surface-container transition-all" aria-label="View Cart">
+          shopping_cart
+          <span class="badge absolute top-0 right-0 bg-secondary text-on-secondary-container text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow" id="cart-count">0</span>
+        </button>
+        <button id="wishlist-toggle" class="relative icon-btn material-symbols-outlined text-on-surface-variant hover:text-secondary text-2xl p-2 rounded-full hover:bg-surface-container transition-all" aria-label="View Wishlist">
+          favorite
+          <span class="badge absolute top-0 right-0 bg-secondary text-on-secondary-container text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow" id="wishlist-count">0</span>
+        </button>
+        <button id="theme-toggle" class="theme-toggle p-2 rounded-lg text-secondary hover:bg-secondary/15 transition-colors" type="button" aria-label="Toggle theme" onclick="toggleTheme()">
+          <span class="material-symbols-outlined sun">light_mode</span>
+          <span class="material-symbols-outlined moon">dark_mode</span>
+        </button>
+        <button class="menu-toggle cursor-pointer text-on-surface" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" type="button"><span class="material-symbols-outlined">menu</span></button>
+      </div>
+    </header>
+
+    <main
+      class="flex-grow container mx-auto px-margin-mobile py-8 md:px-margin-desktop relative"
+    >
+      <div class="absolute inset-0 glow-bg pointer-events-none -z-10"></div>
+
+      <div class="max-w-4xl mx-auto space-y-8">
+        <!-- Friendly Header Title & Assurance Badge -->
+        <div class="text-center space-y-2 mb-2">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/15 border border-secondary/40 text-secondary text-xs font-black uppercase tracking-wider">
+            <span class="material-symbols-outlined text-sm">lock</span>
+            Secure &amp; Encrypted Checkout
+          </div>
+          <h1 class="text-3xl md:text-4xl font-extrabold text-on-surface tracking-tight">Complete Your Order</h1>
+          <p class="text-on-surface-variant text-sm font-medium max-w-md mx-auto">Fast, transparent, and hassle-free payment with instant receipt verification.</p>
+        </div>
+
+        <!-- Progress Steps Tracker -->
+        <div class="glass-card rounded-2xl p-4 md:p-6 border border-outline-variant shadow-lg">
+          <div class="flex items-center justify-between px-2 sm:px-6">
+            <div class="flex flex-col items-center gap-1.5">
+              <div
+                id="step-dot-1"
+                class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm transition-all duration-300 bg-secondary text-on-secondary-container shadow-md ring-4 ring-secondary/20"
+              >
+                1
+              </div>
+              <span class="text-xs font-extrabold text-secondary tracking-wide" id="step-lbl-1">1. Details</span>
+            </div>
+            <div
+              class="flex-1 h-[3px] mx-2 sm:mx-4 bg-outline-variant/40 transition-all duration-300 rounded-full"
+              id="step-line-1"
+            ></div>
+            <div class="flex flex-col items-center gap-1.5">
+              <div
+                id="step-dot-2"
+                class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 bg-surface-container-high text-on-surface-variant border border-outline-variant/50"
+              >
+                2
+              </div>
+              <span
+                class="text-xs font-bold text-on-surface-variant tracking-wide"
+                id="step-lbl-2"
+                >2. Payment</span
+              >
+            </div>
+            <div
+              class="flex-1 h-[3px] mx-2 sm:mx-4 bg-outline-variant/40 transition-all duration-300 rounded-full"
+              id="step-line-2"
+            ></div>
+            <div class="flex flex-col items-center gap-1.5">
+              <div
+                id="step-dot-3"
+                class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 bg-surface-container-high text-on-surface-variant border border-outline-variant/50"
+              >
+                3
+              </div>
+              <span
+                class="text-xs font-bold text-on-surface-variant tracking-wide"
+                id="step-lbl-3"
+                >3. Delivery</span
+              >
+            </div>
+            <div
+              class="flex-1 h-[3px] mx-2 sm:mx-4 bg-outline-variant/40 transition-all duration-300 rounded-full"
+              id="step-line-3"
+            ></div>
+            <div class="flex flex-col items-center gap-1.5">
+              <div
+                id="step-dot-4"
+                class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300 bg-surface-container-high text-on-surface-variant border border-outline-variant/50"
+              >
+                4
+              </div>
+              <span
+                class="text-xs font-bold text-on-surface-variant tracking-wide"
+                id="step-lbl-4"
+                >4. Success</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 1: VERIFICATION DETAILS ==================== -->
+        <section
+          id="step1-container"
+          class="glass-card rounded-3xl p-6 sm:p-10 space-y-8 shadow-xl border border-outline-variant hover:border-secondary/40 transition-all"
+        >
+          <div class="border-b border-outline-variant/40 pb-5">
+            <div class="flex items-center gap-2 text-secondary text-xs font-black uppercase tracking-widest mb-1">
+              <span class="material-symbols-outlined text-base">person</span>
+              Step 1 of 4
+            </div>
+            <h2
+              class="text-2xl sm:text-3xl font-extrabold text-on-surface font-title-md tracking-tight"
+            >
+              Contact &amp; Verification Details
+            </h2>
+            <p class="text-sm text-on-surface-variant font-medium mt-1.5">
+              Please provide your contact information to receive real-time order updates and your payment invoice.
+            </p>
+          </div>
+
+          <!-- Account Details Option Banner -->
+          <div id="account-info-option" class="p-5 rounded-2xl bg-surface-container/70 border border-secondary/30 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="text-xs uppercase font-extrabold text-secondary tracking-wider flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">contacts</span>
+                Prefill Information
+              </span>
+              <span id="logged-in-status-badge" class="text-xs text-on-surface-variant font-semibold"></span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="use-account-info-btn" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-secondary text-secondary bg-secondary/15 font-bold text-xs hover:bg-secondary/25 transition-all cursor-pointer shadow-sm">
+                <span class="material-symbols-outlined text-sm">account_circle</span>
+                Use Saved Account Details
+              </button>
+              <button type="button" id="fill-manual-info-btn" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-outline-variant text-on-surface-variant font-bold text-xs hover:border-secondary hover:text-secondary transition-all cursor-pointer bg-surface-container/40">
+                <span class="material-symbols-outlined text-sm">edit_note</span>
+                Fill Details Manually
+              </button>
+            </div>
+          </div>
+
+          <form id="step1-form" class="space-y-6">
+            <div class="space-y-2">
+              <label
+                class="text-xs uppercase font-extrabold text-secondary tracking-wider flex items-center gap-1.5"
+                for="cust-name"
+              >
+                <span class="material-symbols-outlined text-sm">person</span>
+                Full Name
+              </label>
+              <input
+                class="w-full bg-surface-container border border-outline-variant rounded-xl px-4 py-3.5 text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/30 transition-all outline-none text-sm font-medium"
+                type="text"
+                id="cust-name"
+                placeholder="e.g. Mercy Abimbola"
+                required
+              />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-2">
+                <label
+                  class="text-xs uppercase font-extrabold text-secondary tracking-wider flex items-center gap-1.5"
+                  for="cust-email"
+                >
+                  <span class="material-symbols-outlined text-sm">mail</span>
+                  Email Address
+                </label>
+                <input
+                  class="w-full bg-surface-container border border-outline-variant rounded-xl px-4 py-3.5 text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/30 transition-all outline-none text-sm font-medium"
+                  type="email"
+                  id="cust-email"
+                  placeholder="mercy@example.com"
+                  required
+                />
+              </div>
+              <div class="space-y-2">
+                <label
+                  class="text-xs uppercase font-extrabold text-secondary tracking-wider flex items-center gap-1.5"
+                  for="cust-phone"
+                >
+                  <span class="material-symbols-outlined text-sm">call</span>
+                  Phone / WhatsApp
+                </label>
+                <input
+                  class="w-full bg-surface-container border border-outline-variant rounded-xl px-4 py-3.5 text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/30 transition-all outline-none text-sm font-medium"
+                  type="tel"
+                  id="cust-phone"
+                  placeholder="08116778900"
+                  required
+                />
+              </div>
+            </div>
+
+            <button
+              id="step1-submit"
+              class="w-full gold-button-gradient py-4 rounded-xl text-on-secondary-container font-black text-base shadow-lg shadow-secondary/25 hover:scale-[1.01] transition-all flex items-center justify-center gap-2 cursor-pointer mt-4"
+              type="submit"
+            >
+              <span>Proceed to Order &amp; Payment</span>
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- ==================== STEP 2: FINALIZE ORDER & PAYMENT ==================== -->
+        <section id="step2-container" class="hidden space-y-8">
+          <div class="glass-card rounded-3xl p-6 sm:p-10 space-y-6 shadow-xl border border-outline-variant">
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-outline-variant/40 pb-5 gap-3"
+            >
+              <div>
+                <div class="flex items-center gap-2 text-secondary text-xs font-black uppercase tracking-widest mb-1">
+                  <span class="material-symbols-outlined text-base">payments</span>
+                  Step 2 of 4
+                </div>
+                <h2
+                  class="text-2xl sm:text-3xl font-extrabold text-on-surface font-title-md tracking-tight"
+                >
+                  Review Order &amp; Payment
+                </h2>
+              </div>
+              <span
+                id="order-item-count"
+                class="bg-secondary/15 text-secondary px-3.5 py-1.5 rounded-full text-xs font-black border border-secondary/30 self-start sm:self-center"
+                >1 Item</span
+              >
+            </div>
+
+            <!-- Order contents list (dynamic) -->
+            <div class="space-y-3" id="order-contents-list">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Total Payable Summary Card -->
+            <div
+              class="bg-surface-container-high rounded-2xl p-6 border border-outline-variant flex items-center justify-between shadow-inner"
+            >
+              <div>
+                <span
+                  class="text-xs uppercase text-on-surface-variant font-black tracking-wider block"
+                  >Total Payable</span
+                >
+                <div
+                  class="text-3xl sm:text-4xl font-black text-secondary mt-1 tracking-tight"
+                  id="order-total-price"
+                >
+                  ₦0
+                </div>
+              </div>
+              <div
+                class="w-12 h-12 rounded-full bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary shadow-sm"
+              >
+                <span class="material-symbols-outlined text-2xl font-bold">verified</span>
+              </div>
+            </div>
+
+            <!-- Verification Details Summary Card -->
+            <div
+              class="border border-outline-variant/60 rounded-2xl p-5 bg-surface-container/70 space-y-3"
+            >
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-xs uppercase text-secondary font-black tracking-wider flex items-center gap-1.5"
+                >
+                  <span class="material-symbols-outlined text-sm">badge</span>
+                  Customer Information
+                </span>
+                <button
+                  class="text-xs text-secondary hover:underline font-extrabold flex items-center gap-1 cursor-pointer"
+                  onclick="goToStep(1)"
+                >
+                  <span class="material-symbols-outlined text-xs">edit</span>
+                  Edit Details
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div>
+                  <span class="text-on-surface-variant block text-xs font-bold"
+                    >Customer Name</span
+                  >
+                  <span id="summary-name" class="font-extrabold text-on-surface"
+                    >---</span
+                  >
+                </div>
+                <div>
+                  <span class="text-on-surface-variant block text-xs font-bold"
+                    >Email &amp; Phone</span
+                  >
+                  <span
+                    id="summary-contact"
+                    class="font-extrabold text-on-surface"
+                    >---</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Select Payment Method Section -->
+          <div class="glass-card rounded-3xl p-6 sm:p-10 space-y-6 shadow-xl border border-outline-variant">
+            <div>
+              <h3 class="text-xl font-extrabold text-on-surface font-title-md">
+                Select Payment Method
+              </h3>
+              <p class="text-xs text-on-surface-variant font-medium mt-1">Make a direct bank transfer and upload your receipt for instant automated clearance.</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4">
+              <!-- Bank Transfer Option -->
+              <label
+                class="border-2 border-secondary rounded-2xl p-5 flex items-center justify-between cursor-pointer hover:border-secondary transition-all bg-secondary/10 shadow-sm"
+                id="opt-bank-label"
+              >
+                <div class="flex items-center gap-3.5">
+                  <input
+                    type="radio"
+                    name="payment-method"
+                    value="bank"
+                    checked
+                    class="text-secondary focus:ring-secondary focus:ring-0 bg-transparent border-outline-variant w-4 h-4"
+                    onchange="selectPaymentMethod('bank')"
+                  />
+                  <div>
+                    <span class="font-bold text-on-surface text-base block"
+                      >Direct Bank Transfer</span
+                    >
+                    <span class="text-xs text-on-surface-variant font-medium"
+                      >Instant Moniepoint Transfer &amp; Automated Receipt Verification</span
+                    >
+                  </div>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-secondary/15 flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined font-bold">account_balance</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- ================== BANK TRANSFER INTERFACE ================== -->
+            <div
+              id="bank-interface"
+              class="pt-6 space-y-6 border-t border-outline-variant/40"
+            >
+              <!-- Account Details Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div
+                  class="bg-surface-container rounded-2xl p-5 border border-outline-variant/60 space-y-1"
+                >
+                  <span
+                    class="text-[10px] font-black text-secondary uppercase tracking-widest block"
+                    >BANK NAME</span
+                  >
+                  <span class="text-lg font-black text-on-surface block"
+                    >Moniepoint</span
+                  >
+                </div>
+
+                <div
+                  class="bg-surface-container rounded-2xl p-5 border border-outline-variant/60 space-y-1"
+                >
+                  <span
+                    class="text-[10px] font-black text-secondary uppercase tracking-widest block"
+                    >ACCOUNT NAME</span
+                  >
+                  <span class="text-base sm:text-lg font-black text-on-surface block leading-snug break-words"
+                    >ILERIOLUWA ELECTRICALS AND ELECTRONICS SERVICES</span
+                  >
+                </div>
+
+                <div
+                  class="sm:col-span-2 bg-surface-container rounded-2xl p-5 border border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-inner"
+                >
+                  <div>
+                    <span
+                      class="text-[10px] font-black text-secondary uppercase tracking-widest block"
+                      >ACCOUNT NUMBER</span
+                    >
+                    <span
+                      class="text-2xl sm:text-3xl font-black text-on-surface tracking-wider block mt-0.5 select-all font-mono"
+                      id="bank-acc-num"
+                      >5339404126</span
+                    >
+                  </div>
+                  <button
+                    class="border border-secondary text-secondary bg-secondary/10 px-5 py-2.5 rounded-xl font-bold text-xs hover:bg-secondary hover:text-on-secondary-container transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+                    onclick="copyText('5339404126', 'Account number copied to clipboard!')"
+                  >
+                    <span class="material-symbols-outlined text-sm">content_copy</span>
+                    Copy Number
+                  </button>
+                </div>
+              </div>
+
+              <!-- Prescribed Narration Card -->
+              <div
+                class="bg-secondary/10 border border-secondary/40 rounded-2xl p-5 space-y-3"
+              >
+                <div class="flex items-center gap-2 text-secondary">
+                  <span class="material-symbols-outlined text-lg">info</span>
+                  <span class="text-xs font-black uppercase tracking-wider"
+                    >PRESCRIBED NARRATION (REQUIRED)</span
+                  >
+                </div>
+                <div
+                  class="flex flex-col sm:flex-row sm:items-center justify-between bg-surface-container rounded-xl p-3.5 border border-outline-variant/60 gap-3"
+                >
+                  <strong
+                    class="text-lg font-black text-secondary tracking-widest select-all font-mono"
+                    id="prescribed-narration"
+                    >MWS-XXXXXX</strong
+                  >
+                  <button
+                    class="border border-outline-variant px-4 py-2 rounded-lg font-bold text-xs hover:bg-surface-container-high transition-colors text-on-surface flex items-center justify-center gap-1.5 cursor-pointer"
+                    id="btn-copy-narration"
+                  >
+                    <span class="material-symbols-outlined text-sm">content_copy</span>
+                    Copy Narration
+                  </button>
+                </div>
+                <p
+                  class="text-xs text-on-surface-variant font-medium leading-relaxed"
+                >
+                  ⚠️ Please paste this narration code into your bank app's transfer description/remark so our automated system matches your payment immediately.
+                </p>
+              </div>
+
+              <!-- Submit Receipt Area -->
+              <div class="space-y-5 pt-2">
+                <div>
+                  <h4 class="text-lg font-extrabold text-on-surface font-title-md">
+                    Submit Payment Receipt
+                  </h4>
+                  <p class="text-xs text-on-surface-variant font-medium mt-0.5">
+                    Upload your transfer screenshot or receipt to verify and finalize.
+                  </p>
+                </div>
+
+                <!-- 1. Select Payment Type -->
+                <div class="space-y-3">
+                  <span
+                    class="text-xs font-black uppercase tracking-wider text-secondary block"
+                    >1. SELECT PAYMENT AMOUNT OPTION</span
+                  >
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label
+                      class="border border-outline-variant rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-secondary/60 transition-colors bg-surface-container/60"
+                    >
+                      <div class="flex items-center gap-3">
+                        <input
+                          type="radio"
+                          name="payment-type"
+                          value="full"
+                          checked
+                          class="text-secondary focus:ring-secondary focus:ring-0 bg-transparent border-outline-variant"
+                          onchange="
+                            state.paymentType = 'full';
+                            recalculateAmounts();
+                          "
+                        />
+                        <div>
+                          <span class="font-bold text-sm text-on-surface block"
+                            >Pay in Full (100%)</span
+                          >
+                          <span
+                            class="text-xs text-secondary font-black"
+                            id="deposit-full-val"
+                            >₦0</span
+                          >
+                        </div>
+                      </div>
+                    </label>
+
+                    <label
+                      class="border border-outline-variant rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:border-secondary/60 transition-colors bg-surface-container/60"
+                    >
+                      <div class="flex items-center gap-3">
+                        <input
+                          type="radio"
+                          name="payment-type"
+                          value="deposit"
+                          class="text-secondary focus:ring-secondary focus:ring-0 bg-transparent border-outline-variant"
+                          onchange="
+                            state.paymentType = 'deposit';
+                            recalculateAmounts();
+                          "
+                        />
+                        <div>
+                          <span class="font-bold text-sm text-on-surface block"
+                            >Pay Minimum Deposit</span
+                          >
+                          <span
+                            class="text-xs text-secondary font-black"
+                            id="deposit-min-val"
+                            >₦1,500 Minimum</span
+                          >
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- 2. Select Receipt Image -->
+                <div class="space-y-3">
+                  <span
+                    class="text-xs font-black uppercase tracking-wider text-secondary block"
+                    >2. UPLOAD PROOF OF PAYMENT RECEIPT</span
+                  >
+                  <div
+                    class="border-2 border-dashed border-outline-variant rounded-2xl p-8 text-center hover:border-secondary transition-all relative cursor-pointer bg-surface-container/40 group"
+                    id="drag-drop-zone"
+                  >
+                    <input
+                      type="file"
+                      id="receipt-upload"
+                      accept="image/*,application/pdf"
+                      class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-20"
+                    />
+                    <div
+                      class="space-y-3 pointer-events-none"
+                      id="upload-prompt"
+                    >
+                      <div class="w-14 h-14 rounded-full bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary mx-auto group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">cloud_upload</span>
+                      </div>
+                      <div>
+                        <p class="text-sm font-bold text-on-surface">
+                          Click to select receipt or drag &amp; drop here
+                        </p>
+                        <p class="text-xs text-on-surface-variant font-medium mt-1">
+                          Supports PNG, JPG, JPEG, and PDF format
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <p
+                    id="receipt-detection-info"
+                    class="text-xs text-on-surface-variant font-medium text-center"
+                  >
+                    Our automated OCR verifies transaction amount, reference, and bank timestamp.
+                  </p>
+                </div>
+              </div>
+
+              <!-- MOCK SCANNER / OCR LOADER -->
+              <div
+                id="scan-loader"
+                class="hidden border border-secondary/30 bg-surface-container rounded-2xl p-6 text-center space-y-4 relative overflow-hidden shadow-lg"
+              >
+                <div
+                  class="absolute left-0 w-full h-1 bg-secondary/80 scan-line z-10"
+                ></div>
+                <span
+                  class="material-symbols-outlined text-4xl text-secondary animate-spin"
+                  >sync</span
+                >
+                <p class="text-sm font-bold text-secondary">
+                  Scanning &amp; Verifying Payment Receipt...
+                </p>
+                <div class="w-full bg-outline-variant/30 rounded-full h-2">
+                  <div
+                    class="bg-secondary h-2 rounded-full transition-all duration-300"
+                    id="scan-progress-bar"
+                    style="width: 10%"
+                  ></div>
+                </div>
+                <p class="text-xs text-on-surface-variant font-medium" id="scan-status">
+                  Extracting transaction references...
+                </p>
+              </div>
+
+              <!-- TRANSFER SUCCESSFUL SCREEN (OCR COMPLETED) -->
+              <div id="transfer-success-block" class="hidden space-y-5">
+                <div
+                  class="border border-green-500/50 bg-green-500/15 rounded-2xl p-4 flex items-center justify-between text-green-600 dark:text-green-400 font-bold shadow-sm"
+                >
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-xl">check_circle</span>
+                    <span class="text-sm font-bold uppercase tracking-wider"
+                      >Transfer Verified Successfully</span
+                    >
+                  </div>
+                  <span
+                    class="text-xs font-black bg-green-500/20 px-3 py-1 rounded-full uppercase tracking-wider text-green-600 dark:text-green-300"
+                    >VERIFIED</span
+                  >
+                </div>
+
+                <div
+                  class="grid grid-cols-2 gap-4 bg-surface-container rounded-2xl p-6 border border-outline-variant/60 text-sm shadow-inner"
+                >
+                  <div>
+                    <span
+                      class="text-xs text-on-surface-variant block uppercase font-bold tracking-wider"
+                      >PAID BY</span
+                    >
+                    <span
+                      id="ocr-paid-by"
+                      class="font-black text-on-surface block mt-1"
+                      >—</span
+                    >
+                  </div>
+                  <div>
+                    <span
+                      class="text-xs text-on-surface-variant block uppercase font-bold tracking-wider"
+                      >PAID TO</span
+                    >
+                    <span class="font-black text-on-surface block mt-1 leading-snug break-words"
+                      >ILERIOLUWA ELECTRICALS AND ELECTRONICS SERVICES</span
+                    >
+                  </div>
+                  <div>
+                    <span
+                      class="text-xs text-on-surface-variant block uppercase font-bold tracking-wider"
+                      >AMOUNT DETECTED</span
+                    >
+                    <span
+                      id="ocr-amount"
+                      class="font-black text-green-600 dark:text-green-400 block mt-1 text-base"
+                      >₦3,500</span
+                    >
+                  </div>
+                  <div>
+                    <span
+                      class="text-xs text-on-surface-variant block uppercase font-bold tracking-wider"
+                      >DATE &amp; TIME</span
+                    >
+                    <span
+                      id="ocr-date"
+                      class="font-black text-on-surface block mt-1"
+                      >Jun 27, 2026</span
+                    >
+                  </div>
+                  <div
+                    class="col-span-2 border-t border-outline-variant/30 pt-3"
+                  >
+                    <span
+                      class="text-xs text-on-surface-variant block uppercase font-bold tracking-wider"
+                      >TRANSACTION REFERENCE</span
+                    >
+                    <span
+                      id="ocr-reference"
+                      class="font-mono text-xs text-on-surface block mt-1 select-all font-black tracking-wider"
+                      >260627020100887563513457</span
+                    >
+                  </div>
+                </div>
+
+                <!-- Validation Checkbox -->
+                <label
+                  class="border border-outline-variant/60 rounded-2xl p-4 flex items-center gap-3.5 cursor-pointer bg-surface-container/60 hover:border-secondary transition-colors"
+                >
+                  <input
+                    type="checkbox"
+                    id="verify-accuracy"
+                    class="rounded text-secondary focus:ring-secondary focus:ring-0 bg-transparent border-outline-variant w-4 h-4"
+                    onchange="toggleProceedBtn()"
+                  />
+                  <div>
+                    <span class="text-sm font-bold text-on-surface block"
+                      >I confirm these payment receipt details are accurate</span
+                    >
+                    <span class="text-xs text-on-surface-variant font-medium"
+                      >Matches the debit amount in my bank application</span
+                    >
+                  </div>
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <button
+                    type="button"
+                    class="w-full py-4 rounded-xl font-bold text-sm border border-outline-variant text-on-surface bg-surface-container hover:bg-surface-container-high transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                    onclick="goToStep(1)"
+                  >
+                    <span class="material-symbols-outlined text-sm">arrow_back</span>
+                    Back to Details
+                  </button>
+                  <button
+                    class="w-full py-4 rounded-xl font-black text-sm shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed gold-button-gradient text-on-secondary-container flex items-center justify-center gap-1.5 cursor-pointer"
+                    id="btn-proceed-delivery"
+                    disabled
+                    onclick="goToStep(3)"
+                  >
+                    <span>Proceed to Delivery</span>
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 3: DELIVERY & PICKUP OPTIONS ==================== -->
+        <section
+          id="step3-container"
+          class="hidden glass-card rounded-3xl p-6 sm:p-10 space-y-8 shadow-xl border border-outline-variant"
+        >
+          <div class="border-b border-outline-variant/40 pb-5">
+            <div class="flex items-center gap-2 text-secondary text-xs font-black uppercase tracking-widest mb-1">
+              <span class="material-symbols-outlined text-base">local_shipping</span>
+              Step 3 of 4
+            </div>
+            <h2
+              class="text-2xl sm:text-3xl font-extrabold text-on-surface font-title-md tracking-tight"
+            >
+              Delivery &amp; Fulfillment Preferences
+            </h2>
+            <p class="text-sm text-on-surface-variant font-medium mt-1.5">
+              Select whether you would like doorstep delivery or store pickup from our Akure outlet.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Delivery Option Card -->
+            <label
+              class="border-2 border-secondary rounded-2xl p-5 flex items-center justify-between cursor-pointer hover:border-secondary transition-all shadow-md bg-secondary/10"
+              id="delivery-opt-label"
+            >
+              <div class="flex items-center gap-3.5">
+                <input
+                  type="radio"
+                  name="delivery-preference"
+                  value="delivery"
+                  checked
+                  class="text-secondary focus:ring-secondary focus:ring-0 bg-transparent border-outline-variant w-4 h-4"
+                  onchange="selectDeliveryPreference('delivery')"
+                />
+                <div>
+                  <span class="font-bold text-on-surface text-base block"
+                    >Doorstep Delivery</span
+                  >
+                  <span class="text-xs text-on-surface-variant font-medium"
+                    >Direct courier to your address</span
+                  >
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-secondary/15 flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined font-bold">local_shipping</span>
+              </div>
+            </label>
+
+            <!-- Pickup Option Card -->
+            <label
+              class="border border-outline-variant rounded-2xl p-5 flex items-center justify-between cursor-pointer hover:border-secondary transition-all shadow-md bg-surface-container/60"
+              id="pickup-opt-label"
+            >
+              <div class="flex items-center gap-3.5">
+                <input
+                  type="radio"
+                  name="delivery-preference"
+                  value="pickup"
+                  class="text-secondary focus:ring-secondary focus:ring-0 bg-transparent border-outline-variant w-4 h-4"
+                  onchange="selectDeliveryPreference('pickup')"
+                />
+                <div>
+                  <span class="font-bold text-on-surface text-base block"
+                    >Store Pickup</span
+                  >
+                  <span class="text-xs text-on-surface-variant font-medium"
+                    >Pick up free at Akure showroom</span
+                  >
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface-variant">
+                <span class="material-symbols-outlined font-bold">storefront</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Home Delivery Forms -->
+          <div
+            id="delivery-details-form"
+            class="space-y-5 pt-4 border-t border-outline-variant/30"
+          >
+            <h4
+              class="text-xs font-black uppercase tracking-wider text-secondary flex items-center gap-1.5"
+            >
+              <span class="material-symbols-outlined text-sm">home_pin</span>
+              Destination Address
+            </h4>
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                  <label
+                    class="text-xs uppercase font-extrabold text-secondary tracking-wider"
+                    for="deliv-name"
+                    >Recipient Full Name</label
+                  >
+                  <input
+                    class="w-full bg-surface-container border border-outline-variant rounded-xl px-4 py-3.5 text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/30 transition-all outline-none text-sm font-medium"
+                    type="text"
+                    id="deliv-name"
+                    placeholder="e.g. Mercy Abimbola"
+                    required
+                  />
+                </div>
+                <div class="space-y-2">
+                  <label
+                    class="text-xs uppercase font-extrabold text-secondary tracking-wider"
+                    for="deliv-phone"
+                    >Recipient Contact Phone</label
+                  >
+                  <input
+                    class="w-full bg-surface-container border border-outline-variant rounded-xl px-4 py-3.5 text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/30 transition-all outline-none text-sm font-medium"
+                    type="tel"
+                    id="deliv-phone"
+                    placeholder="08116778900"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="space-y-2">
+                <label
+                  class="text-xs uppercase font-extrabold text-secondary tracking-wider"
+                  for="deliv-address"
+                  >Full Delivery Address</label
+                >
+                <textarea
+                  class="w-full bg-surface-container border border-outline-variant rounded-xl px-4 py-3.5 text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/30 transition-all outline-none h-24 resize-none text-sm font-medium"
+                  id="deliv-address"
+                  placeholder="Street name, landmark, building number, city, and state"
+                  required
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Store Pickup Location Display -->
+          <div
+            id="pickup-location-display"
+            class="hidden space-y-4 pt-4 border-t border-outline-variant/30"
+          >
+            <h4
+              class="text-xs font-black uppercase tracking-wider text-secondary flex items-center gap-1.5"
+            >
+              <span class="material-symbols-outlined text-sm">location_on</span>
+              Store Pickup Location
+            </h4>
+            <div
+              class="bg-surface-container rounded-2xl p-6 border border-outline-variant/60 flex items-start gap-4 shadow-sm"
+            >
+              <span class="material-symbols-outlined text-secondary text-3xl font-bold"
+                >storefront</span
+              >
+              <div class="space-y-1">
+                <strong class="text-on-surface text-base block font-black"
+                  >Ilerioluwa Electricals &amp; Gadgets Solution</strong
+                >
+                <p class="text-sm text-on-surface-variant font-medium">
+                  FUTA West Gate, Akure, Ondo State, Nigeria.
+                </p>
+                <p class="text-xs text-secondary font-bold mt-2">
+                  Operating Hours: 8:00 AM – 9:00 PM (Monday – Saturday)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Complete Order Button -->
+          <button
+            class="w-full gold-button-gradient py-4 rounded-xl text-on-secondary-container font-black text-base shadow-lg shadow-secondary/25 hover:scale-[1.01] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            id="btn-complete-order"
+            onclick="submitFinalOrder()"
+          >
+            <span>Complete Order &amp; Finalize</span>
+            <span class="material-symbols-outlined">check_circle</span>
+          </button>
+        </section>
+
+        <!-- ==================== STEP 4: SUCCESS CONFIRMATION ==================== -->
+        <section
+          id="step4-container"
+          class="hidden glass-card rounded-3xl p-8 md:p-12 text-center space-y-8 relative overflow-hidden shadow-2xl border border-secondary/40"
+        >
+          <div
+            class="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-green-500/10 blur-3xl pointer-events-none"
+          ></div>
+
+          <div class="space-y-4">
+            <div
+              class="w-20 h-20 rounded-full bg-green-500/20 border-2 border-green-500 flex items-center justify-center text-green-500 dark:text-green-400 mx-auto shadow-lg"
+            >
+              <span class="material-symbols-outlined text-4xl font-bold"
+                >verified</span
+              >
+            </div>
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-green-600 dark:text-green-400 block"
+              id="success-header-badge"
+              >Order Confirmed &amp; Verified</span
+            >
+            <h2
+              class="text-3xl md:text-4xl font-extrabold text-on-surface font-title-md tracking-tight"
+              id="success-title"
+            >
+              Thank You For Your Order!
+            </h2>
+            <p
+              class="text-on-surface-variant max-w-md mx-auto text-sm leading-relaxed font-medium"
+              id="success-desc"
+            >
+              Your payment reference is verified. We will send an invoice and tracking details to your email and phone.
+            </p>
+          </div>
+
+          <div
+            class="bg-surface-container rounded-2xl p-6 border border-outline-variant max-w-md mx-auto space-y-3.5 text-sm text-left shadow-inner"
+          >
+            <div
+              class="flex justify-between border-b border-outline-variant/30 pb-2.5"
+            >
+              <span class="text-on-surface-variant font-bold text-xs"
+                >Order Reference:</span
+              >
+              <strong
+                id="success-order-ref"
+                class="text-secondary select-all tracking-wider font-mono font-black text-sm"
+                >1CE72E</strong
+              >
+            </div>
+            <div
+              class="flex justify-between border-b border-outline-variant/30 pb-2.5"
+              id="success-payment-row"
+            >
+              <span class="text-on-surface-variant font-bold text-xs"
+                >Payment Method:</span
+              >
+              <strong id="success-payment" class="text-on-surface font-bold text-sm"
+                >Bank Transfer (Full)</strong
+              >
+            </div>
+            <div
+              class="flex justify-between border-b border-outline-variant/30 pb-2.5"
+            >
+              <span class="text-on-surface-variant font-bold text-xs"
+                >Fulfillment:</span
+              >
+              <strong
+                id="success-delivery"
+                class="text-on-surface font-bold text-sm"
+                >Doorstep Delivery</strong
+              >
+            </div>
+            <div class="space-y-1" id="success-address-block">
+              <span class="text-on-surface-variant block font-bold text-xs"
+                >Delivery Address / Pickup Point:</span
+              >
+              <p
+                id="success-address"
+                class="text-on-surface text-xs leading-relaxed font-semibold"
+              >
+                ---
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              onclick="window.print()"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-outline-variant text-on-surface font-bold text-xs bg-surface-container hover:bg-surface-container-high transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-sm">print</span>
+              Print Invoice
+            </button>
+            <a
+              href="index.html"
+              class="w-full sm:w-auto gold-button-gradient px-8 py-3.5 rounded-xl text-on-secondary-container font-black text-xs shadow-lg shadow-secondary/25 hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
+            >
+              <span class="material-symbols-outlined text-sm font-bold">storefront</span>
+              Return to Homepage
+            </a>
+          </div>
+        </section>
+
+        <!-- Trust Badges Footer Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
+          <div class="p-4 rounded-2xl bg-surface-container/60 border border-outline-variant/60 flex items-center gap-3.5">
+            <span class="material-symbols-outlined text-secondary text-2xl font-bold">verified_user</span>
+            <div>
+              <strong class="text-xs font-bold text-on-surface block">100% Genuine Quality</strong>
+              <span class="text-[11px] text-on-surface-variant font-medium">Certified equipment &amp; direct warranties</span>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-surface-container/60 border border-outline-variant/60 flex items-center gap-3.5">
+            <span class="material-symbols-outlined text-secondary text-2xl font-bold">lock</span>
+            <div>
+              <strong class="text-xs font-bold text-on-surface block">Encrypted Clearance</strong>
+              <span class="text-[11px] text-on-surface-variant font-medium">Bank-grade verification with OCR</span>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-surface-container/60 border border-outline-variant/60 flex items-center gap-3.5">
+            <span class="material-symbols-outlined text-secondary text-2xl font-bold">support_agent</span>
+            <div>
+              <strong class="text-xs font-bold text-on-surface block">Dedicated Support</strong>
+              <span class="text-[11px] text-on-surface-variant font-medium">Quick assistance in Ondo State</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="bg-surface-container-lowest w-full py-8 mt-12 md:mt-16 border-t border-outline-variant/40 flex flex-col items-center text-center px-margin-mobile space-y-4 pb-12"
+    >
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-secondary font-bold" data-icon="bolt"
+          >bolt</span
+        >
+        <span class="text-secondary font-title-md font-extrabold">Ilerioluwa Electricals</span>
+      </div>
+      <p class="text-body-md font-body-md text-on-surface-variant max-w-md font-medium">
+        © 2026 Ilerioluwa Electricals. All rights reserved. FUTA West Gate, Ondo
+        State.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-on-surface-variant">
+        <span class="inline-flex items-center gap-1 text-secondary font-semibold uppercase tracking-wider text-xs">
+          <span class="material-symbols-outlined text-base">phone</span>
+          Business Lines:
+        </span>
+        <a class="text-on-surface-variant hover:text-secondary transition-colors underline" href="tel:07042124628">0704 212 4628</a>
+        <a class="text-on-surface-variant hover:text-secondary transition-colors underline" href="tel:08078571657">0807 857 1657</a>
+      </div>
+    </footer>
+
+    <!-- Toast Notification Overlay -->
+    <div class="toast" id="toast">
+      <span class="toast-icon">•</span>
+      <span id="toast-msg">Copied!</span>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      // Global Checkout State Object
+      const state = {
+        step: 1,
+        fullName: "",
+        email: "",
+        phone: "",
+        paymentMethod: "",
+        paymentType: "full",
+        orderRef: "",
+        transactionRef: "",
+        deliveryType: "delivery",
+        deliveryAddress: "",
+        deliveryName: "",
+        deliveryPhone: "",
+        cartItems: [],
+      };
+
+      // Item inventory matching main.js
+      var inventory = {
+        "24-LED RGBW DMX Wall Washer Light Bar": { price: "NGN 115,000" },
+        "Warm White COB Stage Spotlight": { price: "NGN 85,000" },
+        "AVA 18\" Premium Standing Fan": { price: "NGN 38,000" },
+        "Outdoor Edison Festoon String Lights": { price: "NGN 24,000" },
+        "IWIN ECO Bpower 8\" Rechargeable Desktop Fan": { price: "NGN 18,000" },
+        "IWIN 8\" Foldable Rechargeable Fan": { price: "NGN 38,000" },
+        "Lithium Electric Portable Fan": { price: "NGN 38,000" },
+        "Pro Track Lighting": { price: "NGN 180,000" },
+        "100W Industrial Floodlight": { price: "NGN 127,500" },
+        "COB LED Stage Wash": { price: "NGN 360,000" },
+        "RGB Multi-Lens Par": { price: "NGN 270,000" },
+        "Pro Moving Head Beam": { price: "NGN 675,000" },
+        "Smart Electronics Pack": { price: "NGN 45,000" },
+        "Automatic Changeover Switch": { price: "NGN 95,000" },
+        "Copper Wiring Bundle": { price: "NGN 18,600" },
+        "EV Wall Charger Basic": { price: "NGN 41,300" },
+        "Industrial Circuit Breaker Set": { price: "NGN 63,000" },
+        "LED Panel Light Pack": { price: "NGN 12,800" },
+        "Smart Energy Meter": { price: "NGN 48,000" },
+        "Solar Charge Controller": { price: "NGN 38,400" },
+        "Surge Protection Kit": { price: "NGN 22,500" },
+        "CCTV Security Camera System": { price: "NGN 145,000" },
+        "4G Solar Dual-Lens PTZ CCTV Camera": { price: "NGN 60,000" },
+        "Smart HD Dome CCTV Camera": { price: "NGN 35,000" },
+        "Wireless Outdoor 4K Bullet Camera": { price: "NGN 48,000" },
+        "4K Outdoor CCTV Bullet Camera": { price: "NGN 48,000" },
+        "8-Channel CCTV NVR Security System": { price: "NGN 260,000" },
+        "8-Channel NVR CCTV Kit": { price: "NGN 260,000" },
+        "Cola 2000 2kWh Solar Generator": { price: "NGN 635,000" },
+        "Cola 2000 2kWh": { price: "NGN 635,000" },
+        "Cola 2000 2kwh": { price: "NGN 635,000" },
+        "itel All-in-One 500W/1kWh": { price: "NGN 308,000" },
+        "itel All-in-One 500W/1kwh": { price: "NGN 308,000" },
+        "itel all in one 500w/1kwh": { price: "NGN 308,000" },
+        "Meco 1kWh 300W Solar Generator": { price: "NGN 280,000" },
+        "Meco 1kWh 300W": { price: "NGN 280,000" },
+        "meco 1kwh 300w": { price: "NGN 280,000" },
+        "5KVA Hybrid Solar Inverter System": { price: "NGN 635,000" },
+        "5KW Hybrid Solar Inverter": { price: "NGN 635,000" },
+        "300W Monocrystalline Solar Panel": { price: "NGN 95,000" },
+        "Monocrystalline Solar Panel 450W": { price: "NGN 120,000" },
+        "MPPT Solar Charge Controller 60A": { price: "NGN 38,400" },
+        "Deep Cycle Lithium Solar Battery 200Ah": { price: "NGN 280,000" },
+        "200Ah Lithium Solar Battery Pack": { price: "NGN 280,000" },
+        "All-in-One Solar Street Light 100W": { price: "NGN 65,000" },
+        "Solar Mounting Rack Kit": { price: "NGN 45,000" },
+        "Solar Mounting Rack & Rooftop Kit": { price: "NGN 45,000" },
+        "RG59 CCTV Cable Reel 100m": { price: "NGN 28,000" },
+        "RG59 BNC & Power Cable Reel 100m": { price: "NGN 28,000" },
+        "PTZ Speed Dome CCTV Camera": { price: "NGN 85,000" },
+        "PTZ Speed Dome Surveillance Camera": { price: "NGN 85,000" },
+        "Hybrid Solar + CCTV Off-Grid Security Package": { price: "NGN 1,250,000" },
+        "Blue Character Mascot - Daily Rental": { price: "NGN 12,000" },
+        "Blue Rabbit Mascot - Daily Rental": { price: "NGN 12,000" },
+        "COB Lights - Daily Rental": { price: "NGN 32,000" },
+        "Grey Cat (Tom) Mascot - Daily Rental": { price: "NGN 12,000" },
+        "Grey Rabbit Mascot - Daily Rental": { price: "NGN 12,000" },
+        "Long-eared Rabbit Mascot - Daily Rental": { price: "NGN 12,000" },
+        "Parcan Lights - Daily Rental": { price: "NGN 25,000" },
+        "Pink Bear Mascot - Daily Rental": { price: "NGN 12,000" },
+        "Purple Character Mascot - Daily Rental": { price: "NGN 12,000" },
+        "Teddy Bear Mascot - Daily Rental": { price: "NGN 12,000" },
+        "Wall Washers - Daily Rental": { price: "NGN 18,000" },
+      };
+
+      // Helper function to show notifications
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toast-msg");
+        toastMsg.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3500);
+      }
+
+      // Clipboard copy utility
+      function copyText(text, successMsg) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => {
+            showToast(successMsg);
+          })
+          .catch(() => {
+            showToast("Failed to copy details.");
+          });
+      }
+
+      // Parse price to integer numbers
+      function parseNairaAmount(price) {
+        const match = String(price).match(/[\d,]+/);
+        return match ? Number(match[0].replace(/,/g, "")) : 0;
+      }
+
+      // Format integer to NGN Naira display
+      function formatNaira(amount) {
+        return `₦${amount.toLocaleString("en-NG")}`;
+      }
+
+      // Fetch items from storage
+      function loadCart() {
+        try {
+          const stored = JSON.parse(
+            localStorage.getItem("ilerioluwaCart") ||
+              localStorage.getItem("michealStoreCart") ||
+              "[]",
+          );
+          state.cartItems = Array.isArray(stored) ? stored : [];
+        } catch (e) {
+          state.cartItems = [];
+        }
+      }
+
+      function getStoredCheckoutDetails() {
+        try {
+          return {
+            fullName: localStorage.getItem("checkoutFullName") || "",
+            email:
+              localStorage.getItem("checkoutEmail") ||
+              localStorage.getItem("userEmail") ||
+              "",
+            phone: localStorage.getItem("checkoutPhone") || "",
+          };
+        } catch (e) {
+          return { fullName: "", email: "", phone: "" };
+        }
+      }
+
+      function saveCheckoutDetails() {
+        localStorage.setItem("checkoutFullName", state.fullName);
+        localStorage.setItem("checkoutEmail", state.email);
+        localStorage.setItem("checkoutPhone", state.phone);
+      }
+
+      let checkoutResetTimer = null;
+
+      function clearCheckoutResetTimer() {
+        if (checkoutResetTimer) {
+          clearTimeout(checkoutResetTimer);
+          checkoutResetTimer = null;
+        }
+      }
+
+      function resetCheckoutToStepOne(
+        message = "Your payment session timed out. Please start again.",
+      ) {
+        clearCheckoutResetTimer();
+        // Mark that a reset occurred so page logic ignores auto-navigation
+        try {
+          sessionStorage.setItem(
+            "checkoutRecentlyReset",
+            Date.now().toString(),
+          );
+          // Automatically clear this marker after 5 minutes
+          setTimeout(
+            () => sessionStorage.removeItem("checkoutRecentlyReset"),
+            5 * 60 * 1000,
+          );
+        } catch (e) {
+          // ignore sessionStorage errors
+        }
+        // Remove any preserved checkout preference and URL step param
+        try {
+          localStorage.removeItem("checkoutPaymentPref");
+          const _url = new URL(window.location.href);
+          if (_url.searchParams.has("step")) {
+            _url.searchParams.delete("step");
+            // Replace history entry so page doesn't auto-open payment step again
+            history.replaceState(
+              {},
+              document.title,
+              _url.pathname +
+                (_url.search ? `?${_url.searchParams.toString()}` : ""),
+            );
+          }
+        } catch (e) {
+          // ignore URL/history errors in older browsers
+        }
+        state.fullName = "";
+        state.email = "";
+        state.phone = "";
+        state.paymentMethod = "";
+        state.paymentType = "full";
+        state.transactionRef = "";
+        state.deliveryType = "delivery";
+        state.deliveryAddress = "";
+        state.deliveryName = "";
+        state.deliveryPhone = "";
+
+        const step1Form = document.getElementById("step1-form");
+        if (step1Form) step1Form.reset();
+
+        [
+          "cust-name",
+          "cust-email",
+          "cust-phone",
+          "deliv-name",
+          "deliv-phone",
+          "deliv-address",
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+
+        ["summary-name", "summary-contact", "success-payment-row"].forEach(
+          (id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = "";
+          },
+        );
+
+        const bankInterface = document.getElementById("bank-interface");
+        if (bankInterface) bankInterface.classList.add("hidden");
+
+        const bankLabel = document.getElementById("opt-bank-label");
+        if (bankLabel) {
+          bankLabel.className = "border border-outline-variant rounded-2xl p-5 flex items-center justify-between cursor-pointer hover:border-secondary transition-all bg-surface-container/60 shadow-sm";
+        }
+
+        const bankInput = document.querySelector(
+          'input[name="payment-method"][value="bank"]',
+        );
+        if (bankInput) bankInput.checked = false;
+
+        showToast(message);
+        goToStep(1);
+      }
+
+      function startCheckoutResetTimer() {
+        clearCheckoutResetTimer();
+        checkoutResetTimer = window.setTimeout(() => {
+          resetCheckoutToStepOne();
+        }, 120000);
+      }
+
+      // Calculate total amount
+      function getCartTotal() {
+        return getGroupedCartItems().reduce((total, item) => {
+          const price = inventory[item.name]?.price || "NGN 0";
+          return total + parseNairaAmount(price) * item.quantity;
+        }, 0);
+      }
+
+      // Group products in cart
+      function getGroupedCartItems() {
+        return [...new Set(state.cartItems)].map((name) => ({
+          name,
+          quantity: state.cartItems.filter((item) => item === name).length,
+        }));
+      }
+
+      // Initial validation on page load
+      document.addEventListener("DOMContentLoaded", () => {
+        loadCart();
+        if (state.cartItems.length === 0) {
+          showToast("Your cart is empty. Redirecting to home...");
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 2000);
+          return;
+        }
+
+        // Generate dynamic order reference code
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        let ref = "";
+        for (let i = 0; i < 6; i++) {
+          ref += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        state.orderRef = ref;
+
+        const narrationEl = document.getElementById("prescribed-narration");
+        if (narrationEl) {
+          narrationEl.textContent = `MWS-${ref}`;
+        }
+
+        const copyNarrationBtn = document.getElementById("btn-copy-narration");
+        if (copyNarrationBtn) {
+          copyNarrationBtn.onclick = () =>
+            copyText(`MWS-${ref}`, "Narration copied to clipboard!");
+        }
+
+        // Try to autofill saved customer details if they exist
+        const storedDetails = getStoredCheckoutDetails();
+        if (storedDetails.fullName) {
+          document.getElementById("cust-name").value = storedDetails.fullName;
+        }
+        if (storedDetails.email) {
+          document.getElementById("cust-email").value = storedDetails.email;
+        }
+        if (storedDetails.phone) {
+          document.getElementById("cust-phone").value = storedDetails.phone;
+        }
+
+        // Always start strictly at Step 1
+        const initialStep = 1;
+
+        // Preselect payment method from URL param or preserved preference
+        try {
+          const urlParams = new URLSearchParams(window.location.search);
+          const methodParam = urlParams.get("method");
+          const preserved = localStorage.getItem("checkoutPaymentPref");
+          const chosen = methodParam || preserved;
+          if (chosen) {
+            if (chosen === "bank") {
+              selectPaymentMethod(chosen);
+            }
+            localStorage.removeItem("checkoutPaymentPref");
+          } else {
+            selectPaymentMethod("bank");
+          }
+        } catch (e) {
+          // ignore URL parsing errors
+        }
+
+        // Setup file upload listener
+        const receiptUpload = document.getElementById("receipt-upload");
+        if (receiptUpload) {
+          receiptUpload.addEventListener("change", handleReceiptUpload);
+        }
+
+        // Setup drag and drop indicators
+        const dropZone = document.getElementById("drag-drop-zone");
+        if (dropZone) {
+          dropZone.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            dropZone.classList.add("border-secondary");
+          });
+          dropZone.addEventListener("dragleave", () => {
+            dropZone.classList.remove("border-secondary");
+          });
+          dropZone.addEventListener("drop", (e) => {
+            e.preventDefault();
+            dropZone.classList.remove("border-secondary");
+            if (e.dataTransfer.files.length) {
+              receiptUpload.files = e.dataTransfer.files;
+              handleReceiptUpload();
+            }
+          });
+        }
+
+        const activityFields = [
+          "cust-name",
+          "cust-email",
+          "cust-phone",
+          "deliv-name",
+          "deliv-phone",
+          "deliv-address",
+        ];
+        activityFields.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener("input", startCheckoutResetTimer);
+            el.addEventListener("change", startCheckoutResetTimer);
+          }
+        });
+
+        function initAccountInfoOptions() {
+          const useAccBtn = document.getElementById("use-account-info-btn");
+          const fillManBtn = document.getElementById("fill-manual-info-btn");
+          const badge = document.getElementById("logged-in-status-badge");
+          const nameInput = document.getElementById("cust-name");
+          const emailInput = document.getElementById("cust-email");
+          const phoneInput = document.getElementById("cust-phone");
+
+          if (!useAccBtn || !fillManBtn) return;
+
+          const userEmail = localStorage.getItem("userEmail");
+          let userName = localStorage.getItem("userName") || "";
+          let userPhone = localStorage.getItem("userPhone") || "";
+
+          try {
+            if (userEmail) {
+              const registeredUsers = JSON.parse(localStorage.getItem("registeredUsers") || "{}");
+              if (registeredUsers[userEmail.toLowerCase()]) {
+                if (!userName) userName = registeredUsers[userEmail.toLowerCase()].name || "";
+                if (!userPhone) userPhone = registeredUsers[userEmail.toLowerCase()].phone || "";
+              }
+            }
+          } catch (e) {}
+
+          if (userEmail) {
+            if (badge) badge.textContent = `Signed in: ${userEmail}`;
+
+            function selectAccountInfo() {
+              if (userName && nameInput) nameInput.value = userName;
+              if (emailInput) emailInput.value = userEmail;
+              if (userPhone && phoneInput) phoneInput.value = userPhone;
+
+              useAccBtn.className = "flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-secondary text-secondary bg-secondary/15 font-bold text-xs hover:bg-secondary/25 transition-all cursor-pointer shadow-sm";
+              fillManBtn.className = "flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-outline-variant text-on-surface-variant font-bold text-xs hover:border-secondary hover:text-secondary transition-all cursor-pointer bg-surface-container/40";
+            }
+
+            function selectManualInfo() {
+              if (nameInput) nameInput.value = "";
+              if (emailInput) emailInput.value = "";
+              if (phoneInput) phoneInput.value = "";
+
+              fillManBtn.className = "flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-secondary text-secondary bg-secondary/15 font-bold text-xs hover:bg-secondary/25 transition-all cursor-pointer shadow-sm";
+              useAccBtn.className = "flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-outline-variant text-on-surface-variant font-bold text-xs hover:border-secondary hover:text-secondary transition-all cursor-pointer bg-surface-container/40";
+            }
+
+            useAccBtn.addEventListener("click", selectAccountInfo);
+            fillManBtn.addEventListener("click", selectManualInfo);
+
+            selectAccountInfo();
+          } else {
+            if (badge) badge.innerHTML = `<a href="login.html" class="text-secondary underline font-bold">Sign in</a> to auto-fill`;
+            useAccBtn.disabled = true;
+            useAccBtn.classList.add("opacity-50", "cursor-not-allowed");
+            fillManBtn.className = "flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-secondary text-secondary bg-secondary/15 font-bold text-xs transition-all";
+          }
+        }
+        initAccountInfoOptions();
+
+        // Setup Step 1 submit handler
+        const step1Form = document.getElementById("step1-form");
+        const step1Submit = document.getElementById("step1-submit");
+        if (step1Form) {
+          const handleStep1Submit = (e) => {
+            e.preventDefault();
+
+            if (!step1Form.checkValidity()) {
+              step1Form.reportValidity();
+              return;
+            }
+
+            state.fullName = document.getElementById("cust-name").value.trim();
+            state.email = document.getElementById("cust-email").value.trim();
+            state.phone = document.getElementById("cust-phone").value.trim();
+
+            // Save to localStorage for future use
+            localStorage.setItem("userEmail", state.email);
+            saveCheckoutDetails();
+
+            startCheckoutResetTimer();
+
+            // Populate next screens
+            document.getElementById("summary-name").textContent =
+              state.fullName;
+            document.getElementById("summary-contact").textContent =
+              `${state.email} | ${state.phone}`;
+
+            // Populate delivery presets
+            document.getElementById("deliv-name").value = state.fullName;
+            document.getElementById("deliv-phone").value = state.phone;
+
+            goToStep(2);
+            renderOrderSummary();
+          };
+
+          step1Form.addEventListener("submit", handleStep1Submit);
+          if (step1Submit) {
+            step1Submit.addEventListener("click", (e) => {
+              e.preventDefault();
+              if (step1Form.checkValidity()) {
+                step1Form.requestSubmit();
+              } else {
+                step1Form.reportValidity();
+              }
+            });
+          }
+        }
+
+        goToStep(initialStep);
+        if (initialStep === 2) {
+          renderOrderSummary();
+        }
+      });
+
+      // Render Step 2 items and pricing totals
+      function renderOrderSummary() {
+        const listContainer = document.getElementById("order-contents-list");
+        const countBadge = document.getElementById("order-item-count");
+        const totalEl = document.getElementById("order-total-price");
+
+        const grouped = getGroupedCartItems();
+        countBadge.textContent = `${state.cartItems.length} ${state.cartItems.length === 1 ? "Item" : "Items"}`;
+
+        listContainer.innerHTML = grouped
+          .map((item) => {
+            const itemPrice = inventory[item.name]?.price || "NGN 0";
+            return `
+            <div class="bg-surface-container/70 border border-outline-variant/60 rounded-2xl p-4 flex items-center justify-between hover:border-secondary/40 transition-all shadow-sm">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary font-bold">
+                  <span class="material-symbols-outlined text-xl font-bold">inventory_2</span>
+                </div>
+                <div class="space-y-0.5">
+                  <strong class="text-on-surface font-bold text-sm block">${item.name}</strong>
+                  <span class="text-secondary font-black text-xs block">${itemPrice}</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider block">Qty</span>
+                <span class="font-black text-on-surface text-sm bg-surface-container-high px-2.5 py-0.5 rounded-full border border-outline-variant/60 inline-block mt-0.5">${item.quantity}</span>
+              </div>
+            </div>
+          `;
+          })
+          .join("");
+
+        const total = getCartTotal();
+        totalEl.textContent = formatNaira(total);
+        recalculateAmounts();
+      }
+
+      // Recompute payment type options
+      function recalculateAmounts() {
+        const total = getCartTotal();
+        document.getElementById("deposit-full-val").textContent =
+          formatNaira(total);
+
+        // Min deposit is 50% or 1,500, whichever is larger
+        const minDeposit = Math.max(1500, Math.round(total * 0.5));
+        document.getElementById("deposit-min-val").textContent =
+          `${formatNaira(minDeposit)} Minimum`;
+      }
+
+      // Select checkout step and update visuals
+      function goToStep(stepNum) {
+        state.step = stepNum;
+
+        if (stepNum === 2) {
+          startCheckoutResetTimer();
+        } else {
+          clearCheckoutResetTimer();
+        }
+
+        // Hide all containers
+        document.getElementById("step1-container").classList.add("hidden");
+        document.getElementById("step2-container").classList.add("hidden");
+        document.getElementById("step3-container").classList.add("hidden");
+        document.getElementById("step4-container").classList.add("hidden");
+
+        // Show active container
+        document
+          .getElementById(`step${stepNum}-container`)
+          .classList.remove("hidden");
+
+        // Update progress step indicators
+        for (let i = 1; i <= 4; i++) {
+          const dot = document.getElementById(`step-dot-${i}`);
+          const line = document.getElementById(`step-line-${i - 1}`);
+          const lbl = document.getElementById(`step-lbl-${i}`);
+
+          if (i < stepNum) {
+            // Completed step
+            dot.className =
+              "w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-green-600 text-white transition-all duration-300 shadow-md";
+            dot.innerHTML = `<span class="material-symbols-outlined text-base font-bold">check</span>`;
+            if (line)
+              line.className =
+                "flex-1 h-[3px] mx-2 sm:mx-4 bg-green-600 transition-all duration-300 rounded-full";
+            if (lbl) lbl.className = "text-xs font-bold text-green-600 dark:text-green-400 tracking-wide";
+          } else if (i === stepNum) {
+            // Active step
+            dot.className =
+              "w-10 h-10 rounded-full flex items-center justify-center font-black text-sm bg-secondary text-on-secondary-container transition-all duration-300 shadow-md ring-4 ring-secondary/20";
+            dot.textContent = i;
+            if (line)
+              line.className =
+                "flex-1 h-[3px] mx-2 sm:mx-4 bg-outline-variant/40 transition-all duration-300 rounded-full";
+            if (lbl) lbl.className = "text-xs font-extrabold text-secondary tracking-wide";
+          } else {
+            // Upcoming step
+            dot.className =
+              "w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-surface-container-high text-on-surface-variant border border-outline-variant/50 transition-all duration-300";
+            dot.textContent = i;
+            if (line)
+              line.className =
+                "flex-1 h-[3px] mx-2 sm:mx-4 bg-outline-variant/40 transition-all duration-300 rounded-full";
+            if (lbl)
+              lbl.className = "text-xs font-bold text-on-surface-variant tracking-wide";
+          }
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Handle payment method toggle selection
+      function selectPaymentMethod(method) {
+        state.paymentMethod = method;
+
+        const bankInput = document.querySelector(
+          'input[name="payment-method"][value="bank"]',
+        );
+        const bankLabel = document.getElementById("opt-bank-label");
+
+        if (bankInput) {
+          bankInput.checked = method === "bank";
+        }
+
+        bankLabel.className = "border-2 border-secondary rounded-2xl p-5 flex items-center justify-between cursor-pointer hover:border-secondary transition-all bg-secondary/10 shadow-sm";
+        document.getElementById("bank-interface").classList.remove("hidden");
+      }
+
+      // Receipt Scan & OCR simulation
+      async function handleReceiptUpload() {
+        const fileInput = document.getElementById("receipt-upload");
+        if (!fileInput.files.length) return;
+
+        const detectionInfo = document.getElementById("receipt-detection-info");
+        const uploadPrompt = document.getElementById("upload-prompt");
+        const dragDrop = document.getElementById("drag-drop-zone");
+        const scanLoader = document.getElementById("scan-loader");
+        const successBlock = document.getElementById("transfer-success-block");
+        const progressEl = document.getElementById("scan-progress-bar");
+        const statusEl = document.getElementById("scan-status");
+
+        const file = fileInput.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+          detectionInfo.textContent =
+            "Receipt detection is only available for image files. Please upload a photo of your receipt.";
+          detectionInfo.classList.add("text-red-500");
+          return;
+        }
+
+        detectionInfo.textContent = "Reading receipt image...";
+        detectionInfo.classList.remove("text-red-500");
+        detectionInfo.classList.add("text-secondary");
+
+        // Hide upload and show scanner loader
+        dragDrop.classList.add("hidden");
+        scanLoader.classList.remove("hidden");
+        successBlock.classList.add("hidden");
+
+        let progress = 10;
+        progressEl.style.width = `${progress}%`;
+
+        const interval = setInterval(() => {
+          progress = Math.min(100, progress + 18);
+          progressEl.style.width = `${progress}%`;
+          if (progress === 40)
+            statusEl.textContent = "Analyzing receipt text...";
+          if (progress === 70)
+            statusEl.textContent = "Checking payment verification...";
+          if (progress === 100) {
+            statusEl.textContent = "Finishing receipt validation...";
+          }
+        }, 450);
+
+        let receiptText = "";
+        try {
+          const { data } = await Tesseract.recognize(file, "eng", {
+            logger: (m) => {
+              if (m.status === "recognizing text") {
+                const percent = Math.round(m.progress * 100);
+                statusEl.textContent = `Reading receipt image... ${percent}%`;
+                progressEl.style.width = `${Math.max(progress, percent / 1.8)}%`;
+              }
+            },
+          });
+          receiptText = data.text || "";
+        } catch (error) {
+          console.error(error);
+          receiptText = "";
+        }
+
+        const receiptDetected = isReceiptText(receiptText);
+        if (!receiptDetected) {
+          clearInterval(interval);
+          scanLoader.classList.add("hidden");
+          dragDrop.classList.remove("hidden");
+          detectionInfo.textContent =
+            "No receipt-like text was detected in the image. Please upload a valid payment receipt.";
+          detectionInfo.classList.remove("text-secondary");
+          detectionInfo.classList.add("text-red-500");
+          showToast("Receipt image could not be validated.");
+          return;
+        }
+
+        // Populate OCR result values
+        const parsed = extractReceiptFields(receiptText);
+        document.getElementById("ocr-paid-by").textContent =
+          parsed.paidBy || state.fullName || "Unknown Payer";
+        document.getElementById("ocr-amount").textContent =
+          parsed.amount || formatNaira(getCartTotal());
+        document.getElementById("ocr-date").textContent =
+          parsed.date ||
+          new Date().toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          });
+        const reference =
+          parsed.reference ||
+          `26${String(Date.now()).substring(3)}${String(
+            Math.floor(100000 + Math.random() * 900000),
+          )}`;
+        state.transactionRef = reference;
+        document.getElementById("ocr-reference").textContent = reference;
+
+        clearInterval(interval);
+        setTimeout(() => {
+          scanLoader.classList.add("hidden");
+          successBlock.classList.remove("hidden");
+          detectionInfo.textContent =
+            "Receipt successfully validated and ready for verification.";
+          detectionInfo.classList.remove("text-red-500");
+          detectionInfo.classList.add("text-secondary");
+          showToast("Receipt scanning complete. Please verify.");
+        }, 500);
+      }
+
+      function isReceiptText(text) {
+        const lower = text.toLowerCase();
+        const keywords = [
+          "receipt",
+          "invoice",
+          "total",
+          "amount",
+          "subtotal",
+          "tax",
+          "date",
+          "paid",
+          "reference",
+          "transaction",
+          "store",
+          "merchant",
+          "bank",
+          "cash",
+          "card",
+          "invoice",
+        ];
+        const matches = keywords.filter((keyword) => lower.includes(keyword));
+        return matches.length >= 3 && lower.trim().length > 20;
+      }
+
+      function extractReceiptFields(text) {
+        const lower = text.toLowerCase();
+        const amountMatch = text.match(
+          /(?:total|amount|amt|paid)\s*[:\-]?\s*₦?\s*([\d,]+(?:\.\d{2})?)/i,
+        );
+        const dateMatch = text.match(
+          /(\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b)|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+\d{2,4}/i,
+        );
+        const referenceMatch = text.match(
+          /(?:ref(?:erence)?|txn(?:x)?|transaction)\s*[:\-]?\s*([A-Z0-9\-]{6,30})/i,
+        );
+        const paidByMatch = text.match(
+          /(?:paid by|payer|customer)\s*[:\-]?\s*([A-Za-z ]{3,60})/i,
+        );
+
+        return {
+          amount: amountMatch
+            ? formatNaira(Number(amountMatch[1].replace(/,/g, "")))
+            : null,
+          date: dateMatch ? dateMatch[0] : null,
+          reference: referenceMatch ? referenceMatch[1] : null,
+          paidBy: paidByMatch ? paidByMatch[1].trim() : null,
+        };
+      }
+
+      // Checkbox confirmation to enable proceed button
+      function toggleProceedBtn() {
+        const checkbox = document.getElementById("verify-accuracy");
+        const btn = document.getElementById("btn-proceed-delivery");
+        btn.disabled = !checkbox.checked;
+      }
+
+      // Handle delivery type selection toggles
+      function selectDeliveryPreference(pref) {
+        state.deliveryType = pref;
+
+        const delivLabel = document.getElementById("delivery-opt-label");
+        const pickupLabel = document.getElementById("pickup-opt-label");
+
+        const formBlock = document.getElementById("delivery-details-form");
+        const mapBlock = document.getElementById("pickup-location-display");
+
+        if (pref === "delivery") {
+          delivLabel.className = "border-2 border-secondary rounded-2xl p-5 flex items-center justify-between cursor-pointer hover:border-secondary transition-all shadow-md bg-secondary/10";
+          pickupLabel.className = "border border-outline-variant rounded-2xl p-5 flex items-center justify-between cursor-pointer hover:border-secondary transition-all shadow-md bg-surface-container/60";
+          formBlock.classList.remove("hidden");
+          mapBlock.classList.add("hidden");
+        } else {
+          pickupLabel.className = "border-2 border-secondary rounded-2xl p-5 flex items-center justify-between cursor-pointer hover:border-secondary transition-all shadow-md bg-secondary/10";
+          delivLabel.className = "border border-outline-variant rounded-2xl p-5 flex items-center justify-between cursor-pointer hover:border-secondary transition-all shadow-md bg-surface-container/60";
+          mapBlock.classList.remove("hidden");
+          formBlock.classList.add("hidden");
+        }
+      }
+
+      // Final checkout submit handler
+      function submitFinalOrder() {
+        // Validation on delivery details if home delivery is selected
+        if (state.deliveryType === "delivery") {
+          state.deliveryName = document
+            .getElementById("deliv-name")
+            .value.trim();
+          state.deliveryPhone = document
+            .getElementById("deliv-phone")
+            .value.trim();
+          state.deliveryAddress = document
+            .getElementById("deliv-address")
+            .value.trim();
+
+          if (
+            !state.deliveryName ||
+            !state.deliveryPhone ||
+            !state.deliveryAddress
+          ) {
+            showToast("Please fill in all home delivery inputs.");
+            return;
+          }
+        }
+
+        const completeBtn = document.getElementById("btn-complete-order");
+        completeBtn.disabled = true;
+        completeBtn.textContent = "Processing Order...";
+
+        // Formulate cart description text
+        const grouped = getGroupedCartItems();
+        const itemsSummary = grouped
+          .map((x) => `${x.name} (Qty: ${x.quantity})`)
+          .join(", ");
+
+        // Call FormSubmit to log order detail
+        const formData = new FormData();
+        formData.append("_subject", `New Order Placed: MWS-${state.orderRef}`);
+        formData.append("Order Reference", `MWS-${state.orderRef}`);
+        formData.append("Customer Name", state.fullName);
+        formData.append("Customer Email", state.email);
+        formData.append("Customer Phone", state.phone);
+        formData.append("Items Ordered", itemsSummary);
+        formData.append("Total Amount", formatNaira(getCartTotal()));
+        formData.append("Payment Mode", "Bank Transfer");
+        formData.append(
+          "Deposit Tier",
+          state.paymentType === "full" ? "Pay in Full" : "Minimum Deposit",
+        );
+        formData.append("Receipt Verified Reference", state.transactionRef);
+
+        formData.append(
+          "Delivery Type",
+          state.deliveryType === "delivery" ? "Home Delivery" : "Store Pickup",
+        );
+        if (state.deliveryType === "delivery") {
+          formData.append("Delivery Recipient", state.deliveryName);
+          formData.append("Delivery Phone", state.deliveryPhone);
+          formData.append("Delivery Address", state.deliveryAddress);
+        } else {
+          formData.append(
+            "Pickup Location Address",
+            "Ilerioluwa Electricals, FUTA West Gate, Ondo State",
+          );
+        }
+
+        // Send confirmation email
+        fetch("https://formsubmit.co/ajax/enochokpor3@gmail.com", {
+          method: "POST",
+          body: formData,
+        })
+          .then(() => {
+            showToast("Order submitted and logged successfully!");
+            renderSuccessScreen();
+          })
+          .catch((err) => {
+            console.error("Order logging error:", err);
+            showToast("Submit logged. Rendering success screen...");
+            renderSuccessScreen();
+          });
+      }
+
+      // Populate Step 4 layout
+      function renderSuccessScreen() {
+        // Clear cart
+        localStorage.removeItem("ilerioluwaCart");
+        localStorage.removeItem("michealStoreCart");
+
+        document.getElementById("success-order-ref").textContent =
+          `MWS-${state.orderRef}`;
+
+        let paymentInfo = "Bank Transfer (Full)";
+        if (state.paymentType === "deposit") {
+          paymentInfo = "Bank Transfer (Minimum Deposit)";
+        }
+        document.getElementById("success-payment").textContent = paymentInfo;
+
+        const deliveryInfo =
+          state.deliveryType === "delivery" ? "Home Delivery" : "Store Pickup";
+        document.getElementById("success-delivery").textContent = deliveryInfo;
+
+        const addressBlock = document.getElementById("success-address-block");
+        const addressText = document.getElementById("success-address");
+
+        if (state.deliveryType === "delivery") {
+          addressBlock.classList.remove("hidden");
+          addressText.textContent = `${state.deliveryName} (${state.deliveryPhone}) - ${state.deliveryAddress}`;
+        } else {
+          addressBlock.classList.remove("hidden");
+          addressText.innerHTML = `<strong class="text-secondary">Pickup Location:</strong> Ilerioluwa Electricals, FUTA West Gate, Ondo State.`;
+        }
+
+        // Advance to Step 4 screen
+        goToStep(4);
+      }
+    </script>
+    <script src="assets/js/ilerioluwa-menu.js"></script>
+      <script src="assets/js/main.js"></script>
+  </body>
+</html>

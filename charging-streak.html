@@ -1,132 +1,526 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = savedTheme ? savedTheme === "dark" : (prefersDark || document.documentElement.classList.contains("dark"));
+          document.documentElement.classList.toggle("dark", isDark);
+          if (document.body) {
+            document.body.classList.toggle("dark-mode", isDark);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta
       name="description"
-      content="Learn about Charging Streak services and book charging installation or maintenance support."
+      content="Generate a secure charging code for Ilerioluwa Electricals phone charging stations."
     />
-    <title>Micheals Webstore | Charging Streak</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
+    <title>ILERIOLUWA ELECTRICALS | Charging Station</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link href="assets/css/ilerioluwa-menu.css" rel="stylesheet" />
+        <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#525f71",
+              "on-surface": "var(--on-surface)",
+              "on-error-container": "#ffdad6",
+              "secondary": "var(--secondary)",
+              "surface-variant": "var(--surface-variant)",
+              "on-primary": "var(--on-primary)",
+              "on-secondary-container": "var(--on-surface)",
+              "surface-tint": "#bac8dc",
+              "surface-container-low": "var(--surface-container-low)",
+              "surface-container-lowest": "var(--surface-container-lowest)",
+              "error-container": "#93000a",
+              "surface-dim": "var(--surface-dim)",
+              "secondary-fixed-dim": "#eac24e",
+              "on-surface-variant": "var(--on-surface-variant)",
+              "primary-fixed-dim": "#bac8dc",
+              "inverse-surface": "#e2e3df",
+              "surface-bright": "var(--surface-bright)",
+              "on-secondary": "#3d2f00",
+              "secondary-container": "#b08c19",
+              "inverse-on-surface": "#2f312e",
+              "primary-fixed": "#d6e4f9",
+              "on-primary-fixed": "#0f1c2c",
+              "surface-container-high": "var(--surface-container-high)",
+              "outline-variant": "var(--outline-variant)",
+              "surface": "var(--surface)",
+              "tertiary-fixed": "#ffdea1",
+              "on-primary-container": "#768497",
+              "tertiary": "#e9c170",
+              "on-tertiary-container": "#a07e34",
+              "secondary-fixed": "#ffe08e",
+              "background": "var(--background)",
+              "on-background": "var(--on-background)",
+              "tertiary-container": "#241800",
+              "on-primary-fixed-variant": "#3a4859",
+              "on-tertiary-fixed-variant": "#5c4200",
+              "primary": "var(--primary)",
+              "outline": "var(--outline)",
+              "surface-container-highest": "var(--surface-container-highest)",
+              "error": "#ffb4ab",
+              "on-tertiary-fixed": "#261900",
+              "on-tertiary": "#402d00",
+              "on-secondary-fixed-variant": "#584400",
+              "tertiary-fixed-dim": "#e9c170",
+              "primary-container": "#0d1b2a",
+              "on-secondary-fixed": "#241a00",
+              "on-error": "#690005",
+              "surface-container": "var(--surface-container)"
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+
+      body {
+        min-height: max(884px, 100dvh);
+      }
+
+      .glass-card {
+        background: rgba(27, 38, 59, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(234, 194, 78, 0.2);
+      }
+
+      .glow-bg {
+        background: radial-gradient(circle at center, rgba(234, 194, 78, 0.15) 0%, transparent 70%);
+      }
+
+      .gold-gradient-text {
+        background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .gold-button-gradient {
+        background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
+      }
+
+      .charging-code-panel {
+        display: none;
+      }
+
+      .charging-code-panel strong {
+        letter-spacing: 0.16em;
+      }
+
+      .toast {
+        position: fixed;
+        right: 24px;
+        bottom: 92px;
+        z-index: 60;
+        display: flex;
+        max-width: min(360px, calc(100vw - 32px));
+        gap: 10px;
+        padding: 14px 16px;
+        color: #e2e3df;
+        background: rgba(30, 32, 30, 0.96);
+        border: 1px solid rgba(234, 194, 78, 0.35);
+        border-radius: 12px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.34);
+        opacity: 0;
+        transform: translateY(16px);
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+      <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
-  <body>
-    <header class="site-header">
-      <div class="nav-inner">
-        <a href="index.html" class="brand">Micheals<span>Webstore</span></a>
-        
-        <nav>
-          <ul class="site-nav">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="services.html">Installations</a></li>
-            <li><a href="preorder.html">Gadgets</a></li>
-            <li><a href="equipment-order.html">Equipment Order</a></li>
-            <li><a href="charging-streak.html" class="active">Charging Streak</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </nav>
-        <a href="preorder.html" class="nav-cta hide-mobile">Preorder Now →</a>
-        <button class="menu-toggle" aria-label="Toggle navigation">Menu</button>
+  <body class="bg-background text-on-background font-body-md min-h-screen flex flex-col selection:bg-secondary selection:text-on-secondary-container">
+    <!-- TopAppBar -->
+    <header
+      class="bg-surface-container-lowest/95 backdrop-blur-sm border-b border-outline-variant/20 shadow-lg sticky top-0 z-50 flex justify-between items-center w-full px-6 md:px-margin-desktop h-20 md:h-16"
+    >
+      <a class="flex items-center gap-3" href="index.html">
+        <h1
+          class="text-2xl md:text-xl font-bold tracking-tight text-on-surface"
+        >
+          ILERI<span class="text-secondary">OLUWA</span>
+        </h1>
+      </a>
+      <nav class="hidden lg:flex gap-8">
+        <a
+          class="text-sm font-semibold text-on-surface-variant hover:text-secondary transition-colors"
+          href="index.html"
+          >Home</a
+        >
+        <a
+          class="text-sm font-semibold text-secondary font-bold"
+          href="charging-streak.html"
+          >Charging Streak</a
+        >
+      </nav>
+      <div class="flex items-center gap-2">
+        <button
+          id="cart-toggle"
+          class="relative material-symbols-outlined text-on-surface-variant hover:text-secondary text-2xl p-2 rounded-full hover:bg-surface-container transition-all"
+          aria-label="View Cart"
+        >
+          shopping_cart
+          <span class="absolute top-0 right-0 bg-secondary text-on-secondary text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center" id="cart-count">0</span>
+        </button>
+        <button
+          id="wishlist-toggle"
+          class="relative material-symbols-outlined text-on-surface-variant hover:text-secondary text-2xl p-2 rounded-full hover:bg-surface-container transition-all"
+          aria-label="View Wishlist"
+        >
+          favorite
+          <span class="absolute top-0 right-0 bg-secondary text-on-secondary text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center" id="wishlist-count">0</span>
+        </button>
+        <button id="theme-toggle" class="theme-toggle p-2 rounded-lg text-secondary hover:bg-secondary/10 transition-colors" type="button" aria-label="Toggle theme" onclick="toggleTheme()">
+          <span class="material-symbols-outlined sun">light_mode</span>
+          <span class="material-symbols-outlined moon">dark_mode</span>
+        </button>
+        <a
+          href="login.html"
+          class="hidden md:block text-on-surface-variant hover:text-secondary text-sm font-semibold transition-colors px-2"
+          >Login</a
+        >
+        <a
+          href="register.html"
+          class="hidden md:block bg-secondary text-on-secondary px-6 py-2 rounded-lg font-bold text-sm hover:opacity-90 transition-all"
+          >Register</a
+        >
+        <button class="menu-toggle cursor-pointer" data-icon="menu" data-menu-toggle type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open Navigation Menu" onclick="toggleMobileMenu()"><span class="material-symbols-outlined">menu</span></button>
       </div>
     </header>
-
-    <main>
-      <section class="section" id="charging">
-        <div class="section-header">
-          <div class="section-tag">Energy Infrastructure</div>
-          <h1 class="section-title">Charging Streak Services</h1>
-          <p class="section-desc">
-            Charging Streak supports EV and smart charging solutions for homes and businesses with
-            setup, diagnostics, and maintenance.
-          </p>
+    <div
+      class="fixed inset-0 bg-black/60 z-[60]"
+      id="nav-overlay-mobile"
+      onclick="toggleMobileMenu(false)"
+      style="display: none"
+    ></div>
+    <aside
+      class="fixed top-0 left-0 h-full w-72 bg-surface-container-low z-[70] flex flex-col shadow-2xl border-r border-outline-variant/30"
+      id="nav-drawer-mobile"
+      style="
+        display: none;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      "
+    >
+      <div
+        class="p-6 border-b border-outline-variant/30 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-2xl" data-icon="bolt">bolt</span>
+          <h1 class="text-title-md font-title-md font-bold tracking-tight text-secondary">ILERIOLUWA</h1>
         </div>
+        <button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" data-icon="close" onclick="toggleMobileMenu(false)">close</button>
+      </div>
+      <nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="index.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined" data-icon="home">home</span>
+          <span>Home</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="menu.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+          <span>Materials</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="equipment-order.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined" data-icon="construction">construction</span>
+          <span>Equipment</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="solar-cctv.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined" data-icon="solar_power">solar_power</span>
+          <span>Solar &amp; CCTV</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="services.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+          <span>Event Rentals</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="preorder.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined" data-icon="devices">devices</span>
+          <span>Electronics</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-secondary/10 text-secondary font-bold transition-colors" href="charging-station.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined" data-icon="battery_charging_full">battery_charging_full</span>
+          <span>Charging Station</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="contact.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+          <span>Contact Us</span>
+        </a>
+      </nav>
+      <div class="p-6 border-t border-outline-variant/30 space-y-3" id="drawer-auth-actions">
+        <a href="login.html" class="w-full gold-gradient text-on-secondary py-3 rounded-lg font-bold shadow-lg hover:opacity-90 transition-opacity block text-center">Login</a>
+        <a href="register.html" class="w-full border border-secondary text-secondary py-3 rounded-lg font-bold hover:bg-secondary/10 transition-all block text-center">Sign Up</a>
+      </div>
+    </aside>
 
-        <div class="card-grid">
-          <article class="card">
-            <div class="product-icon-wrap">⚡</div>
-            <h2>Home Charger Setup</h2>
-            <p>Install and configure personal charging points with safety-certified wiring.</p>
+    <main class="flex-grow container mx-auto px-margin-mobile py-8 md:px-margin-desktop relative">
+      <div class="absolute inset-0 glow-bg pointer-events-none -z-10"></div>
+
+      <div class="max-w-container-max-width mx-auto flex flex-col gap-12">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-stretch">
+          <div class="lg:col-span-7 glass-card rounded-2xl p-8 md:p-12 overflow-hidden relative">
+            <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-secondary/10 blur-3xl"></div>
+            <div class="relative z-10 space-y-6">
+              <span class="inline-flex items-center gap-2 text-label-sm font-label-sm uppercase tracking-widest text-secondary">
+                <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">battery_charging_full</span>
+                Charging Station
+              </span>
+              <div class="space-y-4">
+                <h1 class="text-headline-lg-mobile font-headline-lg-mobile md:text-display-lg md:font-display-lg gold-gradient-text">
+                  Generate your secure charging code.
+                </h1>
+                <p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl">
+                  Pay for one quick phone charging session, receive your code instantly, and show it at any Ilerioluwa charging point.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                <div class="bg-surface-container rounded-xl border border-outline-variant/60 p-4">
+                  <span class="material-symbols-outlined text-secondary mb-3">speed</span>
+                  <h2 class="text-title-md font-title-md text-on-surface">Fast</h2>
+                  <p class="text-label-sm font-label-sm text-on-surface-variant mt-1">Rapid charging support</p>
+                </div>
+                <div class="bg-surface-container rounded-xl border border-outline-variant/60 p-4">
+                  <span class="material-symbols-outlined text-secondary mb-3">lock</span>
+                  <h2 class="text-title-md font-title-md text-on-surface">Secure</h2>
+                  <p class="text-label-sm font-label-sm text-on-surface-variant mt-1">One-time single session codes</p>
+                </div>
+                <div class="bg-surface-container rounded-xl border border-outline-variant/60 p-4">
+                  <span class="material-symbols-outlined text-secondary mb-3">verified</span>
+                  <h2 class="text-title-md font-title-md text-on-surface">Reliable</h2>
+                  <p class="text-label-sm font-label-sm text-on-surface-variant mt-1">Stabilized output</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="lg:col-span-5 glass-card rounded-2xl p-8 flex flex-col justify-between relative overflow-hidden">
+            <div class="space-y-6">
+              <div class="flex items-center justify-between border-b border-outline-variant/30 pb-4">
+                <span class="text-title-md font-title-md text-on-surface">Session Summary</span>
+                <span class="bg-secondary/15 text-secondary px-3 py-1 rounded-full text-xs font-bold border border-secondary/30">Single Session</span>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between text-on-surface-variant">
+                  <span>Price</span>
+                  <span class="font-bold text-on-surface">₦500</span>
+                </div>
+                <div class="flex justify-between text-on-surface-variant">
+                  <span>Duration</span>
+                  <span class="font-bold text-on-surface">1 Session</span>
+                </div>
+                <div class="flex justify-between text-on-surface-variant">
+                  <span>Delivery</span>
+                  <span class="font-bold text-secondary">Instant Code</span>
+                </div>
+              </div>
+              <form id="charging-code-form" class="space-y-4" onsubmit="handleChargingPayment(event)">
+                <div class="space-y-1">
+                  <label class="text-xs uppercase font-bold text-on-surface-variant" for="customer-email">Email Address</label>
+                  <input
+                    id="customer-email"
+                    type="email"
+                    required
+                    placeholder="Enter email to receive code"
+                    class="w-full bg-surface-container border border-outline-variant rounded-xl px-4 py-3 text-sm text-on-surface focus:border-secondary outline-none"
+                  />
+                </div>
+                <button
+                  id="pay-charging-btn"
+                  type="submit"
+                  class="w-full gold-button-gradient py-3.5 rounded-xl font-bold text-sm text-on-secondary shadow-lg hover:scale-[1.02] transition-transform flex items-center justify-center gap-2"
+                >
+                  <span class="material-symbols-outlined text-base">bolt</span>
+                  Pay ₦500 &amp; Generate Code
+                </button>
+              </form>
+            </div>
+            <div id="charging-code-result" class="hidden mt-6 p-4 rounded-xl bg-surface-container border border-secondary/40 text-center space-y-2">
+              <span class="text-xs uppercase text-on-surface-variant font-bold">Your Charging Code</span>
+              <div id="display-charging-code" class="text-3xl font-black text-secondary tracking-widest py-1">------</div>
+              <p class="text-xs text-on-surface-variant">Show this code to the attendant at the charging station.</p>
+            </div>
+            <div class="pt-6 border-t border-outline-variant/30 text-xs text-on-surface-variant">
+              <p class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-sm">info</span>
+                Codes expire after one use.
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+          <article class="glass-card rounded-xl p-6 hover:translate-y-[-4px] transition-all duration-300">
+            <span class="material-symbols-outlined text-secondary text-3xl">storefront</span>
+            <h3 class="text-title-md font-title-md text-secondary mt-4">Visit a Station</h3>
+            <p class="text-body-md font-body-md text-on-surface-variant mt-2">Walk into an Ilerioluwa charging point and connect your phone.</p>
           </article>
-          <article class="card">
-            <div class="product-icon-wrap">🏢</div>
-            <h2>Business Charging Stations</h2>
-            <p>Deploy scalable charging units for offices, malls, and fleet operations.</p>
+          <article class="glass-card rounded-xl p-6 hover:translate-y-[-4px] transition-all duration-300">
+            <span class="material-symbols-outlined text-secondary text-3xl">qr_code_2</span>
+            <h3 class="text-title-md font-title-md text-secondary mt-4">Show Your Code</h3>
+            <p class="text-body-md font-body-md text-on-surface-variant mt-2">Present the generated session code to the attendant for verification.</p>
           </article>
-          <article class="card">
-            <div class="product-icon-wrap">🔋</div>
-            <h2>Maintenance and Monitoring</h2>
-            <p>Routine checks, fault diagnosis, and performance optimization support.</p>
+          <article class="glass-card rounded-xl p-6 hover:translate-y-[-4px] transition-all duration-300">
+            <span class="material-symbols-outlined text-secondary text-3xl">battery_full</span>
+            <h3 class="text-title-md font-title-md text-secondary mt-4">Charge Safely</h3>
+            <p class="text-body-md font-body-md text-on-surface-variant mt-2">Use stabilized ports for phones and supported small electronics.</p>
           </article>
-        </div>
-      </section>
-
-      <section class="form-section">
-        <div class="form-inner centered">
-          <div class="preorder-tag">⭐ Appointment</div>
-          <h2>Book Charging Streak Service</h2>
-          <p class="preorder-desc" style="margin-bottom: 24px;">Secure your booking slot for installation or maintenance.</p>
-          
-          <form class="main-form mailto-form" data-subject="Charging Streak Booking">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="csName">Full Name</label>
-                <input id="csName" name="Full Name" type="text" required placeholder="Jane Doe" />
-              </div>
-              <div class="form-group">
-                <label for="csEmail">Email Address</label>
-                <input id="csEmail" name="Email" type="email" required placeholder="jane@example.com" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="csPhone">Phone Number</label>
-                <input id="csPhone" name="Phone" type="tel" required placeholder="+234 800 000 0000" />
-              </div>
-              <div class="form-group">
-                <label for="csType">Service Type</label>
-                <select id="csType" name="Service Type" required>
-                  <option value="">Select service type</option>
-                  <option value="Home Charger Setup">Home Charger Setup</option>
-                  <option value="Business Charging Station">Business Charging Station</option>
-                  <option value="Maintenance Visit">Maintenance Visit</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="csDate">Preferred Date</label>
-              <input id="csDate" name="Preferred Date" type="date" required />
-            </div>
-
-            <div class="form-group">
-              <label for="csAddress">Service Address</label>
-              <textarea id="csAddress" name="Service Address" rows="3" required placeholder="Enter location"></textarea>
-            </div>
-
-            <div class="form-group">
-              <label for="csNotes">Additional Notes</label>
-              <textarea id="csNotes" name="Additional Notes" rows="3" placeholder="Any specific requirements..."></textarea>
-            </div>
-
-            <button class="form-submit" type="submit">Send Booking Request</button>
-            <p class="form-note" style="margin-top: 10px;">This opens your email app to submit your booking request.</p>
-            <p class="form-status" aria-live="polite"></p>
-          </form>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
 
-    <footer>
-      <div class="footer-bottom">
-        <span>&copy; 2026 Micheals Webstore. All rights reserved.</span>
-        <span style="color:var(--accent-cyan);font-weight:600;">⚡ Micheals Webstore</span>
+    <!-- Footer -->
+    <footer
+      class="bg-surface-container-lowest w-full py-12 mt-20 border-t border-outline-variant/30 flex flex-col items-center text-center px-6 md:px-margin-desktop space-y-6 pb-24"
+    >
+      <div class="space-y-2">
+        <h2 class="text-2xl font-bold text-on-surface">
+          ILERI<span class="text-secondary">OLUWA</span>
+        </h2>
+        <p class="text-on-surface-variant text-body-md max-w-md">
+          Your trusted partner for electrical materials, charging solutions, and
+          professional event lighting rentals.
+        </p>
       </div>
+      <div class="flex gap-8 flex-wrap justify-center">
+        <a
+          class="text-on-surface-variant hover:text-secondary transition-colors text-sm font-semibold"
+          href="index.html"
+          >Home</a
+        >
+        <a
+          class="text-on-surface-variant hover:text-secondary transition-colors text-sm font-semibold"
+          href="services.html"
+          >Rentals</a
+        >
+        <a
+          class="text-on-surface-variant hover:text-secondary transition-colors text-sm font-semibold"
+          href="contact.html"
+          >Contact</a
+        >
+        <a
+          class="text-on-surface-variant hover:text-secondary transition-colors text-sm font-semibold"
+          href="preorder.html"
+          >Electronics</a
+        >
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-on-surface-variant">
+        <span class="inline-flex items-center gap-1 text-secondary font-semibold uppercase tracking-wider text-xs">
+          <span class="material-symbols-outlined text-base">phone</span>
+          Business Lines:
+        </span>
+        <a class="text-on-surface-variant hover:text-secondary transition-colors underline" href="tel:07042124628">0704 212 4628</a>
+        <a class="text-on-surface-variant hover:text-secondary transition-colors underline" href="tel:08078571657">0807 857 1657</a>
+      </div>
+      <div class="flex gap-6">
+        <a
+          class="text-on-surface-variant hover:text-secondary transition-colors text-sm font-semibold"
+          href="#"
+          >Facebook</a
+        >
+        <a
+          class="text-on-surface-variant hover:text-secondary transition-colors text-sm font-semibold"
+          href="#"
+          >Instagram</a
+        >
+        <a
+          class="text-on-surface-variant hover:text-secondary transition-colors text-sm font-semibold"
+          href="#"
+          >WhatsApp</a
+        >
+      </div>
+      <p
+        class="text-on-surface-variant text-xs border-t border-outline-variant/30 pt-6 w-full"
+      >
+        © 2026 Ilerioluwa Electricals. All rights reserved.
+      </p>
     </footer>
 
+    <!-- BottomNavBar (Mobile only) -->
+    <nav
+      class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 bg-surface-container border-t border-outline-variant shadow-lg lg:hidden rounded-t-2xl"
+    >
+      <a
+        class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all gap-1"
+        href="index.html"
+      >
+        <span
+          class="material-symbols-outlined text-xl"
+          data-icon="home"
+          >home</span
+        >
+        <span class="text-xs font-semibold">Home</span>
+      </a>
+      <a
+        class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all gap-1"
+        href="services.html"
+      >
+        <span class="material-symbols-outlined text-xl" data-icon="lightbulb"
+          >lightbulb</span
+        >
+        <span class="text-xs font-semibold">Rentals</span>
+      </a>
+      <a
+        class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all gap-1"
+        href="preorder.html"
+      >
+        <span class="material-symbols-outlined text-xl" data-icon="shopping_bag"
+          >shopping_bag</span
+        >
+        <span class="text-xs font-semibold">Shop</span>
+      </a>
+      <a
+        class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all gap-1"
+        href="contact.html"
+      >
+        <span class="material-symbols-outlined text-xl" data-icon="phone"
+          >phone</span
+        >
+        <span class="text-xs font-semibold">Contact</span>
+      </a>
+    </nav>
+
+    <div class="toast" id="toast">
+      <span class="toast-icon">•</span>
+      <span id="toast-msg">Ready</span>
+    </div>
+
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    ></script>
+    <script type="text/javascript">
+      (function () {
+        if (typeof emailjs !== "undefined") {
+          emailjs.init({
+            publicKey: "h0G3cNia_0Y1fHDjC",
+          });
+        }
+      })();
+    </script>
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/ilerioluwa-menu.js"></script>
   </body>
 </html>

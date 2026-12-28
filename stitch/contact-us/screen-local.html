@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact &amp; Location | ILERIOLUWA Electricals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#525f71",
+                    "on-surface": "#e2e3df",
+                    "on-error-container": "#ffdad6",
+                    "secondary": "#eac24e",
+                    "surface-variant": "#333533",
+                    "on-primary": "#243141",
+                    "on-secondary-container": "#352800",
+                    "surface-tint": "#bac8dc",
+                    "surface-container-low": "#1a1c1a",
+                    "surface-container-lowest": "#0c0f0d",
+                    "error-container": "#93000a",
+                    "surface-dim": "#111412",
+                    "secondary-fixed-dim": "#eac24e",
+                    "on-surface-variant": "#c4c6cc",
+                    "primary-fixed-dim": "#bac8dc",
+                    "inverse-surface": "#e2e3df",
+                    "surface-bright": "#373a37",
+                    "on-secondary": "#3d2f00",
+                    "secondary-container": "#b08c19",
+                    "inverse-on-surface": "#2f312e",
+                    "primary-fixed": "#d6e4f9",
+                    "on-primary-fixed": "#0f1c2c",
+                    "surface-container-high": "#282b28",
+                    "outline-variant": "#44474c",
+                    "surface": "#111412",
+                    "tertiary-fixed": "#ffdea1",
+                    "on-primary-container": "#768497",
+                    "tertiary": "#e9c170",
+                    "on-tertiary-container": "#a07e34",
+                    "secondary-fixed": "#ffe08e",
+                    "background": "#111412",
+                    "tertiary-container": "#241800",
+                    "on-primary-fixed-variant": "#3a4859",
+                    "on-tertiary-fixed-variant": "#5c4200",
+                    "primary": "#bac8dc",
+                    "outline": "#8e9196",
+                    "surface-container-highest": "#333533",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#261900",
+                    "on-tertiary": "#402d00",
+                    "on-secondary-fixed-variant": "#584400",
+                    "tertiary-fixed-dim": "#e9c170",
+                    "primary-container": "#0d1b2a",
+                    "on-background": "#e2e3df",
+                    "on-secondary-fixed": "#241a00",
+                    "on-error": "#690005",
+                    "surface-container": "#1e201e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-max-width": "1280px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "title-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(27, 38, 59, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(234, 194, 78, 0.2);
+      }
+      .glow-bg {
+        background: radial-gradient(circle at center, rgba(234, 194, 78, 0.15) 0%, transparent 70%);
+      }
+      .gold-gradient-text {
+        background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .gold-button-gradient {
+        background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col selection:bg-secondary selection:text-on-secondary">
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-background border-b border-outline-variant dark:border-outline-variant shadow-sm flex justify-between items-center w-full px-margin-mobile h-16 sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<h1 class="text-title-md font-title-md font-bold tracking-tight text-secondary">ILERIOLUWA</h1>
+</div>
+<button class="text-secondary hover:opacity-80 active:scale-95 transition-all">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<main class="flex-grow container mx-auto px-margin-mobile py-8 md:px-margin-desktop relative">
+<!-- Atmospheric Glow Background -->
+<div class="absolute inset-0 glow-bg pointer-events-none -z-10"></div>
+<div class="max-w-container-max-width mx-auto">
+<div class="flex flex-col gap-12">
+<!-- Section Header -->
+<div class="space-y-2">
+<span class="text-label-sm font-label-sm uppercase tracking-widest text-secondary">Get In Touch</span>
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile md:text-headline-lg md:font-headline-lg gold-gradient-text">Contact &amp; Location</h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-2xl">
+                        Experience premium electrical solutions. Visit our showroom at Futa West Gate for professional advice and high-quality industrial components.
+                    </p>
+</div>
+<!-- Bento Grid Layout for Contact Info -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Contact Cards Cluster -->
+<div class="md:col-span-5 grid grid-cols-1 gap-gutter">
+<!-- Location Card -->
+<div class="glass-card p-6 rounded-xl hover:translate-y-[-4px] transition-all duration-300 group">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full border-2 border-secondary flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors duration-300">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div class="space-y-1">
+<h3 class="text-title-md font-title-md text-secondary">Visit Us</h3>
+<p class="text-body-md font-body-md text-on-surface">Futa West Gate</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Akure, Ondo State</p>
+</div>
+</div>
+</div>
+<!-- Phone Card -->
+<div class="glass-card p-6 rounded-xl hover:translate-y-[-4px] transition-all duration-300 group">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full border-2 border-secondary flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors duration-300">
+<span class="material-symbols-outlined">phone</span>
+</div>
+<div class="space-y-1">
+<h3 class="text-title-md font-title-md text-secondary">Call Us</h3>
+<div class="flex flex-col gap-1">
+<a class="text-body-md font-body-md text-on-surface hover:text-secondary transition-colors" href="tel:07042124628">0704 212 4628</a>
+<a class="text-body-md font-body-md text-on-surface hover:text-secondary transition-colors" href="tel:08078571657">0807 857 1657</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Social Media Card -->
+<div class="glass-card p-6 rounded-xl hover:translate-y-[-4px] transition-all duration-300">
+<h3 class="text-title-md font-title-md text-secondary mb-4">Connect With Us</h3>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-secondary hover:text-secondary transition-all" href="#">
+<span class="material-symbols-outlined">public</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-secondary hover:text-secondary transition-all" href="#">
+<span class="material-symbols-outlined">camera_enhance</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-secondary hover:text-secondary transition-all" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Map Section -->
+<div class="md:col-span-7 h-[450px] md:h-auto min-h-[400px] relative rounded-xl overflow-hidden border border-outline-variant shadow-2xl">
+<img class="w-full h-full object-cover grayscale brightness-75 contrast-125" data-alt="A stylized overhead digital map illustration of a city area with glowing navigation pins and metallic textures. The map is presented in a deep navy and charcoal theme with vibrant gold accents highlighting major landmarks and routes. Soft ambient light illuminates the terrain, reflecting the modern industrial aesthetic of a premium tech-focused brand. The view is clean, professional, and sophisticated." data-location="Akure" src="assets/images/stitch-contact-us/image-01.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+<div class="absolute bottom-6 left-6 right-6 glass-card p-4 rounded-lg flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="text-label-sm font-label-sm text-on-surface uppercase tracking-wider">Navigate to Futa West Gate</span>
+</div>
+<button class="gold-button-gradient px-4 py-2 rounded-full text-on-secondary font-bold text-label-sm hover:opacity-90 transition-opacity uppercase">Open Maps</button>
+</div>
+</div>
+</div>
+<!-- Contact Form Section (Task-focused sub-page logic) -->
+<div class="glass-card p-8 md:p-12 rounded-2xl max-w-4xl mx-auto w-full relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-full pointer-events-none"></div>
+<div class="text-center mb-8">
+<h3 class="text-headline-lg-mobile font-headline-lg-mobile gold-gradient-text">Send us a Message</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">We typically respond within 2 hours during business hours.</p>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-secondary uppercase px-1">Full Name</label>
+<input class="w-full bg-surface-container border border-outline-variant rounded-xl px-4 py-3 text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-secondary uppercase px-1">Phone Number</label>
+<input class="w-full bg-surface-container border border-outline-variant rounded-xl px-4 py-3 text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none" placeholder="+234 ..." type="tel"/>
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="text-label-sm font-label-sm text-secondary uppercase px-1">Subject</label>
+<select class="w-full bg-surface-container border border-outline-variant rounded-xl px-4 py-3 text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none appearance-none">
+<option>Electrical Installation Inquiry</option>
+<option>Light Rental for Events</option>
+<option>Product Inquiry</option>
+<option>General Inquiry</option>
+</select>
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="text-label-sm font-label-sm text-secondary uppercase px-1">Message</label>
+<textarea class="w-full bg-surface-container border border-outline-variant rounded-xl px-4 py-3 text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none resize-none" placeholder="How can we help you?" rows="4"></textarea>
+</div>
+<div class="md:col-span-2 pt-4">
+<button class="w-full gold-button-gradient py-4 rounded-xl text-on-secondary-container font-bold text-title-md shadow-lg shadow-secondary/20 hover:scale-[1.01] transition-transform active:scale-95" type="submit">
+                                Send Message
+                            </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest w-full py-8 mt-16 border-t border-outline-variant/30 flex flex-col items-center text-center px-margin-mobile space-y-4 pb-24">
+<h2 class="text-secondary font-title-md">ILERIOLUWA Electricals</h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-md">© 2024 Ilerioluwa Electricals. Your Trusted Plug.</p>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm uppercase tracking-wider" href="#">Facebook</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm uppercase tracking-wider" href="#">Instagram</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm uppercase tracking-wider" href="#">WhatsApp</a>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-surface-container border-t border-outline-variant rounded-t-xl shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">electrical_services</span>
+<span class="text-label-sm font-label-sm">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="text-label-sm font-label-sm">Rentals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary font-bold scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="text-label-sm font-label-sm">Contact</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for form focus
+        const inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label').classList.add('scale-105', 'transition-transform');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label').classList.remove('scale-105');
+            });
+        });
+    </script>
+</body></html>

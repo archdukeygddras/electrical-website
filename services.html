@@ -1,94 +1,670 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Learn about our electrical installation services, process, safety standards, and booking options."
-    />
-    <title>Micheals Webstore | Installation Services</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="nav-inner">
-        <a href="index.html" class="brand">Micheals<span>Webstore</span></a>
-        
-        <nav>
-          <ul class="site-nav">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="services.html" class="active">Installations</a></li>
-            <li><a href="preorder.html">Gadgets</a></li>
-            <li><a href="equipment-order.html">Equipment Order</a></li>
-            <li><a href="charging-streak.html">Charging Streak</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </nav>
-        <a href="preorder.html" class="nav-cta hide-mobile">Preorder Now →</a>
-        <button class="menu-toggle" aria-label="Toggle navigation">Menu</button>
-      </div>
-    </header>
 
-    <main class="section">
-      <div class="section-header">
-        <div class="section-tag">Professional Solutions</div>
-        <h1 class="section-title">Electrical Installation Services</h1>
-        <p class="section-desc">
-          We provide safe, standards-compliant electrical services for homes, offices, shops, and
-          industrial spaces.
-        </p>
-      </div>
+<html class="dark" lang="en"><head>
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = savedTheme ? savedTheme === "dark" : (prefersDark || document.documentElement.classList.contains("dark"));
+          document.documentElement.classList.toggle("dark", isDark);
+          if (document.body) {
+            document.body.classList.toggle("dark-mode", isDark);
+          }
+        } catch (e) {}
+      })();
+    </script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rental of Lights | ILERIOLUWA Electricals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/styles.css" />
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#525f71",
+              "on-surface": "var(--on-surface)",
+              "on-error-container": "#ffdad6",
+              "secondary": "var(--secondary)",
+              "surface-variant": "var(--surface-variant)",
+              "on-primary": "var(--on-primary)",
+              "on-secondary-container": "var(--on-surface)",
+              "surface-tint": "#bac8dc",
+              "surface-container-low": "var(--surface-container-low)",
+              "surface-container-lowest": "var(--surface-container-lowest)",
+              "error-container": "#93000a",
+              "surface-dim": "var(--surface-dim)",
+              "secondary-fixed-dim": "#eac24e",
+              "on-surface-variant": "var(--on-surface-variant)",
+              "primary-fixed-dim": "#bac8dc",
+              "inverse-surface": "#e2e3df",
+              "surface-bright": "var(--surface-bright)",
+              "on-secondary": "#3d2f00",
+              "secondary-container": "#b08c19",
+              "inverse-on-surface": "#2f312e",
+              "primary-fixed": "#d6e4f9",
+              "on-primary-fixed": "#0f1c2c",
+              "surface-container-high": "var(--surface-container-high)",
+              "outline-variant": "var(--outline-variant)",
+              "surface": "var(--surface)",
+              "tertiary-fixed": "#ffdea1",
+              "on-primary-container": "#768497",
+              "tertiary": "#e9c170",
+              "on-tertiary-container": "#a07e34",
+              "secondary-fixed": "#ffe08e",
+              "background": "var(--background)",
+              "on-background": "var(--on-background)",
+              "tertiary-container": "#241800",
+              "on-primary-fixed-variant": "#3a4859",
+              "on-tertiary-fixed-variant": "#5c4200",
+              "primary": "var(--primary)",
+              "outline": "var(--outline)",
+              "surface-container-highest": "var(--surface-container-highest)",
+              "error": "#ffb4ab",
+              "on-tertiary-fixed": "#261900",
+              "on-tertiary": "#402d00",
+              "on-secondary-fixed-variant": "#584400",
+              "tertiary-fixed-dim": "#e9c170",
+              "primary-container": "#0d1b2a",
+              "on-secondary-fixed": "#241a00",
+              "on-error": "#690005",
+              "surface-container": "var(--surface-container)"
+            }
+          }
+        }
+      };
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-overlay {
+            background: radial-gradient(circle at 50% 50%, rgba(234, 194, 78, 0.1) 0%, transparent 70%);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
+        }
+        .glossy-finish {
+            position: relative;
+            overflow: hidden;
+        }
+        .glossy-finish::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 45%, rgba(255,255,255,0.1) 50%, transparent 55%);
+            animation: gloss 5s infinite;
+        }
+        @keyframes gloss {
+            0% { transform: translate(-30%, -30%); }
+            100% { transform: translate(30%, 30%); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary selection:text-on-secondary">
+<!-- Navigation Drawer Overlay -->
+<div
+  class="fixed inset-0 bg-black/60 z-[60]"
+  id="nav-overlay-mobile"
+  onclick="toggleMobileMenu(false)"
+  style="display: none"
+></div>
+<!-- Navigation Drawer -->
+<aside
+  class="fixed top-0 left-0 h-full w-72 bg-surface-container-low z-[70] flex flex-col shadow-2xl border-r border-outline-variant/30"
+  id="nav-drawer-mobile"
+  style="
+    display: none;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  "
+>
+  <div
+    class="p-6 border-b border-outline-variant/30 flex items-center justify-between"
+  >
+    <div class="flex items-center gap-2">
+      <span
+        class="material-symbols-outlined text-secondary text-2xl"
+        data-icon="bolt"
+        >bolt</span
+      >
+      <h1
+        class="text-title-md font-title-md font-bold tracking-tight text-secondary"
+      >
+        ILERIOLUWA
+      </h1>
+    </div>
+    <button
+      class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors cursor-pointer"
+      data-icon="close"
+      onclick="toggleMobileMenu(false)"
+    >
+      close
+    </button>
+  </div>
+  <nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
+    <a
+      class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+      href="index.html"
+      onclick="toggleMobileMenu(false)"
+    >
+      <span class="material-symbols-outlined" data-icon="home">home</span>
+      <span>Home</span>
+    </a>
+    <a
+      class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+      href="menu.html"
+      onclick="toggleMobileMenu(false)"
+    >
+      <span
+        class="material-symbols-outlined"
+        data-icon="inventory_2"
+        >inventory_2</span
+      >
+      <span>Materials</span>
+    </a>
+    <a
+      class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+      href="equipment-order.html"
+      onclick="toggleMobileMenu(false)"
+    >
+      <span class="material-symbols-outlined" data-icon="construction"
+        >construction</span
+      >
+      <span>Equipment</span>
+    </a>
+    <a
+      class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+      href="solar-cctv.html"
+      onclick="toggleMobileMenu(false)"
+    >
+      <span class="material-symbols-outlined" data-icon="solar_power"
+        >solar_power</span
+      >
+      <span>Solar &amp; CCTV</span>
+    </a>
+    <a
+      class="flex items-center gap-4 px-4 py-3 rounded-lg bg-secondary/10 text-secondary font-bold transition-colors"
+      href="services.html"
+      onclick="toggleMobileMenu(false)"
+    >
+      <span class="material-symbols-outlined" data-icon="lightbulb"
+        >lightbulb</span
+      >
+      <span>Event Rentals</span>
+    </a>
+    <a
+      class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+      href="preorder.html"
+      onclick="toggleMobileMenu(false)"
+    >
+      <span class="material-symbols-outlined" data-icon="devices"
+        >devices</span
+      >
+      <span>Electronics</span>
+    </a>
+    <a
+      class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+      href="charging-station.html"
+      onclick="toggleMobileMenu(false)"
+    >
+      <span
+        class="material-symbols-outlined"
+        data-icon="battery_charging_full"
+        >battery_charging_full</span
+      >
+      <span>Charging Station</span>
+    </a>
+    <a
+      class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors"
+      href="contact.html"
+      onclick="toggleMobileMenu(false)"
+    >
+      <span class="material-symbols-outlined" data-icon="location_on"
+        >location_on</span
+      >
+      <span>Contact Us</span>
+    </a>
+  </nav>
+  <div class="p-6 border-t border-outline-variant/30 space-y-3" id="drawer-auth-actions">
+    <a
+      href="login.html"
+      class="w-full gold-gradient text-on-secondary py-3 rounded-lg font-bold shadow-lg hover:opacity-90 transition-opacity block text-center"
+    >
+      Login
+    </a>
+    <a
+      href="register.html"
+      class="w-full border border-secondary text-secondary py-3 rounded-lg font-bold hover:bg-secondary/10 transition-all block text-center"
+    >
+      Sign Up
+    </a>
+  </div>
+</aside>
+<!-- TopAppBar -->
+<header class="bg-background dark:bg-background border-b border-outline-variant dark:border-outline-variant shadow-sm sticky top-0 z-[60] flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-3">
+<button class="menu-toggle cursor-pointer" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" type="button"><span class="material-symbols-outlined">menu</span></button>
+<a href="index.html" class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<h1 class="text-title-md font-title-md font-bold tracking-tight text-secondary dark:text-secondary-fixed-dim">ILERIOLUWA</h1>
+</a>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="index.html">Home</a>
+<a class="text-secondary font-bold" href="services.html">Rentals</a>
+</nav>
+<div class="header-actions flex items-center gap-3">
+<button id="cart-toggle" class="icon-btn relative p-2 rounded-lg text-on-surface-variant hover:text-secondary hover:bg-surface-variant transition-colors" aria-label="View Cart">
+  <span class="material-symbols-outlined">shopping_cart</span>
+  <span class="badge absolute -top-1 -right-1 bg-secondary text-on-secondary font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center" id="cart-count">0</span>
+</button>
+<button id="wishlist-toggle" class="icon-btn relative p-2 rounded-lg text-on-surface-variant hover:text-secondary hover:bg-surface-variant transition-colors" aria-label="View Wishlist">
+  <span class="material-symbols-outlined">favorite</span>
+  <span class="badge absolute -top-1 -right-1 bg-secondary text-on-secondary font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center" id="wishlist-count">0</span>
+</button>
+<button id="theme-toggle" class="theme-toggle p-2 rounded-lg text-secondary hover:bg-secondary/10 transition-colors" type="button" aria-label="Toggle theme" onclick="toggleTheme()">
+  <span class="material-symbols-outlined sun">light_mode</span>
+  <span class="material-symbols-outlined moon">dark_mode</span>
+</button>
+</div>
+</header>
+<main class="relative">
+<!-- Hero Section -->
+<section class="relative min-h-[530px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover brightness-[0.3]" data-alt="A professional stage setup at night featuring dramatic event lighting. Multiple high-end Parcan and COB lights project beams of vibrant purple, blue, and gold light across a large dark venue, creating a sophisticated industrial atmosphere. The scene is hazy with light beams cutting through the air, reflecting the premium electrical expertise of ILERIOLUWA." src="assets/images/stitch-event-rentals/image-01.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile container mx-auto">
+<span class="inline-block px-4 py-1 rounded-full bg-secondary/10 border border-secondary/30 text-secondary text-label-sm font-label-sm mb-6 uppercase tracking-widest">Premium Event Solutions</span>
+<h2 class="text-headline-lg-mobile md:text-display-lg font-headline-lg-mobile md:font-display-lg text-on-surface mb-4">Rental of Professional <span class="text-secondary">Lights</span></h2>
+<p class="max-w-2xl mx-auto text-on-surface-variant text-body-lg font-body-lg">Transform your events with our high-end lighting solutions. From intimate weddings to massive industrial showcases.</p>
+</div>
+</section>
+<!-- Lighting Inventory -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop container mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+<div>
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-widest block mb-2">Stage &amp; Ambience</span>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">Available Lighting Gear</h3>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2 rounded-full border border-secondary text-secondary hover:bg-secondary hover:text-on-secondary transition-colors text-label-sm font-label-sm font-bold">ALL FIXTURES</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors text-label-sm font-label-sm">DMX CONTROLS</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start">
+<!-- Card 1: COB Lights -->
+<div class="md:col-span-4 bg-surface-container-low border border-outline-variant rounded-2xl overflow-hidden group hover:border-secondary transition-colors flex flex-col">
+<div class="aspect-video relative overflow-hidden">
+<img alt="COB LED Stage Wash" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-output COB LED wash light fixture with barn doors mounted on a heavy-duty stage truss against an industrial dark background." src="assets/images/stitch-event-rentals/image-02.jpg"/>
+<span class="absolute top-4 right-4 bg-background/80 backdrop-blur text-secondary font-bold text-xs px-3 py-1 rounded-full border border-secondary/30">AVAILABLE</span>
+</div>
+<div class="p-8 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-title-md font-title-md text-on-surface">COB LED Stage Wash</h4>
+<span class="text-secondary font-bold">₦32,000<span class="text-on-surface-variant text-xs font-normal">/day</span></span>
+</div>
+<p class="text-on-surface-variant text-body-md mb-6">High-output warm/cool white wash with ultra-smooth dimming and high CRI for natural skin tones.</p>
+</div>
+<div class="space-y-2">
+<button class="w-full py-3 bg-secondary text-on-secondary font-bold rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2" onclick="addToCart('COB Lights - Daily Rental')">
+                                        + ADD RENTAL TO ORDER
+                                    </button>
+<button class="w-full py-2 border border-outline-variant text-on-surface-variant font-bold text-xs rounded-lg hover:border-secondary hover:text-secondary transition-colors" onclick="addToWishlist('COB Lights - Daily Rental')">
+                                        + WISHLIST
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Card 2: Parcan Lights -->
+<div class="md:col-span-4 bg-surface-container-low border border-outline-variant rounded-2xl overflow-hidden group hover:border-secondary transition-colors flex flex-col">
+<div class="aspect-video relative overflow-hidden">
+<img alt="RGB Multi-Lens Parcan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up of an RGB multi-lens Parcan stage light emitting vibrant violet and golden amber beams on an aluminum truss." src="assets/images/stitch-event-rentals/image-03.jpg"/>
+<span class="absolute top-4 right-4 bg-background/80 backdrop-blur text-secondary font-bold text-xs px-3 py-1 rounded-full border border-secondary/30">AVAILABLE</span>
+</div>
+<div class="p-8 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-title-md font-title-md text-on-surface">RGB Multi-Lens Parcan</h4>
+<span class="text-secondary font-bold">₦25,000<span class="text-on-surface-variant text-xs font-normal">/day</span></span>
+</div>
+<p class="text-on-surface-variant text-body-md mb-6">Full spectrum RGBW mixing with punchy output and tight beam angles for vibrant backdrop lighting.</p>
+</div>
+<div class="space-y-2">
+<button class="w-full py-3 bg-secondary text-on-secondary font-bold rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2" onclick="addToCart('Parcan Lights - Daily Rental')">
+                                        + ADD RENTAL TO ORDER
+                                    </button>
+<button class="w-full py-2 border border-outline-variant text-on-surface-variant font-bold text-xs rounded-lg hover:border-secondary hover:text-secondary transition-colors" onclick="addToWishlist('Parcan Lights - Daily Rental')">
+                                        + WISHLIST
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Card 3: Wall Washers -->
+<div class="md:col-span-4 bg-surface-container-low border border-outline-variant rounded-2xl overflow-hidden group hover:border-secondary transition-colors flex flex-col">
+<div class="aspect-video relative overflow-hidden">
+<img alt="Linear Architectural Wall Washer" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Linear outdoor architectural LED wall washer fixture projecting a dramatic saturated wash of light up a stone wall structure." src="assets/images/stitch-event-rentals/image-04.jpg"/>
+<span class="absolute top-4 right-4 bg-background/80 backdrop-blur text-secondary font-bold text-xs px-3 py-1 rounded-full border border-secondary/30">AVAILABLE</span>
+</div>
+<div class="p-8 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-title-md font-title-md text-on-surface">Linear Wall Washers</h4>
+<span class="text-secondary font-bold">₦18,000<span class="text-on-surface-variant text-xs font-normal">/day</span></span>
+</div>
+<p class="text-on-surface-variant text-body-md mb-6">Heavy-duty linear wash lights for architectural uplighting, wall highlights, and event perimeter illumination.</p>
+</div>
+<div class="space-y-2">
+<button class="w-full py-3 bg-secondary text-on-secondary font-bold rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2" onclick="addToCart('Wall Washers - Daily Rental')">
+                                        + ADD RENTAL TO ORDER
+                                    </button>
+<button class="w-full py-2 border border-outline-variant text-on-surface-variant font-bold text-xs rounded-lg hover:border-secondary hover:text-secondary transition-colors" onclick="addToWishlist('Wall Washers - Daily Rental')">
+                                        + WISHLIST
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Featured Mascot Costumes Showroom -->
+<div class="md:col-span-12 py-12">
+<div class="relative rounded-2xl overflow-hidden mb-12 border border-outline-variant">
+<img alt="Premium Mascot Costumes Showroom" class="w-full h-[400px] object-cover brightness-50" src="assets/images/stitch-event-rentals/image-05.jpg"/>
+<div class="absolute inset-0 flex flex-col justify-center items-center text-center p-8 bg-gradient-to-t from-background/80 to-transparent">
+<h3 class="text-display-lg font-display-lg text-secondary mb-4">Premium Mascot Costumes</h3>
+<p class="max-w-2xl text-on-surface text-body-lg mb-6">Professional character costumes for corporate events, birthday parties, and stage productions. All costumes are sanitized, pristine, and maintained to the highest standards.</p>
+<a href="contact.html?service=mascot" class="gold-gradient text-on-secondary px-8 py-3.5 rounded-full font-bold shadow-lg hover:scale-105 transition-all inline-flex items-center gap-2">
+  Inquire / Book Mascot <span class="material-symbols-outlined">event_available</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden group hover:border-secondary transition-colors">
+<div class="aspect-[3/4] overflow-hidden">
+<img alt="Teddy Bear Mascot" class="w-full h-full object-cover transition-transform group-hover:scale-110" src="assets/images/mascot-teddy-bear.jpg"/>
+</div>
+<div class="p-4 text-center">
+<p class="font-bold text-secondary text-label-sm">TEDDY BEAR</p>
+<span class="text-xs text-on-surface-variant">Daily Event Booking</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden group hover:border-secondary transition-colors">
+<div class="aspect-[3/4] overflow-hidden">
+<img alt="Pink Bear Mascot" class="w-full h-full object-cover transition-transform group-hover:scale-110" src="assets/images/stitch-event-rentals/image-07.jpg"/>
+</div>
+<div class="p-4 text-center">
+<p class="font-bold text-secondary text-label-sm">PINK BEAR</p>
+<span class="text-xs text-on-surface-variant">Daily Event Booking</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden group hover:border-secondary transition-colors">
+<div class="aspect-[3/4] overflow-hidden">
+<img alt="Grey Rabbit Mascot" class="w-full h-full object-cover transition-transform group-hover:scale-110" src="assets/images/stitch-event-rentals/image-08.jpg"/>
+</div>
+<div class="p-4 text-center">
+<p class="font-bold text-secondary text-label-sm">GREY RABBIT</p>
+<span class="text-xs text-on-surface-variant">Daily Event Booking</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden group hover:border-secondary transition-colors">
+<div class="aspect-[3/4] overflow-hidden">
+<img alt="Blue Character Mascot" class="w-full h-full object-cover transition-transform group-hover:scale-110" src="assets/images/stitch-event-rentals/image-09.jpg"/>
+</div>
+<div class="p-4 text-center">
+<p class="font-bold text-secondary text-label-sm">BLUE CHARACTER</p>
+<span class="text-xs text-on-surface-variant">Daily Event Booking</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden group hover:border-secondary transition-colors">
+<div class="aspect-[3/4] overflow-hidden">
+<img alt="Grey Cat Mascot" class="w-full h-full object-cover transition-transform group-hover:scale-110" src="assets/images/stitch-event-rentals/image-10.jpg"/>
+</div>
+<div class="p-4 text-center">
+<p class="font-bold text-secondary text-label-sm">GREY CAT (TOM)</p>
+<span class="text-xs text-on-surface-variant">Daily Event Booking</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden group hover:border-secondary transition-colors">
+<div class="aspect-[3/4] overflow-hidden">
+<img alt="Long-eared Rabbit Mascot" class="w-full h-full object-cover transition-transform group-hover:scale-110" src="assets/images/stitch-event-rentals/image-11.jpg"/>
+</div>
+<div class="p-4 text-center">
+<p class="font-bold text-secondary text-label-sm">LONG-EARED RABBIT</p>
+<span class="text-xs text-on-surface-variant">Daily Event Booking</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden group hover:border-secondary transition-colors">
+<div class="aspect-[3/4] overflow-hidden">
+<img alt="Blue/Purple Character Mascot" class="w-full h-full object-cover transition-transform group-hover:scale-110" src="assets/images/stitch-event-rentals/image-12.jpg"/>
+</div>
+<div class="p-4 text-center">
+<p class="font-bold text-secondary text-label-sm">PURPLE CHARACTER</p>
+<span class="text-xs text-on-surface-variant">Daily Event Booking</span>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden group hover:border-secondary transition-colors">
+<div class="aspect-[3/4] overflow-hidden">
+<img alt="Blue Rabbit Mascot" class="w-full h-full object-cover transition-transform group-hover:scale-110" src="assets/images/stitch-event-rentals/image-13.jpg"/>
+</div>
+<div class="p-4 text-center">
+<p class="font-bold text-secondary text-label-sm">BLUE RABBIT</p>
+<span class="text-xs text-on-surface-variant">Daily Event Booking</span>
+</div>
+</div>
+</div>
+</div><div class="md:col-span-8 group relative overflow-hidden rounded-xl border-2 border-secondary bg-surface-container-high shadow-[0_0_30px_rgba(234,194,78,0.15)]">
+<div class="p-8 md:p-12 flex flex-col md:flex-row items-center gap-8 h-full">
+<div class="flex-1 order-2 md:order-1">
+<h4 class="text-headline-lg font-headline-lg text-secondary mb-4">Event Packages</h4>
+<p class="text-on-surface text-body-lg mb-6">Complete lighting setups curated by our lead engineers for wedding venues, corporate galas, and outdoor festivals.</p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+                                    On-site technical support
+                                </li>
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+                                    Custom rigging solutions
+                                </li>
+<li class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+                                    Full DMX programming
+                                </li>
+</ul>
+<button class="gold-gradient glossy-finish text-on-primary font-bold px-8 py-4 rounded-full flex items-center gap-3 hover:scale-105 transition-transform active:scale-95">
+                                GET A QUOTE <span class="material-symbols-outlined">payments</span>
+</button>
+</div>
+<div class="w-full md:w-1/3 order-1 md:order-2">
+<div class="relative p-2 rounded-xl bg-surface-container border border-outline-variant shadow-xl">
+<img class="w-full rounded-lg" data-alt="A festive outdoor event at dusk featuring string lights and professional flood lighting. People are gathered in a warm, beautifully lit social setting, highlighting the versatility of ILERIOLUWA lighting solutions for both functional and decorative event needs." src="assets/images/stitch-event-rentals/image-14.jpg"/>
+<div class="absolute -bottom-4 -right-4 bg-secondary text-on-secondary px-4 py-2 rounded-lg font-bold shadow-lg">
+                                    POPULAR
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Booking Inquiry Form -->
+<section class="py-16 md:py-24 bg-surface-container-low">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+<div class="space-y-8">
+<div>
+<h2 class="text-display-lg font-display-lg text-on-surface mb-6">Visit us today for all your electrical needs <span class="text-secondary">and more.</span></h2>
+<p class="text-on-surface-variant text-body-lg">Ready to light up your next big project? Our experts are standing by to consult on your technical requirements.</p>
+</div>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full border border-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">FUTA WEST GATE</p>
+<p class="text-on-surface-variant">Main Business Hub, Akure</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full border border-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">phone</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Call Us Directly</p>
+<div class="flex flex-col gap-1">
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="tel:07042124628">0704 212 4628</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="tel:08078571657">0807 857 1657</a>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full border border-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">schedule</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Opening Hours</p>
+<p class="text-on-surface-variant">Mon - Sat: 8:00 AM - 7:00 PM</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-highest p-8 md:p-12 rounded-2xl border border-outline-variant shadow-2xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 glow-overlay -mr-16 -mt-16"></div>
+<h3 class="text-headline-lg font-headline-lg text-secondary mb-8">Booking Inquiry</h3>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-on-surface-variant">FULL NAME</label>
+<input class="w-full bg-surface-dim border border-outline-variant rounded-xl px-4 py-3 focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none text-on-surface" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-on-surface-variant">PHONE NUMBER</label>
+<input class="w-full bg-surface-dim border border-outline-variant rounded-xl px-4 py-3 focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none text-on-surface" placeholder="+234..." type="tel"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-on-surface-variant">EVENT TYPE</label>
+<select class="w-full bg-surface-dim border border-outline-variant rounded-xl px-4 py-3 focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none text-on-surface">
+<option>Wedding</option>
+<option>CCTV & Security Surveillance Setup</option>
+<option>Corporate Seminar</option>
+<option>Outdoor Festival</option>
+<option>Private Party</option>
+<option>Industrial Showcase</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-on-surface-variant">PREFERRED EQUIPMENT</label>
+<div class="grid grid-cols-2 gap-3">
+<label class="flex items-center gap-2 p-3 bg-surface-dim border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-colors">
+<input class="rounded border-secondary text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-label-sm">Parcan Lights</span>
+</label>
+<label class="flex items-center gap-2 p-3 bg-surface-dim border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-colors">
+<input class="rounded border-secondary text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-label-sm">Wall Washers</span>
+</label>
+<label class="flex items-center gap-2 p-3 bg-surface-dim border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-colors">
+<input class="rounded border-secondary text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-label-sm">COB Lights</span>
+</label>
+<label class="flex items-center gap-2 p-3 bg-surface-dim border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-colors">
+<input class="rounded border-secondary text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-label-sm">Sound Systems</span>
+</label>
+<label class="flex items-center gap-2 p-3 bg-surface-dim border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-colors">
+<input class="rounded border-secondary text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="text-label-sm">Mascot Costumes</span>
+</label></div>
+</div>
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-on-surface-variant">MESSAGE / REQUIREMENTS</label>
+<textarea class="w-full bg-surface-dim border border-outline-variant rounded-xl px-4 py-3 focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none text-on-surface" placeholder="Tell us more about your event..." rows="4"></textarea>
+</div>
+<button class="w-full gold-gradient glossy-finish text-on-primary font-bold py-4 rounded-xl shadow-lg hover:shadow-secondary/20 transition-all active:scale-95" type="submit">
+                                SEND RENTAL REQUEST
+                            </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest w-full py-8 mt-16 border-t border-outline-variant/30 flex flex-col items-center text-center px-margin-mobile space-y-4 pb-24 md:pb-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-secondary font-title-md text-title-md font-bold">ILERIOLUWA Electricals</span>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md max-w-sm">© 2024 Ilerioluwa Electricals. Your Trusted Plug for professional electrical and lighting solutions.</p>
+<div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-body-md font-body-md text-on-surface-variant">
+<span class="inline-flex items-center gap-1 text-secondary font-semibold text-label-sm font-label-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-base">phone</span>
+Business Lines:
+</span>
+<a class="text-on-surface-variant hover:text-secondary transition-colors underline" href="tel:07042124628">0704 212 4628</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors underline" href="tel:08078571657">0807 857 1657</a>
+</div>
+<div class="flex gap-6 pt-4">
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm" href="#">Facebook</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm" href="#">Instagram</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-sm font-label-sm" href="#">WhatsApp</a>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-surface-container border-t border-outline-variant dark:border-outline-variant rounded-t-xl shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all" href="index.html">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all" href="menu.html">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-label-sm font-label-sm">Materials</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary font-bold hover:bg-surface-container-high transition-all scale-90" href="services.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<span class="text-label-sm font-label-sm">Rentals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all" href="contact.html">
+<span class="material-symbols-outlined">location_on</span>
+<span class="text-label-sm font-label-sm">Contact</span>
+</a>
+</nav>
+<script>
+        // Simple scroll reveal for cards
+        const observerOptions = {
+            threshold: 0.1
+        };
 
-      <div class="card-grid">
-        <article class="card">
-          <div class="product-icon-wrap">🏠</div>
-          <h2>Residential Installation</h2>
-          <p>Wiring, sockets, lighting installations, circuit troubleshooting, and upgrades.</p>
-        </article>
-        <article class="card">
-          <div class="product-icon-wrap">🏢</div>
-          <h2>Commercial Solutions</h2>
-          <p>Office wiring plans, backup systems, energy optimization, and safety inspections.</p>
-        </article>
-        <article class="card">
-          <div class="product-icon-wrap">🔧</div>
-          <h2>Maintenance and Repairs</h2>
-          <p>Scheduled maintenance, emergency fixes, and replacement of faulty components.</p>
-        </article>
-      </div>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                }
+            });
+        }, observerOptions);
 
-      <div class="form-section" style="margin-top: 80px; padding: 0;">
-        <div class="form-inner centered">
-          <div class="text-box" style="text-align: left;">
-            <h2>How Our Service Works</h2>
-            <ol>
-              <li>Share your service request and location details.</li>
-              <li>Get a quick assessment and suggested solution.</li>
-              <li>Confirm your preferred appointment date and time.</li>
-              <li>Our technician completes the installation with safety checks.</li>
-            </ol>
-            
-            <h2 style="margin-top: 2rem;">Book an Installation</h2>
-            <p style="color:var(--text-muted); font-size: 1rem;">
-              To book immediately, call <a href="tel:+2348000000000" style="color:var(--accent-cyan);">+234 800 000 0000</a> or use the
-              contact form on our <a href="contact.html" style="color:var(--accent-cyan);">Contact page</a>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <footer>
-      <div class="footer-bottom">
-        <span>&copy; 2026 Micheals Webstore. All rights reserved.</span>
-        <span style="color:var(--accent-cyan);font-weight:600;">⚡ Micheals Webstore</span>
-      </div>
-    </footer>
-
-    <script src="assets/js/main.js"></script>
-  </body>
-</html>
+        document.querySelectorAll('.group, .container > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+<script src="assets/js/main.js"></script>
+</body></html>

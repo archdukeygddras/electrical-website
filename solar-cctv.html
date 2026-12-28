@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = savedTheme ? savedTheme === "dark" : (prefersDark || document.documentElement.classList.contains("dark"));
+          document.documentElement.classList.toggle("dark", isDark);
+          if (document.body) {
+            document.body.classList.toggle("dark-mode", isDark);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ilerioluwa Electricals | Solar & CCTV Showcase</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#525f71",
+              "on-surface": "var(--on-surface)",
+              "on-error-container": "#ffdad6",
+              "secondary": "var(--secondary)",
+              "surface-variant": "var(--surface-variant)",
+              "on-primary": "var(--on-primary)",
+              "on-secondary-container": "var(--on-surface)",
+              "surface-tint": "#bac8dc",
+              "surface-container-low": "var(--surface-container-low)",
+              "surface-container-lowest": "var(--surface-container-lowest)",
+              "error-container": "#93000a",
+              "surface-dim": "var(--surface-dim)",
+              "secondary-fixed-dim": "#eac24e",
+              "on-surface-variant": "var(--on-surface-variant)",
+              "primary-fixed-dim": "#bac8dc",
+              "inverse-surface": "#e2e3df",
+              "surface-bright": "var(--surface-bright)",
+              "on-secondary": "#3d2f00",
+              "secondary-container": "#b08c19",
+              "inverse-on-surface": "#2f312e",
+              "primary-fixed": "#d6e4f9",
+              "on-primary-fixed": "#0f1c2c",
+              "surface-container-high": "var(--surface-container-high)",
+              "outline-variant": "var(--outline-variant)",
+              "surface": "var(--surface)",
+              "tertiary-fixed": "#ffdea1",
+              "on-primary-container": "#768497",
+              "tertiary": "#e9c170",
+              "on-tertiary-container": "#a07e34",
+              "secondary-fixed": "#ffe08e",
+              "background": "var(--background)",
+              "on-background": "var(--on-background)",
+              "tertiary-container": "#241800",
+              "on-primary-fixed-variant": "#3a4859",
+              "on-tertiary-fixed-variant": "#5c4200",
+              "primary": "var(--primary)",
+              "outline": "var(--outline)",
+              "surface-container-highest": "var(--surface-container-highest)",
+              "error": "#ffb4ab",
+              "on-tertiary-fixed": "#261900",
+              "on-tertiary": "#402d00",
+              "on-secondary-fixed-variant": "#584400",
+              "tertiary-fixed-dim": "#e9c170",
+              "primary-container": "#0d1b2a",
+              "on-secondary-fixed": "#241a00",
+              "on-error": "#690005",
+              "surface-container": "var(--surface-container)"
+            }
+          }
+        }
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .filter-btn.active {
+        background: var(--accent-volt, #f59e0b);
+        color: #0f172a;
+        font-weight: 700;
+        border-color: var(--accent-volt, #f59e0b);
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface antialiased">
+    <!-- Navigation Drawer Overlay -->
+    <div
+      class="fixed inset-0 bg-black/60 z-[60]"
+      id="nav-overlay-mobile"
+      onclick="toggleMobileMenu(false)"
+      style="display: none"
+    ></div>
+    <!-- Navigation Drawer -->
+    <aside
+      class="fixed top-0 left-0 h-full w-72 bg-surface-container-low z-[70] flex flex-col shadow-2xl border-r border-outline-variant/30"
+      id="nav-drawer-mobile"
+      style="
+        display: none;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      "
+    >
+      <div
+        class="p-6 border-b border-outline-variant/30 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-secondary text-2xl">bolt</span>
+          <h1 class="text-title-md font-title-md font-bold tracking-tight text-secondary">ILERIOLUWA</h1>
+        </div>
+        <button class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors cursor-pointer" onclick="toggleMobileMenu(false)">close</button>
+      </div>
+      <nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="index.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">home</span>
+          <span>Home</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="menu.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">inventory_2</span>
+          <span>Materials</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="equipment-order.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">construction</span>
+          <span>Equipment</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-secondary bg-surface-variant font-bold transition-colors" href="solar-cctv.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">solar_power</span>
+          <span>Solar &amp; CCTV</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="services.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">lightbulb</span>
+          <span>Event Rentals</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="preorder.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">devices</span>
+          <span>Electronics</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="charging-station.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">battery_charging_full</span>
+          <span>Charging Station</span>
+        </a>
+        <a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-secondary transition-colors" href="contact.html" onclick="toggleMobileMenu(false)">
+          <span class="material-symbols-outlined">location_on</span>
+          <span>Contact Us</span>
+        </a>
+      </nav>
+      <div class="p-6 border-t border-outline-variant/30 space-y-3" id="drawer-auth-actions">
+        <a href="login.html" class="w-full gold-gradient text-on-secondary py-3 rounded-lg font-bold shadow-lg hover:opacity-90 transition-opacity block text-center">Login</a>
+        <a href="register.html" class="w-full border border-secondary text-secondary py-3 rounded-lg font-bold hover:bg-secondary/10 transition-all block text-center">Sign Up</a>
+      </div>
+    </aside>
+
+    <!-- Main Header -->
+    <header class="site-header sticky top-0 z-[60]">
+      <div class="nav-inner">
+        <a href="index.html" class="brand">Ilerioluwa<span>Electricals</span></a>
+        <nav>
+          <ul class="site-nav hidden md:flex items-center gap-4">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="solar-cctv.html" class="active">Solar &amp; CCTV</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button id="cart-toggle" class="icon-btn" aria-label="View Cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="badge" id="cart-count">0</span>
+          </button>
+          <button id="wishlist-toggle" class="icon-btn" aria-label="View Wishlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span class="badge" id="wishlist-count">0</span>
+          </button>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme" onclick="toggleTheme()">
+            <span class="material-symbols-outlined sun">light_mode</span>
+            <span class="material-symbols-outlined moon">dark_mode</span>
+          </button>
+          <button class="menu-toggle cursor-pointer" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu" type="button"><span class="material-symbols-outlined">menu</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="min-h-screen">
+      <!-- Hero Showcase Header -->
+      <section class="relative bg-surface-dim py-12 px-6 border-b border-outline-variant overflow-hidden">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/10 border border-secondary/30 text-secondary text-xs uppercase tracking-wider font-bold">
+              <span class="material-symbols-outlined text-sm">solar_power</span>
+              <span>Clean Energy &amp; 24/7 Security Solutions</span>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-on-surface">
+              Solar Power &amp; CCTV Security Systems
+            </h1>
+            <p class="text-on-surface-variant text-base md:text-lg max-w-2xl">
+              Explore our complete catalog of solar inverters, solar panels, lithium batteries, and 4G PTZ smart CCTV cameras with transparent pricing and instant ordering.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-2">
+              <a href="#load-calculator" class="gold-button-gradient px-6 py-3 rounded-xl font-bold text-on-secondary shadow-lg hover:scale-105 transition-transform flex items-center gap-2">
+                <span class="material-symbols-outlined">calculate</span>
+                <span>Solar &amp; CCTV Sizing Calculator</span>
+              </a>
+              <a href="#showcase-catalog" class="px-6 py-3 rounded-xl border border-outline-variant bg-surface-container hover:bg-surface-variant transition-colors font-bold text-on-surface flex items-center gap-2">
+                <span class="material-symbols-outlined">grid_view</span>
+                <span>Browse All Products</span>
+              </a>
+            </div>
+          </div>
+          <div class="md:col-span-5 grid grid-cols-2 gap-4">
+            <div class="glass-card p-4 rounded-xl text-center space-y-1">
+              <span class="material-symbols-outlined text-amber-400 text-3xl">wb_sunny</span>
+              <div class="text-2xl font-black text-secondary">100%</div>
+              <div class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Off-Grid Solar Power</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl text-center space-y-1">
+              <span class="material-symbols-outlined text-cyan-400 text-3xl">videocam</span>
+              <div class="text-2xl font-black text-secondary">24/7</div>
+              <div class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">4G LTE CCTV Vision</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl text-center space-y-1">
+              <span class="material-symbols-outlined text-emerald-400 text-3xl">verified</span>
+              <div class="text-2xl font-black text-secondary">5-Yr</div>
+              <div class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Inverter &amp; Panel Warranty</div>
+            </div>
+            <div class="glass-card p-4 rounded-xl text-center space-y-1">
+              <span class="material-symbols-outlined text-purple-400 text-3xl">local_shipping</span>
+              <div class="text-2xl font-black text-secondary">Fast</div>
+              <div class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Nationwide Delivery</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Controls Section -->
+      <section id="showcase-catalog" class="max-w-7xl mx-auto px-6 pt-10 pb-6">
+        <div class="flex flex-col md:flex-row gap-4 items-center justify-between border-b border-outline-variant pb-6">
+          <!-- Category Tabs -->
+          <div class="flex flex-wrap gap-2 w-full md:w-auto">
+            <button onclick="filterCategory('all')" class="filter-btn active px-4 py-2 rounded-xl border border-outline-variant text-sm font-semibold hover:bg-surface-variant transition-colors" data-cat="all">
+              All Products
+            </button>
+            <button onclick="filterCategory('solar')" class="filter-btn px-4 py-2 rounded-xl border border-outline-variant text-sm font-semibold hover:bg-surface-variant transition-colors" data-cat="solar">
+              ☀️ Solar Systems
+            </button>
+            <button onclick="filterCategory('cctv')" class="filter-btn px-4 py-2 rounded-xl border border-outline-variant text-sm font-semibold hover:bg-surface-variant transition-colors" data-cat="cctv">
+              📹 CCTV Cameras
+            </button>
+            <button onclick="filterCategory('hybrid')" class="filter-btn px-4 py-2 rounded-xl border border-outline-variant text-sm font-semibold hover:bg-surface-variant transition-colors" data-cat="hybrid">
+              ⚡ Hybrid Bundles
+            </button>
+          </div>
+
+          <!-- Search & Sort Controls -->
+          <div class="flex items-center gap-3 w-full md:w-auto">
+            <div class="relative flex-1 md:w-64">
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Search solar or CCTV..."
+                oninput="handleSearch()"
+                class="w-full bg-surface-container border border-outline-variant rounded-xl pl-10 pr-4 py-2 text-sm text-on-surface focus:border-secondary outline-none"
+              />
+              <span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-sm">search</span>
+            </div>
+            <select
+              id="sort-select"
+              onchange="handleSort()"
+              class="bg-surface-container border border-outline-variant rounded-xl px-3 py-2 text-sm text-on-surface focus:border-secondary outline-none"
+            >
+              <option value="default">Sort by: Default</option>
+              <option value="low-high">Price: Low to High</option>
+              <option value="high-low">Price: High to Low</option>
+              <option value="name">Product Name</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-8">
+          <!-- Card 1: 4G Solar PTZ CCTV -->
+          <div class="product-card glass-card rounded-2xl overflow-hidden border border-outline-variant hover:shadow-2xl transition-all flex flex-col" data-category="cctv solar" data-price="60000" data-name="4G Solar Dual-Lens PTZ CCTV Camera">
+            <div class="relative h-64 overflow-hidden bg-surface-dim">
+              <img src="assets/images/cctv-camera.jpg" alt="4G Solar Dual-Lens PTZ CCTV Camera" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-amber-500 text-slate-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">Top Rated</span>
+              <span class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-2.5 py-1 rounded-md">15 In Stock</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between text-xs text-on-surface-variant mb-2">
+                <span>📹 CCTV &amp; Solar Powered</span>
+                <div class="flex items-center text-amber-400">★★★★★ <span class="text-on-surface-variant ml-1">(4.9)</span></div>
+              </div>
+              <h3 class="text-xl font-bold text-on-surface mb-2">4G Solar Dual-Lens PTZ CCTV Camera</h3>
+              <p class="text-xs text-on-surface-variant mb-4 flex-1">
+                Off-grid 4G LTE security camera system with dual lenses, solar power panel, color night vision, and mobile app control.
+              </p>
+              <div class="border-t border-outline-variant/40 pt-4 mt-auto">
+                <div class="flex items-baseline justify-between mb-4">
+                  <span class="text-xs uppercase text-on-surface-variant font-semibold">Price:</span>
+                  <span class="text-2xl font-black text-secondary">NGN 60,000</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="openQuickView('4g-ptz')" class="px-3 py-2 rounded-xl border border-outline-variant hover:bg-surface-variant text-xs font-bold text-on-surface transition-colors flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-sm">visibility</span> Quick View
+                  </button>
+                  <button onclick="addToCart('4G Solar Dual-Lens PTZ CCTV Camera')" class="gold-button-gradient px-3 py-2 rounded-xl font-bold text-xs text-on-secondary shadow-md hover:scale-105 transition-transform">
+                    + Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Cola 2000 2kWh Solar Generator -->
+          <div class="product-card glass-card rounded-2xl overflow-hidden border border-outline-variant hover:shadow-2xl transition-all flex flex-col" data-category="solar" data-price="635000" data-name="Cola 2000 2kWh Solar Generator">
+            <div class="relative h-64 overflow-hidden bg-surface-dim">
+              <img src="assets/images/solar-product-1.jpg" alt="Cola 2000 2kWh Solar Generator" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-cyan-500 text-slate-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">Heavy Duty</span>
+              <span class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-2.5 py-1 rounded-md">5 In Stock</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between text-xs text-on-surface-variant mb-2">
+                <span>☀️ LiFePO4 Solar Generator</span>
+                <div class="flex items-center text-amber-400">★★★★★ <span class="text-on-surface-variant ml-1">(5.0)</span></div>
+              </div>
+              <h3 class="text-xl font-bold text-on-surface mb-2">Cola 2000 2kWh Solar Generator</h3>
+              <p class="text-xs text-on-surface-variant mb-4 flex-1">
+                2000Wh (2kWh) LiFePO4 solar generator & power station with 1200W rated power, pure sine wave AC output, fast solar/AC charging, and 6000+ cycle life.
+              </p>
+              <div class="border-t border-outline-variant/40 pt-4 mt-auto">
+                <div class="flex items-baseline justify-between mb-4">
+                  <span class="text-xs uppercase text-on-surface-variant font-semibold">Price:</span>
+                  <span class="text-2xl font-black text-secondary">NGN 635,000</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="openQuickView('cola-2000')" class="px-3 py-2 rounded-xl border border-outline-variant hover:bg-surface-variant text-xs font-bold text-on-surface transition-colors flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-sm">visibility</span> Quick View
+                  </button>
+                  <button onclick="addToCart('Cola 2000 2kWh Solar Generator')" class="gold-button-gradient px-3 py-2 rounded-xl font-bold text-xs text-on-secondary shadow-md hover:scale-105 transition-transform">
+                    + Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Smart HD Dome CCTV Camera -->
+          <div class="product-card glass-card rounded-2xl overflow-hidden border border-outline-variant hover:shadow-2xl transition-all flex flex-col" data-category="cctv" data-price="35000" data-name="Smart HD Dome CCTV Camera">
+            <div class="relative h-64 overflow-hidden bg-surface-dim">
+              <img src="assets/images/cctv-camera.jpg" alt="Smart HD Dome CCTV Camera" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-secondary text-slate-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">Best Value</span>
+              <span class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-2.5 py-1 rounded-md">22 In Stock</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between text-xs text-on-surface-variant mb-2">
+                <span>📹 Indoor/Outdoor CCTV</span>
+                <div class="flex items-center text-amber-400">★★★★☆ <span class="text-on-surface-variant ml-1">(4.7)</span></div>
+              </div>
+              <h3 class="text-xl font-bold text-on-surface mb-2">Smart HD Dome CCTV Camera</h3>
+              <p class="text-xs text-on-surface-variant mb-4 flex-1">
+                Compact 1080p Full HD dome surveillance camera with night vision, wide angle lens, and motion sensor recording.
+              </p>
+              <div class="border-t border-outline-variant/40 pt-4 mt-auto">
+                <div class="flex items-baseline justify-between mb-4">
+                  <span class="text-xs uppercase text-on-surface-variant font-semibold">Price:</span>
+                  <span class="text-2xl font-black text-secondary">NGN 35,000</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="openQuickView('hd-dome')" class="px-3 py-2 rounded-xl border border-outline-variant hover:bg-surface-variant text-xs font-bold text-on-surface transition-colors flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-sm">visibility</span> Quick View
+                  </button>
+                  <button onclick="addToCart('Smart HD Dome CCTV Camera')" class="gold-button-gradient px-3 py-2 rounded-xl font-bold text-xs text-on-secondary shadow-md hover:scale-105 transition-transform">
+                    + Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Wireless Outdoor 4K Bullet Camera -->
+          <div class="product-card glass-card rounded-2xl overflow-hidden border border-outline-variant hover:shadow-2xl transition-all flex flex-col" data-category="cctv" data-price="48000" data-name="Wireless Outdoor 4K Bullet Camera">
+            <div class="relative h-64 overflow-hidden bg-surface-dim">
+              <img src="assets/images/cctv-camera.jpg" alt="Wireless Outdoor 4K Bullet Camera" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-purple-500 text-white font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">IP67 Weatherproof</span>
+              <span class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-2.5 py-1 rounded-md">18 In Stock</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between text-xs text-on-surface-variant mb-2">
+                <span>📹 Ultra HD Security</span>
+                <div class="flex items-center text-amber-400">★★★★★ <span class="text-on-surface-variant ml-1">(4.8)</span></div>
+              </div>
+              <h3 class="text-xl font-bold text-on-surface mb-2">Wireless Outdoor 4K Bullet Camera</h3>
+              <p class="text-xs text-on-surface-variant mb-4 flex-1">
+                Long-range outdoor bullet camera with 4K Ultra HD resolution, infrared illuminator, and aluminum metal housing.
+              </p>
+              <div class="border-t border-outline-variant/40 pt-4 mt-auto">
+                <div class="flex items-baseline justify-between mb-4">
+                  <span class="text-xs uppercase text-on-surface-variant font-semibold">Price:</span>
+                  <span class="text-2xl font-black text-secondary">NGN 48,000</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="openQuickView('4k-bullet')" class="px-3 py-2 rounded-xl border border-outline-variant hover:bg-surface-variant text-xs font-bold text-on-surface transition-colors flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-sm">visibility</span> Quick View
+                  </button>
+                  <button onclick="addToCart('Wireless Outdoor 4K Bullet Camera')" class="gold-button-gradient px-3 py-2 rounded-xl font-bold text-xs text-on-secondary shadow-md hover:scale-105 transition-transform">
+                    + Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: 8-Channel CCTV NVR Security System -->
+          <div class="product-card glass-card rounded-2xl overflow-hidden border border-outline-variant hover:shadow-2xl transition-all flex flex-col" data-category="cctv" data-price="260000" data-name="8-Channel CCTV NVR Security System">
+            <div class="relative h-64 overflow-hidden bg-surface-dim">
+              <img src="assets/images/cctv-camera.jpg" alt="8-Channel CCTV NVR Security System" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-red-500 text-white font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">Complete Kit</span>
+              <span class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-2.5 py-1 rounded-md">7 In Stock</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between text-xs text-on-surface-variant mb-2">
+                <span>📹 NVR DVR Station</span>
+                <div class="flex items-center text-amber-400">★★★★★ <span class="text-on-surface-variant ml-1">(4.9)</span></div>
+              </div>
+              <h3 class="text-xl font-bold text-on-surface mb-2">8-Channel CCTV NVR Security System</h3>
+              <p class="text-xs text-on-surface-variant mb-4 flex-1">
+                Complete commercial security package featuring 8 HD cameras, 2TB hard drive recorder, HDMI output, and remote monitoring.
+              </p>
+              <div class="border-t border-outline-variant/40 pt-4 mt-auto">
+                <div class="flex items-baseline justify-between mb-4">
+                  <span class="text-xs uppercase text-on-surface-variant font-semibold">Price:</span>
+                  <span class="text-2xl font-black text-secondary">NGN 260,000</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="openQuickView('8ch-nvr')" class="px-3 py-2 rounded-xl border border-outline-variant hover:bg-surface-variant text-xs font-bold text-on-surface transition-colors flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-sm">visibility</span> Quick View
+                  </button>
+                  <button onclick="addToCart('8-Channel CCTV NVR Security System')" class="gold-button-gradient px-3 py-2 rounded-xl font-bold text-xs text-on-secondary shadow-md hover:scale-105 transition-transform">
+                    + Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: itel All-in-One 500W/1kWh -->
+          <div class="product-card glass-card rounded-2xl overflow-hidden border border-outline-variant hover:shadow-2xl transition-all flex flex-col" data-category="solar" data-price="308000" data-name="itel All-in-One 500W/1kWh">
+            <div class="relative h-64 overflow-hidden bg-surface-dim">
+              <img src="assets/images/solar-product-2.jpg" alt="itel All-in-One 500W/1kWh" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-emerald-500 text-slate-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">High Efficiency</span>
+              <span class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-2.5 py-1 rounded-md">25 In Stock</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between text-xs text-on-surface-variant mb-2">
+                <span>☀️ All-in-One Solar ESS</span>
+                <div class="flex items-center text-amber-400">★★★★★ <span class="text-on-surface-variant ml-1">(4.9)</span></div>
+              </div>
+              <h3 class="text-xl font-bold text-on-surface mb-2">itel All-in-One 500W/1kWh</h3>
+              <p class="text-xs text-on-surface-variant mb-4 flex-1">
+                Integrated Power Tank solar energy storage system (ESS) with 500W rated pure sine wave inverter, 1000Wh (1kWh) battery capacity, and rapid solar charging.
+              </p>
+              <div class="border-t border-outline-variant/40 pt-4 mt-auto">
+                <div class="flex items-baseline justify-between mb-4">
+                  <span class="text-xs uppercase text-on-surface-variant font-semibold">Price:</span>
+                  <span class="text-2xl font-black text-secondary">NGN 308,000</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="openQuickView('itel-500w')" class="px-3 py-2 rounded-xl border border-outline-variant hover:bg-surface-variant text-xs font-bold text-on-surface transition-colors flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-sm">visibility</span> Quick View
+                  </button>
+                  <button onclick="addToCart('itel All-in-One 500W/1kWh')" class="gold-button-gradient px-3 py-2 rounded-xl font-bold text-xs text-on-secondary shadow-md hover:scale-105 transition-transform">
+                    + Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 7: Meco 1kWh 300W Solar Generator -->
+          <div class="product-card glass-card rounded-2xl overflow-hidden border border-outline-variant hover:shadow-2xl transition-all flex flex-col" data-category="solar" data-price="280000" data-name="Meco 1kWh 300W Solar Generator">
+            <div class="relative h-64 overflow-hidden bg-surface-dim">
+              <img src="assets/images/solar-product-3.jpg" alt="Meco 1kWh 300W Solar Generator" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-amber-500 text-slate-950 font-black text-xs px-3 py-1 rounded-full uppercase tracking-wider">LiFePO4 Power</span>
+              <span class="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md text-amber-400 font-bold text-xs px-2.5 py-1 rounded-md">6 In Stock</span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between text-xs text-on-surface-variant mb-2">
+                <span>☀️ Portable Solar Generator</span>
+                <div class="flex items-center text-amber-400">★★★★★ <span class="text-on-surface-variant ml-1">(5.0)</span></div>
+              </div>
+              <h3 class="text-xl font-bold text-on-surface mb-2">Meco 1kWh 300W Solar Generator</h3>
+              <p class="text-xs text-on-surface-variant mb-4 flex-1">
+                300W rated / 1000Wh (1kWh) high-capacity LiFePO4 solar generator & power station for TVs, laptops, lighting, and home electronics with rapid solar charging.
+              </p>
+              <div class="border-t border-outline-variant/40 pt-4 mt-auto">
+                <div class="flex items-baseline justify-between mb-4">
+                  <span class="text-xs uppercase text-on-surface-variant font-semibold">Price:</span>
+                  <span class="text-2xl font-black text-secondary">NGN 280,000</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="openQuickView('meco-300w')" class="px-3 py-2 rounded-xl border border-outline-variant hover:bg-surface-variant text-xs font-bold text-on-surface transition-colors flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-sm">visibility</span> Quick View
+                  </button>
+                  <button onclick="addToCart('Meco 1kWh 300W Solar Generator')" class="gold-button-gradient px-3 py-2 rounded-xl font-bold text-xs text-on-secondary shadow-md hover:scale-105 transition-transform">
+                    + Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Solar & CCTV System Estimator -->
+      <section id="load-calculator" class="max-w-7xl mx-auto px-6 py-12">
+        <div class="glass-card p-8 md:p-12 rounded-3xl border border-secondary/30 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-bl-full pointer-events-none"></div>
+          
+          <div class="max-w-3xl mb-8 space-y-2">
+            <span class="text-xs uppercase tracking-widest text-secondary font-bold">Smart System Calculator</span>
+            <h2 class="text-3xl font-extrabold text-on-surface">Interactive Solar &amp; CCTV Sizing Estimator</h2>
+            <p class="text-on-surface-variant text-sm">
+              Select your expected electrical appliances and CCTV camera requirements below to calculate recommended system specs and estimated total price.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-8">
+            <!-- Appliance & Camera Controls -->
+            <div class="md:col-span-7 space-y-6">
+              <div class="space-y-4">
+                <!-- CCTV Cameras -->
+                <div class="flex items-center justify-between p-4 bg-surface-dim rounded-2xl border border-outline-variant">
+                  <div>
+                    <div class="font-bold text-sm text-on-surface">CCTV Security Cameras</div>
+                    <div class="text-xs text-on-surface-variant">24/7 HD video &amp; night vision monitoring</div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button onclick="updateCalc('cctv', -1)" class="w-8 h-8 rounded-lg bg-surface-container font-bold text-lg hover:bg-surface-variant transition-colors">-</button>
+                    <span id="calc-cctv-count" class="font-bold text-base w-6 text-center">2</span>
+                    <button onclick="updateCalc('cctv', 1)" class="w-8 h-8 rounded-lg bg-surface-container font-bold text-lg hover:bg-surface-variant transition-colors">+</button>
+                  </div>
+                </div>
+
+                <!-- Refrigerators -->
+                <div class="flex items-center justify-between p-4 bg-surface-dim rounded-2xl border border-outline-variant">
+                  <div>
+                    <div class="font-bold text-sm text-on-surface">Refrigerators / Freezers</div>
+                    <div class="text-xs text-on-surface-variant">250W continuous cooling load</div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button onclick="updateCalc('fridge', -1)" class="w-8 h-8 rounded-lg bg-surface-container font-bold text-lg hover:bg-surface-variant transition-colors">-</button>
+                    <span id="calc-fridge-count" class="font-bold text-base w-6 text-center">1</span>
+                    <button onclick="updateCalc('fridge', 1)" class="w-8 h-8 rounded-lg bg-surface-container font-bold text-lg hover:bg-surface-variant transition-colors">+</button>
+                  </div>
+                </div>
+
+                <!-- Television & Entertainment -->
+                <div class="flex items-center justify-between p-4 bg-surface-dim rounded-2xl border border-outline-variant">
+                  <div>
+                    <div class="font-bold text-sm text-on-surface">LED Televisions &amp; Sound</div>
+                    <div class="text-xs text-on-surface-variant">120W smart entertainment load</div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button onclick="updateCalc('tv', -1)" class="w-8 h-8 rounded-lg bg-surface-container font-bold text-lg hover:bg-surface-variant transition-colors">-</button>
+                    <span id="calc-tv-count" class="font-bold text-base w-6 text-center">1</span>
+                    <button onclick="updateCalc('tv', 1)" class="w-8 h-8 rounded-lg bg-surface-container font-bold text-lg hover:bg-surface-variant transition-colors">+</button>
+                  </div>
+                </div>
+
+                <!-- Fans & Lighting -->
+                <div class="flex items-center justify-between p-4 bg-surface-dim rounded-2xl border border-outline-variant">
+                  <div>
+                    <div class="font-bold text-sm text-on-surface">Fans &amp; LED Lighting</div>
+                    <div class="text-xs text-on-surface-variant">60W per set</div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button onclick="updateCalc('fans', -1)" class="w-8 h-8 rounded-lg bg-surface-container font-bold text-lg hover:bg-surface-variant transition-colors">-</button>
+                    <span id="calc-fans-count" class="font-bold text-base w-6 text-center">4</span>
+                    <button onclick="updateCalc('fans', 1)" class="w-8 h-8 rounded-lg bg-surface-container font-bold text-lg hover:bg-surface-variant transition-colors">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Calculation Summary Output -->
+            <div class="md:col-span-5 bg-surface-dim p-6 rounded-2xl border border-outline-variant flex flex-col justify-between space-y-6">
+              <div>
+                <h3 class="text-lg font-bold text-on-surface mb-4 border-b border-outline-variant/40 pb-2">Recommended Setup</h3>
+                <div class="space-y-3 text-xs">
+                  <div class="flex justify-between">
+                    <span class="text-on-surface-variant">Estimated Load:</span>
+                    <span id="calc-wattage" class="font-bold text-on-surface">630 Watts</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-on-surface-variant">Recommended Inverter:</span>
+                    <span id="calc-inverter" class="font-bold text-amber-400">1.5 KVA Inverter</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-on-surface-variant">Solar Panels:</span>
+                    <span id="calc-panels" class="font-bold text-on-surface">2x 300W Panels</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-on-surface-variant">Battery Bank:</span>
+                    <span id="calc-battery" class="font-bold text-on-surface">1x 200Ah Lithium</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-on-surface-variant">CCTV Monitoring:</span>
+                    <span id="calc-cctv-summary" class="font-bold text-cyan-400">2x 4G PTZ Cameras</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-t border-outline-variant/60 pt-4">
+                <div class="text-xs text-on-surface-variant uppercase font-semibold mb-1">Total Estimated System Cost:</div>
+                <div id="calc-total-price" class="text-3xl font-black text-secondary mb-4">NGN 980,000</div>
+                <button onclick="addCustomSystemToCart()" class="w-full gold-button-gradient py-3.5 rounded-xl font-bold text-sm text-on-secondary shadow-lg hover:scale-[1.02] transition-transform">
+                  + Add Recommended Package to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quick View Specs Modal -->
+    <div id="quickview-modal" class="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="glass-card max-w-2xl w-full rounded-3xl border border-secondary/40 p-6 md:p-8 relative shadow-2xl space-y-6">
+        <button onclick="closeQuickView()" class="absolute top-4 right-4 text-on-surface-variant hover:text-amber-400 text-2xl font-bold">
+          ×
+        </button>
+        <div class="grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-5 h-56 rounded-2xl overflow-hidden bg-surface-dim">
+            <img id="qv-img" src="assets/images/cctv-camera.jpg" alt="Product Quick View" class="w-full h-full object-cover" />
+          </div>
+          <div class="md:col-span-7 space-y-3">
+            <span id="qv-tag" class="text-xs uppercase font-bold text-secondary tracking-wider">Specification Overview</span>
+            <h3 id="qv-title" class="text-2xl font-bold text-on-surface">Product Title</h3>
+            <p id="qv-desc" class="text-xs text-on-surface-variant">Product description details will appear here.</p>
+            <div class="text-2xl font-black text-secondary" id="qv-price">NGN 0</div>
+          </div>
+        </div>
+        <div class="border-t border-outline-variant/40 pt-4 flex justify-end gap-3">
+          <button onclick="closeQuickView()" class="px-5 py-2.5 rounded-xl border border-outline-variant text-xs font-bold hover:bg-surface-variant">Close</button>
+          <button id="qv-cart-btn" onclick="" class="gold-button-gradient px-5 py-2.5 rounded-xl text-xs font-bold text-on-secondary shadow-md">+ Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Footer -->
+    <footer class="border-t border-outline-variant py-8 bg-surface-dim mt-12">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row flex-wrap items-center justify-between gap-4 text-xs text-on-surface-variant">
+        <span>&copy; 2026 Ilerioluwa Electricals. All rights reserved.</span>
+        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <span class="font-bold text-secondary uppercase tracking-wider">Business Lines:</span>
+          <a class="hover:text-secondary transition-colors underline" href="tel:07042124628">0704 212 4628</a>
+          <a class="hover:text-secondary transition-colors underline" href="tel:08078571657">0807 857 1657</a>
+        </div>
+        <span class="font-bold text-secondary">Solar &amp; CCTV Security Solutions</span>
+      </div>
+    </footer>
+
+    <!-- Cart Drawers & Scripts -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="side-drawer" id="side-drawer">
+      <div class="drawer-header">
+        <h2 id="drawer-title">Your Cart</h2>
+        <button class="close-drawer" id="close-drawer" aria-label="Close">x</button>
+      </div>
+      <div class="drawer-content" id="drawer-content">
+        <div class="empty-state">Nothing here yet.</div>
+      </div>
+    </div>
+    <div class="toast" id="toast">
+      <span class="toast-icon">!</span>
+      <span id="toast-msg">Updated</span>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+      // Filter Categories
+      function filterCategory(cat) {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.cat === cat);
+        });
+
+        document.querySelectorAll('.product-card').forEach(card => {
+          const categories = card.dataset.category || '';
+          if (cat === 'all' || categories.includes(cat)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+
+      // Live Search
+      function handleSearch() {
+        const query = document.getElementById('search-input').value.toLowerCase();
+        document.querySelectorAll('.product-card').forEach(card => {
+          const name = card.dataset.name.toLowerCase();
+          card.style.display = name.includes(query) ? 'flex' : 'none';
+        });
+      }
+
+      // Sorting
+      function handleSort() {
+        const val = document.getElementById('sort-select').value;
+        const grid = document.getElementById('product-grid');
+        const cards = Array.from(grid.querySelectorAll('.product-card'));
+
+        cards.sort((a, b) => {
+          const priceA = parseInt(a.dataset.price);
+          const priceB = parseInt(b.dataset.price);
+          const nameA = a.dataset.name;
+          const nameB = b.dataset.name;
+
+          if (val === 'low-high') return priceA - priceB;
+          if (val === 'high-low') return priceB - priceA;
+          if (val === 'name') return nameA.localeCompare(nameB);
+          return 0;
+        });
+
+        cards.forEach(card => grid.appendChild(card));
+      }
+
+      // Sizing Calculator Logic
+      const calcState = { cctv: 2, fridge: 1, tv: 1, fans: 4 };
+
+      function updateCalc(type, delta) {
+        calcState[type] = Math.max(0, calcState[type] + delta);
+        document.getElementById(`calc-${type}-count`).textContent = calcState[type];
+        recalculateSystem();
+      }
+
+      function recalculateSystem() {
+        const totalWattage = (calcState.cctv * 15) + (calcState.fridge * 250) + (calcState.tv * 120) + (calcState.fans * 60);
+        document.getElementById('calc-wattage').textContent = `${totalWattage} Watts`;
+
+        let invText = "1.5 KVA Inverter";
+        let panelsText = "2x 300W Panels";
+        let batteryText = "1x 200Ah Lithium";
+        let estPrice = 580000;
+
+        if (totalWattage > 1000) {
+          invText = "5.0 KVA Hybrid Inverter";
+          panelsText = "6x 300W Panels";
+          batteryText = "2x 200Ah Lithium";
+          estPrice = 1650000;
+        } else if (totalWattage > 500) {
+          invText = "3.0 KVA Inverter";
+          panelsText = "4x 300W Panels";
+          batteryText = "1x 200Ah Lithium";
+          estPrice = 980000;
+        }
+
+        estPrice += (calcState.cctv * 45000);
+
+        document.getElementById('calc-inverter').textContent = invText;
+        document.getElementById('calc-panels').textContent = panelsText;
+        document.getElementById('calc-battery').textContent = batteryText;
+        document.getElementById('calc-cctv-summary').textContent = `${calcState.cctv}x 4G PTZ Cameras`;
+        document.getElementById('calc-total-price').textContent = `NGN ${estPrice.toLocaleString()}`;
+      }
+
+      function addCustomSystemToCart() {
+        addToCart('Cola 2000 2kWh Solar Generator');
+      }
+
+      // Quick View Modal
+      const qvData = {
+        '4g-ptz': {
+          title: '4G Solar Dual-Lens PTZ CCTV Camera',
+          img: 'assets/images/cctv-camera.jpg',
+          price: 'NGN 60,000',
+          desc: 'High specification 4G LTE PTZ camera equipped with dual high-definition lenses, 360 degree pan/tilt rotation, solar panel charge kit, and instant cloud motion alerts.'
+        },
+        'cola-2000': {
+          title: 'Cola 2000 2kWh Solar Generator',
+          img: 'assets/images/solar-product-1.jpg',
+          price: 'NGN 635,000',
+          desc: '2000Wh (2kWh) LiFePO4 heavy-duty solar generator & power station featuring 1200W pure sine wave AC output, 500W PV fast charging, 6000+ cycle lifespan, and smart BMS multi-protection.'
+        },
+        '5kva-inverter': {
+          title: 'Cola 2000 2kWh Solar Generator',
+          img: 'assets/images/solar-product-1.jpg',
+          price: 'NGN 635,000',
+          desc: '2000Wh (2kWh) LiFePO4 heavy-duty solar generator & power station featuring 1200W pure sine wave AC output, 500W PV fast charging, 6000+ cycle lifespan, and smart BMS multi-protection.'
+        },
+        'hd-dome': {
+          title: 'Smart HD Dome CCTV Camera',
+          img: 'assets/images/cctv-camera.jpg',
+          price: 'NGN 35,000',
+          desc: 'Compact 1080p full HD indoor/outdoor dome camera with wide angle lens, infrared night vision, and tamper-resistant housing.'
+        },
+        '4k-bullet': {
+          title: 'Wireless Outdoor 4K Bullet Camera',
+          img: 'assets/images/cctv-camera.jpg',
+          price: 'NGN 48,000',
+          desc: 'Long-range outdoor bullet camera with 4K Ultra HD resolution, infrared night vision illuminators, and IP67 weatherproof aluminum housing.'
+        },
+        '8ch-nvr': {
+          title: '8-Channel CCTV NVR Security System',
+          img: 'assets/images/cctv-camera.jpg',
+          price: 'NGN 260,000',
+          desc: 'Complete commercial security package featuring 8 HD cameras, 2TB hard drive recorder, HDMI output, and mobile app live monitoring.'
+        },
+        'itel-500w': {
+          title: 'itel All-in-One 500W/1kWh',
+          img: 'assets/images/solar-product-2.jpg',
+          price: 'NGN 308,000',
+          desc: 'Integrated itel Power Tank All-in-One energy storage system featuring 500W pure sine wave inverter, 1000Wh (1kWh) high-efficiency battery, multi-protection BMS, and rapid solar charging.'
+        },
+        '300w-panel': {
+          title: 'itel All-in-One 500W/1kWh',
+          img: 'assets/images/solar-product-2.jpg',
+          price: 'NGN 308,000',
+          desc: 'Integrated itel Power Tank All-in-One energy storage system featuring 500W pure sine wave inverter, 1000Wh (1kWh) high-efficiency battery, multi-protection BMS, and rapid solar charging.'
+        },
+        'meco-300w': {
+          title: 'Meco 1kWh 300W Solar Generator',
+          img: 'assets/images/solar-product-3.jpg',
+          price: 'NGN 280,000',
+          desc: '300W rated / 1000Wh (1kWh) LiFePO4 portable solar generator & power station for TVs, laptops, lighting, and everyday electronics with rapid solar charging.'
+        },
+        '200ah-battery': {
+          title: 'Meco 1kWh 300W Solar Generator',
+          img: 'assets/images/solar-product-3.jpg',
+          price: 'NGN 280,000',
+          desc: '300W rated / 1000Wh (1kWh) LiFePO4 portable solar generator & power station for TVs, laptops, lighting, and everyday electronics with rapid solar charging.'
+        },
+        '100w-street': {
+          title: 'itel All-in-One 500W/1kWh',
+          img: 'assets/images/solar-product-2.jpg',
+          price: 'NGN 308,000',
+          desc: 'Integrated itel Power Tank All-in-One energy storage system featuring 500W pure sine wave inverter, 1000Wh (1kWh) high-efficiency battery, multi-protection BMS, and rapid solar charging.'
+        },
+        'hybrid-bundle': {
+          title: 'Cola 2000 2kWh Solar Generator',
+          img: 'assets/images/solar-product-1.jpg',
+          price: 'NGN 635,000',
+          desc: '2000Wh (2kWh) LiFePO4 heavy-duty solar generator & power station featuring 1200W pure sine wave AC output, 500W PV fast charging, 6000+ cycle lifespan, and smart BMS multi-protection.'
+        }
+      };
+
+      function openQuickView(key) {
+        const item = qvData[key] || qvData['4g-ptz'];
+        document.getElementById('qv-title').textContent = item.title;
+        document.getElementById('qv-img').src = item.img;
+        document.getElementById('qv-price').textContent = item.price;
+        document.getElementById('qv-desc').textContent = item.desc;
+        document.getElementById('qv-cart-btn').onclick = () => {
+          addToCart(item.title);
+          closeQuickView();
+        };
+        const modal = document.getElementById('quickview-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeQuickView() {
+        const modal = document.getElementById('quickview-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    </script>
+  </body>
+</html>
