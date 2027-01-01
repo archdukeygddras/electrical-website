@@ -332,8 +332,20 @@ function logoutUser(redirectUrl = null) {
 
   updateLoggedInDisplay();
 
-  if (redirectUrl) {
-    window.location.href = redirectUrl;
+  const finish = () => {
+    if (redirectUrl) {
+      window.location.href = redirectUrl;
+    }
+  };
+
+  if (
+    typeof window !== "undefined" &&
+    window.supabaseAuth &&
+    typeof window.supabaseAuth.signOut === "function"
+  ) {
+    Promise.resolve(window.supabaseAuth.signOut()).catch(() => {}).finally(finish);
+  } else {
+    finish();
   }
 }
 
@@ -413,8 +425,10 @@ function updateLoggedInDisplay() {
   label.className = "text-xs text-on-surface-variant hidden sm:inline";
   label.textContent = "Logged in:";
 
-  const email = document.createElement("strong");
-  email.className = "text-xs text-secondary font-bold truncate max-w-[140px]";
+  const email = document.createElement("a");
+  email.href = "account.html";
+  email.className = "text-xs text-secondary font-bold truncate max-w-[140px] hover:underline";
+  email.title = "My Account";
   email.textContent = userEmail;
 
   const logout = document.createElement("button");

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+  <head>
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = savedTheme
+            ? savedTheme === "dark"
+            : prefersDark || document.documentElement.classList.contains("dark");
+          document.documentElement.classList.toggle("dark", isDark);
+          if (document.body) {
+            document.body.classList.toggle("dark-mode", isDark);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ilerioluwa Electricals | My Account</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface": "var(--on-surface)",
+              secondary: "var(--secondary)",
+              "surface-variant": "var(--surface-variant)",
+              "on-primary": "var(--on-primary)",
+              "surface-container-low": "var(--surface-container-low)",
+              "surface-container-lowest": "var(--surface-container-lowest)",
+              "on-surface-variant": "var(--on-surface-variant)",
+              "on-secondary": "#3d2f00",
+              "surface-container-high": "var(--surface-container-high)",
+              "outline-variant": "var(--outline-variant)",
+              surface: "var(--surface)",
+              background: "var(--background)",
+              "on-background": "var(--on-background)",
+              primary: "var(--primary)",
+              outline: "var(--outline)",
+              error: "#ffb4ab",
+              "surface-container": "var(--surface-container)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .glass-card {
+        background: rgba(27, 38, 59, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(234, 194, 78, 0.2);
+      }
+      .glow-bg {
+        background: radial-gradient(
+          circle at center,
+          rgba(234, 194, 78, 0.15) 0%,
+          transparent 70%
+        );
+      }
+      .gold-gradient-text {
+        background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .gold-gradient {
+        background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background text-on-background min-h-screen flex flex-col selection:bg-secondary selection:text-on-secondary"
+  >
+    <header
+      class="bg-background border-b border-outline-variant shadow-sm flex justify-between items-center w-full px-4 md:px-10 h-16 sticky top-0 z-50"
+    >
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-secondary">bolt</span>
+        <h1 class="text-lg font-bold tracking-tight text-secondary">
+          ILERIOLUWA
+        </h1>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a
+          class="text-on-surface-variant hover:text-secondary transition-colors text-sm"
+          href="index.html"
+          >Home</a
+        >
+        <a class="text-secondary font-bold text-sm" href="account.html"
+          >My Account</a
+        >
+      </nav>
+      <div class="header-actions flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          class="theme-toggle p-2 rounded-lg text-secondary hover:bg-secondary/10 transition-colors"
+          type="button"
+          aria-label="Toggle theme"
+          onclick="toggleTheme()"
+        >
+          <span class="material-symbols-outlined sun">light_mode</span>
+          <span class="material-symbols-outlined moon">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 md:px-10 py-10 relative">
+      <div class="absolute inset-0 glow-bg pointer-events-none -z-10"></div>
+
+      <div class="max-w-3xl mx-auto space-y-8">
+        <div
+          id="account-loading"
+          class="glass-card p-10 rounded-xl text-center space-y-3"
+        >
+          <span class="material-symbols-outlined text-secondary text-4xl"
+            >lock</span
+          >
+          <p class="text-on-surface-variant">Verifying your session...</p>
+        </div>
+
+        <div id="account-content" class="hidden space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span
+                class="text-xs uppercase tracking-widest text-secondary font-semibold"
+                >Protected Area</span
+              >
+              <h2 class="text-3xl font-bold gold-gradient-text">My Account</h2>
+              <p class="text-sm text-on-surface-variant mt-1">
+                Signed in as
+                <strong id="account-email" class="text-on-surface"></strong>
+                <span
+                  id="account-verified-badge"
+                  class="ml-2 inline-block px-2 py-0.5 rounded-full text-xs font-semibold border border-green-500/40 bg-green-500/10 text-green-600 dark:text-green-400"
+                ></span>
+              </p>
+            </div>
+            <button
+              type="button"
+              id="accountLogoutBtn"
+              onclick="handleAccountLogout()"
+              class="border border-red-500/50 text-red-500 hover:bg-red-500/10 px-5 py-2.5 rounded-lg font-bold text-sm transition-colors self-start sm:self-auto"
+            >
+              Log Out
+            </button>
+          </div>
+
+          <div class="glass-card p-8 rounded-xl space-y-6">
+            <div>
+              <h3 class="text-lg font-bold text-secondary">Profile Details</h3>
+              <p class="text-sm text-on-surface-variant">
+                Saved securely in Supabase with Row Level Security (only you can
+                access your profile).
+              </p>
+            </div>
+
+            <form
+              id="profileForm"
+              class="space-y-5"
+              onsubmit="handleProfileSave(event)"
+            >
+              <div class="space-y-2">
+                <label
+                  for="profileFullName"
+                  class="block text-sm font-medium text-on-surface"
+                  >Full Name</label
+                >
+                <input
+                  type="text"
+                  id="profileFullName"
+                  placeholder="Your full name"
+                  required
+                  class="w-full px-4 py-3 rounded-lg bg-surface-container border border-outline-variant text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <label
+                  for="profilePhone"
+                  class="block text-sm font-medium text-on-surface"
+                  >Phone Number</label
+                >
+                <input
+                  type="tel"
+                  id="profilePhone"
+                  placeholder="+234 800 000 0000"
+                  class="w-full px-4 py-3 rounded-lg bg-surface-container border border-outline-variant text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all"
+                />
+              </div>
+
+              <p
+                id="profile-status"
+                aria-live="polite"
+                class="hidden text-center text-sm rounded-lg px-4 py-3 border"
+              ></p>
+
+              <button
+                type="submit"
+                id="profileSaveBtn"
+                class="w-full gold-gradient text-on-secondary py-3 rounded-lg font-bold shadow-lg hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                Save Changes
+              </button>
+            </form>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a
+              href="checkout.html"
+              class="glass-card p-5 rounded-xl hover:border-secondary transition-colors flex items-center justify-between"
+            >
+              <div>
+                <p class="font-bold text-on-surface">Go to Checkout</p>
+                <p class="text-xs text-on-surface-variant">
+                  Auto-fill your saved account details
+                </p>
+              </div>
+              <span class="material-symbols-outlined text-secondary"
+                >shopping_cart_checkout</span
+              >
+            </a>
+            <a
+              href="menu.html"
+              class="glass-card p-5 rounded-xl hover:border-secondary transition-colors flex items-center justify-between"
+            >
+              <div>
+                <p class="font-bold text-on-surface">Browse Materials</p>
+                <p class="text-xs text-on-surface-variant">
+                  Explore electrical supplies &amp; gear
+                </p>
+              </div>
+              <span class="material-symbols-outlined text-secondary"
+                >inventory_2</span
+              >
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer
+      class="bg-surface-container-lowest w-full py-8 mt-16 border-t border-outline-variant/30 flex flex-col items-center text-center px-4 space-y-3"
+    >
+      <p class="text-sm text-on-surface-variant">
+        &copy; 2026 Ilerioluwa Electricals. All rights reserved.
+      </p>
+      <div
+        class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-on-surface-variant"
+      >
+        <span class="text-secondary font-semibold uppercase tracking-wider text-xs"
+          >Business Lines:</span
+        >
+        <a
+          class="hover:text-secondary transition-colors underline"
+          href="tel:07042124628"
+          >0704 212 4628</a
+        >
+        <a
+          class="hover:text-secondary transition-colors underline"
+          href="tel:08078571657"
+          >0807 857 1657</a
+        >
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase-config.js"></script>
+    <script src="assets/js/supabase-auth.js"></script>
+    <script>
+      let currentUser = null;
+
+      function setProfileStatus(message, type) {
+        const el = document.getElementById("profile-status");
+        if (!el) return;
+        el.textContent = message;
+        el.className =
+          type === "success"
+            ? "text-center text-sm rounded-lg px-4 py-3 border border-green-500/40 bg-green-500/10 text-green-600 dark:text-green-400"
+            : "text-center text-sm rounded-lg px-4 py-3 border border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-400";
+      }
+
+      async function initProtectedAccount() {
+        try {
+          const session = await window.supabaseAuth.requireAuth("login.html");
+          if (!session || !session.user) return;
+          currentUser = session.user;
+
+          let profile = null;
+          try {
+            profile = await window.supabaseAuth.getProfile(currentUser.id);
+          } catch (e) {}
+
+          window.supabaseAuth.syncLocalUser(currentUser, profile);
+
+          document.getElementById("account-email").textContent =
+            currentUser.email;
+          document.getElementById("account-verified-badge").textContent =
+            currentUser.email_confirmed_at ? "Verified" : "Unverified";
+
+          const meta = currentUser.user_metadata || {};
+          const fallbackName = meta.full_name || meta.name || "";
+          const fallbackPhone = meta.phone || "";
+
+          if ((!profile || !profile.full_name) && fallbackName) {
+            try {
+              profile = await window.supabaseAuth.updateProfile(
+                currentUser.id,
+                {
+                  full_name: fallbackName,
+                  phone: (profile && profile.phone) || fallbackPhone,
+                },
+              );
+              window.supabaseAuth.syncLocalUser(currentUser, profile);
+            } catch (e) {}
+          }
+
+          document.getElementById("profileFullName").value =
+            (profile && profile.full_name) || fallbackName;
+          document.getElementById("profilePhone").value =
+            (profile && profile.phone) || fallbackPhone;
+
+          document.getElementById("account-loading").classList.add("hidden");
+          document.getElementById("account-content").classList.remove("hidden");
+        } catch (err) {
+          window.location.href = "login.html?next=account.html";
+        }
+      }
+
+      async function handleProfileSave(event) {
+        event.preventDefault();
+        if (!currentUser) return;
+        const btn = document.getElementById("profileSaveBtn");
+        const fullName = document
+          .getElementById("profileFullName")
+          .value.trim();
+        const phone = document.getElementById("profilePhone").value.trim();
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Saving...";
+        }
+
+        try {
+          const updated = await window.supabaseAuth.updateProfile(
+            currentUser.id,
+            { full_name: fullName, phone },
+          );
+          window.supabaseAuth.syncLocalUser(currentUser, updated);
+          setProfileStatus("Profile updated successfully.", "success");
+        } catch (err) {
+          setProfileStatus(window.supabaseAuth.mapAuthError(err), "error");
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "Save Changes";
+          }
+        }
+      }
+
+      async function handleAccountLogout() {
+        await window.supabaseAuth.signOut();
+        window.location.href = "login.html";
+      }
+
+      if (typeof document !== "undefined" && document.addEventListener) {
+        document.addEventListener("DOMContentLoaded", initProtectedAccount);
+      }
+    </script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
