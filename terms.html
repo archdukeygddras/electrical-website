@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+  <head>
+    <script>
+      (function () {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const isDark = savedTheme
+            ? savedTheme === "dark"
+            : prefersDark || document.documentElement.classList.contains("dark");
+          document.documentElement.classList.toggle("dark", isDark);
+          if (document.body) {
+            document.body.classList.toggle("dark-mode", isDark);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Terms of Service — Ilerioluwa Electricals</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <style>
+      body { font-family: "Instrument Sans", sans-serif; }
+      h1, h2, h3 { font-family: "Mulish", sans-serif; }
+      html.dark body { background-color: #0F131E !important; color: #DFE2F2 !important; }
+      html.dark .doc-card { background: #171B27; border: 1px solid #2C303C; }
+      html:not(.dark) .doc-card { background: #ffffff; border: 1px solid #cbd5e1; }
+    </style>
+  </head>
+  <body class="bg-background text-on-background min-h-screen flex flex-col">
+    <header class="bg-background border-b border-outline-variant shadow-sm flex justify-between items-center w-full px-4 md:px-10 h-16 sticky top-0 z-50">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-secondary">bolt</span>
+        <span class="text-lg font-bold tracking-tight text-secondary">ILERIOLUWA</span>
+      </a>
+      <nav class="flex items-center gap-6 text-sm">
+        <a class="text-on-surface-variant hover:text-secondary transition-colors" href="index.html">Home</a>
+        <a class="text-on-surface-variant hover:text-secondary transition-colors" href="register.html">Sign Up</a>
+      </nav>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 md:px-10 py-12 max-w-3xl">
+      <div class="doc-card rounded-2xl p-8 md:p-10 space-y-6">
+        <div class="space-y-2 border-b border-outline-variant/40 pb-6">
+          <span class="text-xs uppercase tracking-widest text-secondary font-semibold">Legal</span>
+          <h1 class="text-3xl font-bold text-secondary">Terms of Service</h1>
+          <p class="text-sm text-on-surface-variant">Last updated: January 2027</p>
+        </div>
+
+        <section class="space-y-2 text-sm leading-relaxed text-on-surface-variant">
+          <h2 class="text-lg font-bold text-on-surface">1. Use of Our Services</h2>
+          <p>By creating an account or ordering from Ilerioluwa Electricals, you agree to provide accurate contact and delivery information and use this website only for lawful purposes.</p>
+        </section>
+
+        <section class="space-y-2 text-sm leading-relaxed text-on-surface-variant">
+          <h2 class="text-lg font-bold text-on-surface">2. Accounts &amp; Security</h2>
+          <p>You are responsible for keeping your account credentials secure and for activity performed under your account. Notify us immediately if you suspect unauthorized access.</p>
+        </section>
+
+        <section class="space-y-2 text-sm leading-relaxed text-on-surface-variant">
+          <h2 class="text-lg font-bold text-on-surface">3. Orders, Payments &amp; Rentals</h2>
+          <p>Product availability, pricing, and event rental schedules are subject to confirmation. Bank transfer payments should be made only to our official Moniepoint business account listed at checkout.</p>
+        </section>
+
+        <section class="space-y-2 text-sm leading-relaxed text-on-surface-variant">
+          <h2 class="text-lg font-bold text-on-surface">4. Contact Us</h2>
+          <p>Questions about these terms? Call us on <a class="text-secondary underline" href="tel:07042124628">0704 212 4628</a> or <a class="text-secondary underline" href="tel:08078571657">0807 857 1657</a>.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bg-surface-container-lowest w-full py-8 mt-12 border-t border-outline-variant/30 flex flex-col items-center text-center px-4 space-y-3">
+      <p class="text-sm text-on-surface-variant">&copy; 2027 Ilerioluwa Electricals. All rights reserved.</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-on-surface-variant">
+        <span class="text-secondary font-semibold uppercase tracking-wider text-xs">Business Lines:</span>
+        <a class="hover:text-secondary transition-colors underline" href="tel:07042124628">0704 212 4628</a>
+        <a class="hover:text-secondary transition-colors underline" href="tel:08078571657">0807 857 1657</a>
+      </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
