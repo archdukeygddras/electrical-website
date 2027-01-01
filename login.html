@@ -20,7 +20,7 @@
     <title>Ilerioluwa Electricals | Sign Up</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;family=Instrument+Sans:wght@400;600&amp;family=Hanken+Grotesk:wght@400;600;700;800&amp;family=Inter:wght@400;600;700&amp;display=swap"
       rel="stylesheet"
     />
     <link
@@ -97,26 +97,65 @@
       }
       .glass-card {
         background: rgba(27, 38, 59, 0.7);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(234, 194, 78, 0.2);
+      body {
+        font-family: "Instrument Sans", "Inter", sans-serif;
+      }
+      h1, h2, h3, .gold-gradient-text {
+        font-family: "Mulish", "Hanken Grotesk", sans-serif;
+      }
+      html.dark body {
+        background-color: #0F131E !important;
+        color: #DFE2F2 !important;
+      }
+      html.dark .glass-card {
+        background: #171B27;
+        border: 1px solid #2C303C;
+        box-shadow: 0 20px 50px rgba(10, 14, 25, 0.55);
+      }
+      html:not(.dark) .glass-card {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      }
+      html.dark main input[type="email"],
+      html.dark main input[type="password"],
+      html.dark main input[type="text"],
+      html.dark main input[type="tel"] {
+        background-color: #0A0E19 !important;
+        border-color: #2C303C !important;
+        color: #DFE2F2 !important;
+      }
+      html.dark main input:focus {
+        border-color: #F2C252 !important;
+        box-shadow: 0 0 0 1px #F2C252 !important;
       }
       .glow-bg {
         background: radial-gradient(
           circle at center,
-          rgba(234, 194, 78, 0.15) 0%,
-          transparent 70%
+          rgba(242, 194, 82, 0.1) 0%,
+          transparent 65%
         );
       }
       .gold-gradient-text {
-        background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
+        background: linear-gradient(135deg, #F2C252 0%, #D4A739 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
       }
-      .gold-button-gradient {
-        background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
-      }
+      .gold-button-gradient,
       .gold-gradient {
-        background: linear-gradient(135deg, #eac24e 0%, #b08c19 100%);
+        background: #D4A739;
+        color: #251A00 !important;
+        transition: background-color 120ms ease-out, transform 120ms ease-out;
+      }
+      .gold-button-gradient:hover,
+      .gold-gradient:hover {
+        background: #F2C252;
+      }
+      .glass-card .material-symbols-outlined.text-secondary {
+        background: rgba(62, 46, 7, 0.75);
+        color: #F2C252 !important;
+        padding: 8px;
+        border-radius: 8px;
       }
     </style>
     <style>
